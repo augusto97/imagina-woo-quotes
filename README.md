@@ -1,10 +1,10 @@
 # Manual de uso de Imagina Woo Quotes
 
-**Corresponde a la versión 1.11.10 del plugin** · 2026-12-23
+**Corresponde a la versión 1.12.0 del plugin** · 2026-12-23
 
 Esta rama contiene únicamente el manual de uso, siempre en su última versión:
 
-- [`imagina-woo-quotes-manual.html`](imagina-woo-quotes-manual.html) (3.9M):
+- [`imagina-woo-quotes-manual.html`](imagina-woo-quotes-manual.html) (4.1M):
   el manual completo en un solo archivo, con las capturas incrustadas. Es el
   que conviene descargar o enviar a un cliente: se abre en cualquier navegador.
 - [`imagina-woo-quotes-manual.zip`](imagina-woo-quotes-manual.zip) (3.4M):
