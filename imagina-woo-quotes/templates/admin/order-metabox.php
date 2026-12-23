@@ -13,10 +13,11 @@ defined( 'ABSPATH' ) || exit;
 $iwq_expiry = $quote->get_expiry_date();
 $iwq_thread = $quote->get_negotiation_thread();
 $iwq_offer  = $quote->get_latest_counter_offer();
+$iwq_open   = iwq_is_quote( $order );
 ?>
 <div class="iwq-order-panel">
 
-	<?php if ( $iwq_offer ) : ?>
+	<?php if ( $iwq_offer && $iwq_open ) : ?>
 		<div class="iwq-order-panel__alert">
 			<strong><?php esc_html_e( 'Contraoferta pendiente', 'imagina-woo-quotes' ); ?></strong>
 
@@ -37,6 +38,7 @@ $iwq_offer  = $quote->get_latest_counter_offer();
 		</div>
 	<?php endif; ?>
 
+	<?php if ( $iwq_open ) : ?>
 	<p class="form-field">
 		<label for="iwq_expiry_date"><?php esc_html_e( 'Vence el', 'imagina-woo-quotes' ); ?></label>
 
@@ -50,6 +52,7 @@ $iwq_offer  = $quote->get_latest_counter_offer();
 
 		<span class="description"><?php esc_html_e( 'Déjalo vacío para que no venza.', 'imagina-woo-quotes' ); ?></span>
 	</p>
+	<?php endif; ?>
 
 	<?php if ( IWQ_PDF::is_available() ) : ?>
 		<p class="form-field">
@@ -75,7 +78,13 @@ $iwq_offer  = $quote->get_latest_counter_offer();
 
 	<?php if ( $quote->can_transition_to( 'iwq-pending' ) ) : ?>
 		<div class="iwq-order-panel__hint">
-			<?php esc_html_e( 'Pon los precios en las líneas del pedido y usa la acción «Enviar el presupuesto al cliente» para mandárselo.', 'imagina-woo-quotes' ); ?>
+			<?php
+			if ( 'iwq-pending' === $order->get_status() ) {
+				esc_html_e( '¿Has cambiado precios o productos? Usa otra vez la acción «Enviar el presupuesto al cliente» para mandarle la versión nueva.', 'imagina-woo-quotes' );
+			} else {
+				esc_html_e( 'Pon los precios en las líneas del pedido y usa la acción «Enviar el presupuesto al cliente» para mandárselo.', 'imagina-woo-quotes' );
+			}
+			?>
 		</div>
 	<?php endif; ?>
 
@@ -113,10 +122,8 @@ $iwq_offer  = $quote->get_latest_counter_offer();
 	<?php endif; ?>
 
 	<?php if ( 'iwq-pending' === $order->get_status() ) : ?>
-		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="iwq-order-panel__reply">
-			<?php wp_nonce_field( 'iwq_admin_offer' ); ?>
-			<input type="hidden" name="action" value="iwq_admin_offer">
-			<input type="hidden" name="order_id" value="<?php echo esc_attr( $order->get_id() ); ?>">
+		<?php // Sin <form> propio: ya estamos dentro del formulario del pedido, y otro anidado impediría guardarlo. ?>
+		<div class="iwq-order-panel__reply">
 
 			<label for="iwq_admin_message" class="screen-reader-text">
 				<?php esc_html_e( 'Responder al cliente', 'imagina-woo-quotes' ); ?>
@@ -124,14 +131,14 @@ $iwq_offer  = $quote->get_latest_counter_offer();
 
 			<textarea
 				id="iwq_admin_message"
-				name="iwq_message"
+				name="iwq_admin_message"
 				rows="3"
 				class="widefat"
 				placeholder="<?php esc_attr_e( 'Responder al cliente…', 'imagina-woo-quotes' ); ?>"
 			></textarea>
 
 			<button type="submit" class="button"><?php esc_html_e( 'Añadir a la conversación', 'imagina-woo-quotes' ); ?></button>
-		</form>
+		</div>
 	<?php endif; ?>
 
 </div>

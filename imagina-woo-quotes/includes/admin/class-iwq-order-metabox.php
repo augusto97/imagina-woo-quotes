@@ -22,7 +22,6 @@ class IWQ_Order_Metabox {
 	public function __construct() {
 		add_action( 'add_meta_boxes', array( $this, 'register' ), 20, 2 );
 		add_action( 'woocommerce_process_shop_order_meta', array( $this, 'save' ), 20, 2 );
-		add_action( 'admin_post_iwq_admin_offer', array( $this, 'handle_admin_offer' ) );
 	}
 
 	/**
@@ -35,7 +34,7 @@ class IWQ_Order_Metabox {
 	public function register( $screen_id, $object = null ) {
 		$order = $object instanceof WC_Order ? $object : wc_get_order( is_object( $object ) ? $object->ID : 0 );
 
-		if ( ! $order || ! iwq_is_quote( $order ) ) {
+		if ( ! $order || ! iwq_has_quote( $order ) ) {
 			return;
 		}
 
@@ -127,7 +126,7 @@ class IWQ_Order_Metabox {
 
 		$order = $order instanceof WC_Order ? $order : wc_get_order( $order_id );
 
-		if ( ! $order || ! iwq_is_quote( $order ) ) {
+		if ( ! $order || ! iwq_has_quote( $order ) ) {
 			return;
 		}
 
@@ -144,33 +143,11 @@ class IWQ_Order_Metabox {
 		if ( isset( $_POST['iwq_pdf_template_id'] ) ) {
 			$order->update_meta_data( '_iwq_pdf_template_id', absint( $_POST['iwq_pdf_template_id'] ) );
 		}
+
+		$message = isset( $_POST['iwq_admin_message'] ) ? sanitize_textarea_field( wp_unslash( $_POST['iwq_admin_message'] ) ) : '';
 		// phpcs:enable
 
-		$order->save();
-	}
-
-	/**
-	 * Procesa la respuesta del administrador a una contraoferta.
-	 *
-	 * @return void
-	 */
-	public function handle_admin_offer() {
-		check_admin_referer( 'iwq_admin_offer' );
-
-		if ( ! current_user_can( 'edit_shop_orders' ) ) {
-			wp_die( esc_html__( 'No tienes permiso para hacer esto.', 'imagina-woo-quotes' ), 403 );
-		}
-
-		// phpcs:disable WordPress.Security.NonceVerification.Missing -- comprobado por check_admin_referer.
-		$order_id = isset( $_POST['order_id'] ) ? absint( $_POST['order_id'] ) : 0;
-		$message  = isset( $_POST['iwq_message'] ) ? sanitize_textarea_field( wp_unslash( $_POST['iwq_message'] ) ) : '';
-		// phpcs:enable
-
-		$order = wc_get_order( $order_id );
-
-		if ( $order && iwq_is_quote( $order ) && $message ) {
-			$quote = new IWQ_Quote( $order );
-
+		if ( '' !== $message ) {
 			$quote->add_negotiation_entry(
 				array(
 					'author'  => 'admin',
@@ -179,7 +156,6 @@ class IWQ_Order_Metabox {
 			);
 		}
 
-		wp_safe_redirect( $order ? $order->get_edit_order_url() : admin_url() );
-		exit;
+		$order->save();
 	}
 }

@@ -261,11 +261,36 @@
 
 		refreshEmptyState( state.count );
 
-		document.querySelectorAll( ADD_SELECTOR ).forEach( function ( button ) {
-			var id = parseInt( button.dataset.productId, 10 );
+		syncButtons( state );
+	}
 
-			setButtonAdded( button, state.ids.indexOf( id ) !== -1 );
+	/**
+	 * Marca los botones de los productos que ya están en la lista.
+	 *
+	 * @param {Object} state Estado con `ids`.
+	 */
+	function syncButtons( state ) {
+		document.querySelectorAll( ADD_SELECTOR ).forEach( function ( button ) {
+			setButtonAdded( button, isInList( button, state.ids ) );
 		} );
+	}
+
+	/**
+	 * Indica si lo que añadiría un botón ya está en la lista.
+	 *
+	 * En un producto con variaciones cuenta la elegida: tener la mesa de
+	 * 120 cm no impide pedir también la de 180.
+	 *
+	 * @param {HTMLElement} button Botón.
+	 * @param {number[]}    ids    Productos y variaciones de la lista.
+	 * @return {boolean}
+	 */
+	function isInList( button, ids ) {
+		var form = findCartForm( button );
+		var variation = form && form.querySelector( '[name="variation_id"]' );
+		var id = variation ? variation.value : button.dataset.productId;
+
+		return ids.indexOf( parseInt( id, 10 ) ) !== -1;
 	}
 
 	/**
@@ -285,6 +310,57 @@
 		}
 	}
 
+	var CART_FORM_SELECTOR = 'form.cart, form.wc-block-add-to-cart-with-options';
+
+	/**
+	 * Indica si un formulario de compra es el de un producto concreto.
+	 *
+	 * @param {HTMLFormElement} form      Formulario.
+	 * @param {string}          productId ID del producto.
+	 * @return {boolean}
+	 */
+	function isFormOf( form, productId ) {
+		if ( form.dataset.product_id ) {
+			return form.dataset.product_id === productId;
+		}
+
+		var field = form.querySelector( '[name="product_id"]' ) || form.querySelector( '[name="add-to-cart"]' );
+
+		return !! field && field.value === productId;
+	}
+
+	/**
+	 * Busca el formulario de compra que corresponde a un botón.
+	 *
+	 * WooCommerce pinta el botón después de cerrar el formulario, así que no
+	 * basta con mirar hacia arriba: se recorre la página desde el botón hacia
+	 * fuera y se toma el formulario más cercano de ese mismo producto. Así no
+	 * se confunde con el de un producto relacionado ni con una copia fija al
+	 * pie de la pantalla.
+	 *
+	 * @param {HTMLElement} button Botón pulsado.
+	 * @return {HTMLFormElement|null}
+	 */
+	function findCartForm( button ) {
+		var inside = button.closest( CART_FORM_SELECTOR );
+
+		if ( inside ) {
+			return inside;
+		}
+
+		for ( var node = button.parentElement; node; node = node.parentElement ) {
+			var forms = node.querySelectorAll( CART_FORM_SELECTOR );
+
+			for ( var i = 0; i < forms.length; i++ ) {
+				if ( isFormOf( forms[ i ], button.dataset.productId ) ) {
+					return forms[ i ];
+				}
+			}
+		}
+
+		return null;
+	}
+
 	/**
 	 * Añade un producto a la lista.
 	 *
@@ -296,14 +372,16 @@
 		}
 
 		// Si ya está en la lista, el botón hace de enlace a la página.
-		if ( button.classList.contains( 'is-added' ) && settings.quoteUrl ) {
+		if ( settings.quoteUrl && isInList( button, readState().ids ) ) {
 			window.location.href = settings.quoteUrl;
 			return;
 		}
 
-		var form = button.closest( 'form.cart' );
-		var quantityInput = form && form.querySelector( 'input.qty' );
-		var variationInput = form && form.querySelector( 'input[name="variation_id"]' );
+		var form = findCartForm( button );
+		// Un producto agrupado usa `quantity[ID]` para cada hijo: esas
+		// cantidades no son la del producto y se dejan fuera.
+		var quantityInput = form && form.querySelector( '[name="quantity"]' );
+		var variationInput = form && form.querySelector( '[name="variation_id"]' );
 
 		var payload = {
 			product_id: button.dataset.productId,
@@ -337,6 +415,13 @@
 				}
 			} )
 			.catch( function ( error ) {
+				// Falta elegir la variación. Desde el catálogo no se puede, así
+				// que llevamos a la ficha, como hace WooCommerce.
+				if ( error.data && error.data.code === 'options' && ! form && error.data.url ) {
+					window.location.href = error.data.url;
+					return;
+				}
+
 				notify( error.message || i18n.error, 'error' );
 			} )
 			.finally( function () {
@@ -659,6 +744,14 @@
 					return;
 				}
 
+				// El mensaje sustituye al formulario y debe seguir a la vista
+				// aunque la lista ya esté vacía.
+				var wrap = form.closest( '.iwq-has-items' );
+
+				if ( wrap ) {
+					wrap.classList.remove( 'iwq-has-items' );
+				}
+
 				replaceWithMessage( form, json.data.message );
 				form.scrollIntoView( { behavior: 'smooth', block: 'center' } );
 			} )
@@ -815,6 +908,21 @@
 	 * el contenido que llega por AJAX.
 	 */
 	function init() {
+		var page = document.querySelector( '[data-iwq-state]' );
+
+		// La página de solicitud nunca se sirve desde caché y trae la lista
+		// real. El recuerdo del navegador puede estar vacío (carrito pasado a
+		// presupuesto, otro dispositivo) o ser viejo (sesión caducada).
+		if ( page ) {
+			try {
+				var state = JSON.parse( page.dataset.iwqState );
+
+				writeState( { count: state.count, ids: state.ids } );
+			} catch ( e ) {
+				// Sin estado legible, vale el del navegador.
+			}
+		}
+
 		syncUI( readState() );
 
 		document.addEventListener( 'click', function ( event ) {
@@ -887,6 +995,11 @@
 		if ( window.jQuery ) {
 			window.jQuery( document ).on( 'change input', '.iwq-quantity', function () {
 				updateQuantity( this );
+			} );
+
+			// Al elegir otra variación, el botón pasa a hablar de ella.
+			window.jQuery( document ).on( 'found_variation reset_data', 'form.cart', function () {
+				syncButtons( readState() );
 			} );
 		}
 

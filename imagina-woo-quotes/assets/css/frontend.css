@@ -1231,6 +1231,24 @@ body.iwq-drawer-open {
 	color: #ffffff;
 }
 
+.iwq-respond__items th,
+.iwq-respond__items td {
+	text-align: left;
+}
+
+.iwq-respond__items tr > :last-child {
+	text-align: right;
+	white-space: nowrap;
+}
+
+.iwq-respond__actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px 24px;
+	margin: var( --iwq-gap ) 0;
+}
+
 .iwq-negotiation {
 	display: flex;
 	flex-direction: column;

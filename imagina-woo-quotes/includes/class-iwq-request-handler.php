@@ -14,6 +14,14 @@ defined( 'ABSPATH' ) || exit;
 class IWQ_Request_Handler {
 
 	/**
+	 * Respuesta que el cliente aún tiene que confirmar, si ha llegado desde
+	 * un enlace válido.
+	 *
+	 * @var array{quote:IWQ_Quote,action:string}|null
+	 */
+	private static $pending_response = null;
+
+	/**
 	 * Constructor.
 	 */
 	public function __construct() {
@@ -317,10 +325,14 @@ class IWQ_Request_Handler {
 	/**
 	 * Procesa los enlaces de aceptar y rechazar que van en el email y el PDF.
 	 *
+	 * Abrir el enlace solo muestra una confirmación. Los filtros de correo y
+	 * los antivirus visitan los enlaces para analizarlos: si con eso bastara,
+	 * responderían ellos en lugar del cliente.
+	 *
 	 * @return void
 	 */
 	public function handle_quote_action() {
-		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- se valida con un HMAC propio.
+		// phpcs:disable WordPress.Security.NonceVerification -- se valida con un HMAC propio.
 		if ( empty( $_GET['iwq_quote'] ) || empty( $_GET['iwq_action'] ) ) {
 			return;
 		}
@@ -329,6 +341,8 @@ class IWQ_Request_Handler {
 		$action   = sanitize_key( $_GET['iwq_action'] );
 		$key      = isset( $_GET['iwq_key'] ) ? sanitize_text_field( wp_unslash( $_GET['iwq_key'] ) ) : '';
 		$token    = isset( $_GET['iwq_token'] ) ? sanitize_text_field( wp_unslash( $_GET['iwq_token'] ) ) : '';
+		$confirm  = isset( $_POST['iwq_confirm'] );
+		$reason   = isset( $_POST['iwq_reason'] ) ? sanitize_textarea_field( wp_unslash( $_POST['iwq_reason'] ) ) : '';
 		// phpcs:enable
 
 		$order = wc_get_order( $order_id );
@@ -352,15 +366,85 @@ class IWQ_Request_Handler {
 			return;
 		}
 
+		if ( ! $confirm ) {
+			$this->ask_for_confirmation( $quote, $action );
+			return;
+		}
+
 		if ( 'accept' === $action ) {
 			$quote->accept();
 			$this->redirect_after_accept( $quote );
 		}
 
 		if ( 'reject' === $action ) {
-			$quote->reject();
+			$quote->reject( mb_substr( $reason, 0, 1000 ) );
 			wc_add_notice( __( 'Hemos registrado tu respuesta. Gracias por avisarnos.', 'imagina-woo-quotes' ), 'success' );
 		}
+	}
+
+	/**
+	 * Prepara la página de confirmación.
+	 *
+	 * La pinta el shortcode o el bloque de la lista. Si la página de la
+	 * solicitud no lo lleva, se añade a su contenido, y si la tienda no tiene
+	 * esa página, se muestra suelta: el enlace nunca puede quedarse sin salida.
+	 *
+	 * @param IWQ_Quote $quote  Presupuesto.
+	 * @param string    $action `accept` o `reject`.
+	 * @return void
+	 */
+	private function ask_for_confirmation( $quote, $action ) {
+		self::$pending_response = array(
+			'quote'  => $quote,
+			'action' => $action,
+		);
+
+		// La dirección lleva la clave del pedido: que no acabe en un buscador.
+		add_filter( 'wp_robots', 'wp_robots_no_robots' );
+
+		if ( IWQ_Frontend::is_quote_page() ) {
+			add_filter( 'the_content', array( $this, 'ensure_confirmation' ), 99 );
+			return;
+		}
+
+		wp_die( self::get_confirmation_html(), esc_html( get_bloginfo( 'name' ) ), array( 'response' => 200 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- la plantilla escapa su salida.
+	}
+
+	/**
+	 * Añade la confirmación a la página si su contenido no la trae.
+	 *
+	 * @param string $content Contenido de la página.
+	 * @return string
+	 */
+	public function ensure_confirmation( $content ) {
+		if ( (int) iwq_get_option( 'quote_page_id' ) !== get_the_ID() || false !== strpos( $content, 'iwq-respond' ) ) {
+			return $content;
+		}
+
+		return self::get_confirmation_html() . $content;
+	}
+
+	/**
+	 * HTML de la confirmación, o cadena vacía si no hay nada que confirmar.
+	 *
+	 * @return string
+	 */
+	public static function get_confirmation_html() {
+		if ( ! self::$pending_response ) {
+			return '';
+		}
+
+		$quote = self::$pending_response['quote'];
+
+		return iwq_get_template(
+			'quote/respond.php',
+			array(
+				'quote'  => $quote,
+				'order'  => $quote->get_order(),
+				'action' => self::$pending_response['action'],
+			),
+			true
+		);
 	}
 
 	/**

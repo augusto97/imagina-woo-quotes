@@ -113,6 +113,21 @@ Se edita en `docs/manual.src.html` (las capturas van en `docs/images/`), se
 reconstruye con `python3 docs/build-manual.py` y se publica con
 `./publish-docs.sh` seguido de `git push origin docs`.
 
+## Pruebas
+
+`tests/` recorre un presupuesto completo en una tienda real, desde la ficha
+hasta el pago. Conviene pasarlo antes de publicar, con los dos almacenes de
+pedidos de WooCommerce: hay fallos que solo aparecen en uno.
+
+```bash
+tests/shop/setup.sh /tmp/tienda/hpos hpos 8081 hpos   # y otra con: cpt 8082 cpt
+PHP_CLI_SERVER_WORKERS=6 php -S 127.0.0.1:8081 -t /tmp/tienda/hpos tests/shop/router.php &
+node tests/e2e/flow.mjs http://127.0.0.1:8081 /tmp/tienda/hpos
+```
+
+Hacen falta MariaDB o MySQL con las bases creadas, Node y Playwright. Los
+correos no se envían: quedan en `wp-content/mail.jsonl`.
+
 ## Requisitos
 
 - WordPress 6.4 o superior

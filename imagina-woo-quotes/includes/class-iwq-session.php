@@ -187,11 +187,26 @@ class IWQ_Session {
 	 * @return string|WP_Error Clave de la línea o error.
 	 */
 	public static function add_item( $product_id, $quantity = 1, $variation_id = 0, $variation = array() ) {
-		$product_id = absint( $product_id );
-		$product    = wc_get_product( $variation_id ? $variation_id : $product_id );
+		$product_id   = absint( $product_id );
+		$variation_id = absint( $variation_id );
+		$parent       = wc_get_product( $product_id );
 
-		if ( ! $product ) {
+		// Algunos formularios envían los atributos elegidos sin el ID de la
+		// variación: se busca la que corresponde.
+		if ( ! $variation_id && $variation && $parent instanceof WC_Product_Variable ) {
+			$variation_id = (int) WC_Data_Store::load( 'product' )->find_matching_product_variation( $parent, $variation );
+		}
+
+		$product = $variation_id ? wc_get_product( $variation_id ) : $parent;
+
+		if ( ! $product || ( $variation_id && $product->get_parent_id() !== $product_id ) ) {
 			return new WP_Error( 'iwq_invalid_product', __( 'Ese producto no existe.', 'imagina-woo-quotes' ) );
+		}
+
+		// Sin variación, la tienda no sabría qué talla, color o medida le
+		// están pidiendo.
+		if ( $product instanceof WC_Product_Variable || in_array( '', $variation, true ) ) {
+			return new WP_Error( 'iwq_choose_options', __( 'Elige las opciones del producto antes de pedir presupuesto.', 'imagina-woo-quotes' ), array( 'url' => $parent->get_permalink() ) );
 		}
 
 		if ( ! IWQ_Exclusions::is_quotable( $product ) ) {
@@ -208,7 +223,7 @@ class IWQ_Session {
 			$items[ $key ] = array(
 				'key'          => $key,
 				'product_id'   => $product_id,
-				'variation_id' => absint( $variation_id ),
+				'variation_id' => $variation_id,
 				'variation'    => $variation,
 				'quantity'     => $quantity,
 				'added_at'     => time(),
@@ -460,7 +475,14 @@ class IWQ_Session {
 		$result = self::add_item( $product_id, $quantity, $variation_id, $variation );
 
 		if ( is_wp_error( $result ) ) {
-			wp_send_json_error( array( 'message' => $result->get_error_message() ), 400 );
+			$error = array( 'message' => $result->get_error_message() );
+
+			if ( 'iwq_choose_options' === $result->get_error_code() ) {
+				$error['code'] = 'options';
+				$error['url']  = $result->get_error_data()['url'];
+			}
+
+			wp_send_json_error( $error, 400 );
 		}
 
 		wp_send_json_success( $this->get_response_payload() );
@@ -534,6 +556,19 @@ class IWQ_Session {
 		self::clear();
 
 		wp_send_json_success( $this->get_response_payload( true ) );
+	}
+
+	/**
+	 * Estado de la lista que necesita el front para pintar contadores y
+	 * botones.
+	 *
+	 * @return array{count:int,ids:int[]}
+	 */
+	public static function get_state() {
+		return array(
+			'count' => self::count(),
+			'ids'   => self::get_product_ids(),
+		);
 	}
 
 	/**

@@ -6,6 +6,39 @@ Versionado [semántico](https://semver.org/lang/es/): MAYOR.MENOR.PARCHE.
 El zip instalable de la última versión está en la rama `release`, siempre
 con el nombre `imagina-woo-quotes.zip`.
 
+## [1.11.10] - 2026-12-23
+
+### Corregido
+- La ficha de producto enviaba siempre una unidad y el producto sin su
+  variación, aunque el cliente eligiera otra cantidad, talla o medida. Ahora
+  llega lo elegido, avisa si falta elegir una opción y permite pedir varias
+  variaciones del mismo producto. Desde el catálogo, un producto con
+  variaciones lleva a su ficha
+- Un pedido en «Presupuesto enviado» no se podía guardar y «Añadir a la
+  conversación» no hacía nada
+- Un presupuesto ya enviado no se podía volver a enviar tras cambiar el
+  precio. Ahora se reenvía con el PDF actualizado, la validez empieza de nuevo
+  salvo que la fecha se pusiera a mano, queda una nota en el pedido y la
+  contraoferta pendiente se da por respondida
+- Al pagar un presupuesto no salía ningún correo de WooCommerce. Ahora la
+  tienda recibe «Pedido nuevo» y el cliente su confirmación, con los datos
+  bancarios si paga por transferencia
+- Abrir el enlace de aceptar o rechazar ya respondía, así que un filtro de
+  correo que visitara los enlaces podía hacerlo por el cliente. Ahora se
+  muestra un resumen y hay que confirmar. Al rechazar se puede contar el motivo
+- La página de solicitud escondía los productos si venían del carrito o de
+  otro dispositivo, y quedaba en blanco si la sesión había caducado
+- Tras el pago desaparecían del pedido los datos del formulario, los adjuntos
+  y la conversación, y el PDF dejaba de estar disponible
+- En tiendas con el almacén clásico de pedidos (sin HPOS), el recordatorio de
+  vencimiento salía a presupuestos que no estaban por vencer, y con más de
+  cien enviados los antiguos no vencían
+
+### Cambiado
+- `quote/respond.php` es una plantilla nueva. Si tu tema sobreescribe
+  `quote/quote-page.php` o `myaccount/quote-actions.php`, compáralas con las
+  de esta versión
+
 ## [1.11.9] - 2026-09-08
 
 ### Corregido
@@ -437,6 +470,7 @@ Primera versión.
 - WordPress 6.9.7, WooCommerce 10.9.0, PHP 8.4, tema Twenty Twenty-Five
 - 27 comprobaciones de navegador con Playwright sobre Chromium
 
+[1.11.10]: https://github.com/augusto97/imagina-woo-quotes/releases/tag/v1.11.10
 [1.11.9]: https://github.com/augusto97/imagina-woo-quotes/releases/tag/v1.11.9
 [1.11.8]: https://github.com/augusto97/imagina-woo-quotes/releases/tag/v1.11.8
 [1.11.7]: https://github.com/augusto97/imagina-woo-quotes/releases/tag/v1.11.7

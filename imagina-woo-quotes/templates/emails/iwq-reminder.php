@@ -37,12 +37,12 @@ $iwq_days = $quote->get_days_to_expiry();
 		printf(
 			esc_html(
 				/* translators: %s: número de días. */
-				_n( 'Tu presupuesto vence en %s día. Si sigue interesándote, puedes aceptarlo con un clic.', 'Tu presupuesto vence en %s días. Si sigue interesándote, puedes aceptarlo con un clic.', $iwq_days, 'imagina-woo-quotes' )
+				_n( 'Tu presupuesto vence en %s día. Si sigue interesándote, puedes aceptarlo desde este correo.', 'Tu presupuesto vence en %s días. Si sigue interesándote, puedes aceptarlo desde este correo.', $iwq_days, 'imagina-woo-quotes' )
 			),
 			esc_html( number_format_i18n( $iwq_days ) )
 		);
 	} else {
-		esc_html_e( 'Tu presupuesto está a punto de vencer. Si sigue interesándote, puedes aceptarlo con un clic.', 'imagina-woo-quotes' );
+		esc_html_e( 'Tu presupuesto está a punto de vencer. Si sigue interesándote, puedes aceptarlo desde este correo.', 'imagina-woo-quotes' );
 	}
 	?>
 </p>

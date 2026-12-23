@@ -142,6 +142,9 @@ function iwq_get_quote_statuses( $with_prefix = false ) {
 /**
  * Comprueba si un pedido está en alguno de los estados de presupuesto.
  *
+ * Es decir, si todavía se está negociando. Al pagarse deja de estarlo: para
+ * saber si un pedido nació como presupuesto, usa `iwq_has_quote()`.
+ *
  * @param WC_Order|int $order Pedido o su ID.
  * @return bool
  */
@@ -153,6 +156,26 @@ function iwq_is_quote( $order ) {
 	}
 
 	return in_array( $order->get_status(), iwq_get_quote_statuses(), true );
+}
+
+/**
+ * Comprueba si un pedido es o fue un presupuesto.
+ *
+ * Tras el pago el pedido sigue el flujo normal de WooCommerce, pero la tienda
+ * aún necesita lo que pidió el cliente, sus adjuntos, la conversación y el
+ * documento que aceptó.
+ *
+ * @param WC_Order|int $order Pedido o su ID.
+ * @return bool
+ */
+function iwq_has_quote( $order ) {
+	$order = is_numeric( $order ) ? wc_get_order( $order ) : $order;
+
+	if ( ! $order instanceof WC_Order ) {
+		return false;
+	}
+
+	return iwq_is_quote( $order ) || 'yes' === $order->get_meta( IWQ_Quote::META_IS_QUOTE );
 }
 
 /**
@@ -238,5 +261,5 @@ function iwq_get_status_label( $status ) {
 
 	$labels = IWQ_Order_Statuses::get_statuses();
 
-	return isset( $labels[ $status ] ) ? $labels[ $status ] : $status;
+	return isset( $labels[ $status ] ) ? $labels[ $status ] : wc_get_order_status_name( $status );
 }

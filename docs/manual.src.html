@@ -534,7 +534,7 @@
 		</div>
 		<p>Los clientes registrados tienen una sección <strong>«Presupuestos»</strong> en Mi cuenta con todos los suyos: número, fecha, estado y total. Dentro de cada uno pueden descargar el PDF, aceptar, rechazar o proponer otro precio, y ver la conversación con la tienda. Los visitantes sin cuenta gestionan todo desde los enlaces del email.</p>
 		<h3 id="aprobacion">El flujo de aprobación, paso a paso</h3>
-		<p>Así responde el cliente a un presupuesto y así lo ve la tienda en cada paso. Los enlaces de aceptar y rechazar van firmados: solo sirven para ese presupuesto y esa acción, y dejan de funcionar cuando el presupuesto ya no admite respuesta.</p>
+		<p>Así responde el cliente a un presupuesto y así lo ve la tienda en cada paso. Los enlaces de aceptar y rechazar van firmados: solo sirven para ese presupuesto y esa acción, y dejan de funcionar cuando el presupuesto ya no admite respuesta. Abrir un enlace no responde nada por sí solo: el cliente ve un resumen y tiene que confirmarlo. Así, un filtro de correo que visite los enlaces no puede aceptar ni rechazar por él.</p>
 		<ol class="steps">
 			<li><strong>La tienda envía el presupuesto</strong> Con las líneas ya valoradas, en <span class="path">Acciones del pedido</span> elige «Enviar el presupuesto al cliente» y pulsa el botón de aplicar. El pedido pasa a «Presupuesto enviado», se fija la validez, se genera el PDF definitivo y sale el email.</li>
 		</ol>
@@ -547,15 +547,16 @@
 <figure class="shot"><img src="{{img:pdf-quote-sent}}" alt="PDF del presupuesto con número, validez, cliente, productos, totales, mensaje del cliente y los botones Aceptar el presupuesto y Rechazarlo." loading="lazy"><figcaption><b>PDF adjunto.</b> Mismos datos y mismos botones, mientras el presupuesto esté enviado y vigente. Se activan o quitan en <span class="path">Presupuestos<span>›</span>PDF</span>.</figcaption></figure>
 		</div>
 		<ol class="steps" start="3">
-			<li><strong>Acepta y paga</strong> Al pulsar «Aceptar el presupuesto», el pedido pasa a «Presupuesto aceptado», la tienda recibe el email «Presupuesto aceptado» y el cliente va directo a la página de pago de WooCommerce con los métodos de pago de tu tienda. Al pagar, el pedido pasa a «Procesando» y ya cuenta como venta. Si prefieres cobrar de otra forma, desactiva «Llevar al pago tras aceptar» en <span class="path">Presupuestos<span>›</span>Presupuestos</span>.</li>
+			<li><strong>Acepta y paga</strong> Al pulsar «Aceptar el presupuesto» se abre un resumen con los productos y el total. Cuando el cliente confirma, el pedido pasa a «Presupuesto aceptado», la tienda recibe el email «Presupuesto aceptado» y el cliente va directo a la página de pago de WooCommerce con los métodos de pago de tu tienda. Al pagar, el pedido pasa a «Procesando», ya cuenta como venta y salen los correos habituales de WooCommerce: «Pedido nuevo» para la tienda y la confirmación para el cliente. Si paga por transferencia, recibe los datos bancarios. Si prefieres cobrar de otra forma, desactiva «Llevar al pago tras aceptar» en <span class="path">Presupuestos<span>›</span>Presupuestos</span>.</li>
 		</ol>
+<figure class="shot"><img src="{{img:front-confirm}}" alt="Página con la pregunta ¿Aceptas este presupuesto?, los productos, el total, el botón Aceptar el presupuesto y el enlace Prefiero rechazarlo." loading="lazy"><figcaption><b>Confirmación.</b> Lo que se abre desde el botón del correo o del PDF. Hasta que el cliente confirma, el presupuesto no cambia.</figcaption></figure>
 <figure class="shot"><img src="{{img:front-accept-pay}}" alt="Página de pago de WooCommerce con el aviso Has aceptado el presupuesto, el resumen del pedido con el descuento y el método de pago." loading="lazy"><figcaption><b>Tras aceptar.</b> El aviso de confirmación y la página de pago de WooCommerce con el importe del presupuesto.</figcaption></figure>
 		<ol class="steps" start="4">
-			<li><strong>O lo rechaza</strong> «Rechazarlo» pasa el pedido a «Presupuesto rechazado» y muestra una confirmación en la página de solicitud. La tienda recibe el email «Presupuesto rechazado» y puede editar las líneas y volver a enviarlo con otra propuesta.</li>
+			<li><strong>O lo rechaza</strong> «Rechazarlo» abre la misma página, con un campo opcional para contar el motivo. Al confirmar, el pedido pasa a «Presupuesto rechazado» y el motivo queda en las notas del pedido. La tienda recibe el email «Presupuesto rechazado» y puede editar las líneas y volver a enviarlo con otra propuesta.</li>
 		</ol>
 <figure class="shot"><img src="{{img:front-reject}}" alt="Página de solicitud con el aviso Hemos registrado tu respuesta. Gracias por avisarnos." loading="lazy"><figcaption><b>Tras rechazar.</b> Confirmación en la página de solicitud; el enlace queda inutilizado.</figcaption></figure>
 		<ol class="steps" start="5">
-			<li><strong>O propone otro precio</strong> Con las contraofertas activadas, en Mi cuenta el cliente tiene los mismos botones, la conversación con la tienda y un formulario para proponer un importe con un comentario. La tienda recibe el email «Contraoferta del cliente», ve la propuesta en la caja «Presupuesto» del pedido y responde con un mensaje, ajusta las líneas y reenvía, o acepta en su nombre.</li>
+			<li><strong>O propone otro precio</strong> Con las contraofertas activadas, en Mi cuenta el cliente tiene los mismos botones, la conversación con la tienda y un formulario para proponer un importe con un comentario. La tienda recibe el email «Contraoferta del cliente», ve la propuesta en la caja «Presupuesto» del pedido y responde con un mensaje o ajusta las líneas y reenvía el presupuesto.</li>
 		</ol>
 		<div class="shots-2">
 <figure class="shot"><img src="{{img:account-quote-actions}}" alt="Mi cuenta: botones Aceptar el presupuesto y Rechazarlo, la conversación con la propuesta del cliente y el formulario de contraoferta." loading="lazy"><figcaption><b>Mi cuenta › detalle del presupuesto.</b> Botones de respuesta, conversación y formulario de contraoferta.</figcaption></figure>
@@ -574,7 +575,7 @@
 				<thead><tr><th>Estado</th><th>Qué significa</th><th>Qué puedes hacer</th></tr></thead>
 				<tbody>
 					<tr><td><span class="pill pill--new">Presupuesto solicitado</span></td><td>Acaba de llegar. Tiene los precios de catálogo como importe orientativo.</td><td>Editar líneas y precios, y enviarlo.</td></tr>
-					<tr><td><span class="pill pill--pending">Presupuesto enviado</span></td><td>El cliente tiene el email con el PDF y los enlaces. Cuenta la validez.</td><td>Reenviarlo si cambias algo, responder a contraofertas, aceptar o rechazar en su nombre.</td></tr>
+					<tr><td><span class="pill pill--pending">Presupuesto enviado</span></td><td>El cliente tiene el email con el PDF y los enlaces. Cuenta la validez.</td><td>Reenviarlo si cambias algo y responder a contraofertas. Si el cliente contesta por teléfono, cambia el estado a mano.</td></tr>
 					<tr><td><span class="pill pill--accepted">Presupuesto aceptado</span></td><td>El cliente aceptó. Falta el pago.</td><td>Esperar el pago o marcarlo como pagado si cobras fuera.</td></tr>
 					<tr><td><span class="pill pill--rejected">Presupuesto rechazado</span></td><td>El cliente lo rechazó, con motivo opcional en las notas.</td><td>Editar y volver a enviarlo con otra propuesta.</td></tr>
 					<tr><td><span class="pill pill--expired">Presupuesto vencido</span></td><td>Pasó la fecha de validez sin respuesta.</td><td>Ampliar la validez y reenviarlo.</td></tr>
@@ -597,8 +598,13 @@
 		<p>Si el presupuesto mejora el precio de catálogo, el email y el PDF muestran el precio original tachado. Los precios por línea siguen el ajuste de WooCommerce «Mostrar precios en el carrito y en el pago» (con o sin impuestos), igual que los emails de pedido, y los totales desglosan el impuesto; el precio de catálogo se compara en la misma base, así que en una tienda con precios con IVA incluido no aparece tachado sin motivo. Puedes regenerar el PDF en cualquier momento con la acción «Regenerar el PDF».</p>
 
 		<h3 id="negociar">Contraofertas y vencimiento</h3>
-		<p>Con las contraofertas activadas, el cliente puede proponer otro importe desde Mi cuenta o desde el enlace del email, con un comentario. Recibes el email «Contraoferta del cliente» y en la caja «Presupuesto» aparece la propuesta con la conversación completa. Puedes responder con un mensaje, ajustar las líneas y reenviar el presupuesto, o aceptar en nombre del cliente.</p>
-		<p>La validez se calcula al enviar a partir de los «Días de validez». Un proceso diario, a las tres de la madrugada, marca como vencidos los presupuestos que pasaron su fecha y envía el recordatorio con la antelación que hayas configurado. Reenviar un presupuesto vencido lo devuelve a «enviado» con una validez nueva.</p>
+		<p>Con las contraofertas activadas, el cliente puede proponer otro importe desde Mi cuenta o desde el enlace del email, con un comentario. Recibes el email «Contraoferta del cliente» y en la caja «Presupuesto» aparece la propuesta con la conversación completa. Tienes dos formas de contestar:</p>
+		<ul>
+			<li><strong>Con un mensaje.</strong> Escríbelo en la caja y pulsa «Añadir a la conversación». El cliente lo ve en Mi cuenta, pero no recibe un correo.</li>
+			<li><strong>Con un presupuesto nuevo.</strong> Cambia las líneas, guarda y usa otra vez la acción «Enviar el presupuesto al cliente». Recibe el correo con el PDF actualizado, la validez empieza de nuevo y la contraoferta queda respondida.</li>
+		</ul>
+		<p>La validez se calcula al enviar a partir de los «Días de validez». Un proceso diario, a las tres de la madrugada en hora universal (UTC), marca como vencidos los presupuestos que pasaron su fecha y envía el recordatorio con la antelación que hayas configurado. Reenviar un presupuesto vencido lo devuelve a «enviado» con una validez nueva. Si pusiste la fecha a mano y no ha pasado, se respeta.</p>
+		<p>Después del pago, el pedido conserva la caja «Presupuesto» con la conversación y el PDF, y los datos que envió el cliente con sus adjuntos.</p>
 
 		<h2 id="emails">Emails</h2>
 		<p>Son seis emails de WooCommerce. Se activan, desactivan y personalizan (asunto, destinatario) en <span class="path">WooCommerce<span>›</span>Ajustes<span>›</span>Emails</span>, como el resto. Su diseño se elige una vez para todos en <span class="path">Presupuestos<span>›</span>Emails</span>.</p>

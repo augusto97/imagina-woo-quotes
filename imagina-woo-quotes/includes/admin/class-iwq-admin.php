@@ -301,11 +301,13 @@ class IWQ_Admin {
 	public function add_order_actions( $actions ) {
 		global $theorder;
 
-		if ( ! $theorder || ! iwq_is_quote( $theorder ) ) {
+		if ( ! $theorder || ! iwq_has_quote( $theorder ) ) {
 			return $actions;
 		}
 
-		$actions['iwq_send_quote'] = __( 'Enviar el presupuesto al cliente', 'imagina-woo-quotes' );
+		if ( iwq_is_quote( $theorder ) ) {
+			$actions['iwq_send_quote'] = __( 'Enviar el presupuesto al cliente', 'imagina-woo-quotes' );
+		}
 
 		if ( IWQ_PDF::is_available() ) {
 			$actions['iwq_regenerate_pdf'] = __( 'Regenerar el PDF', 'imagina-woo-quotes' );

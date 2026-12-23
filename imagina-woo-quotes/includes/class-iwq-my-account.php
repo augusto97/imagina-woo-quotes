@@ -152,7 +152,7 @@ class IWQ_My_Account {
 	 * @return void
 	 */
 	public function render_quote_actions( $order ) {
-		if ( ! iwq_is_quote( $order ) ) {
+		if ( ! iwq_has_quote( $order ) ) {
 			return;
 		}
 

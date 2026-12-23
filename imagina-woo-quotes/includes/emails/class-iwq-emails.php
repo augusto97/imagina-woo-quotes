@@ -38,6 +38,57 @@ class IWQ_Emails {
 		add_action( 'iwq_quote_accepted', array( $this, 'trigger_status_change' ) );
 		add_action( 'iwq_quote_rejected', array( $this, 'trigger_status_change' ) );
 		add_action( 'iwq_counter_offer_received', array( $this, 'trigger_counter_offer' ) );
+
+		// Al pagar, los correos los manda WooCommerce, pero solo si el pedido
+		// viene de uno de sus estados.
+		add_filter( 'woocommerce_email_actions', array( $this, 'add_payment_transitions' ) );
+
+		foreach ( self::get_payment_transitions() as $action => $equivalent ) {
+			add_action(
+				$action . '_notification',
+				static function ( $order_id, $order = null ) use ( $equivalent ) {
+					do_action( $equivalent . '_notification', $order_id, $order ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- hook de WooCommerce.
+				},
+				10,
+				2
+			);
+		}
+	}
+
+	/**
+	 * Pasos de un estado de presupuesto a uno de pedido, y el paso de
+	 * WooCommerce al que equivalen.
+	 *
+	 * «Pedido nuevo», «Procesando tu pedido» o los datos para la
+	 * transferencia salen cuando el pedido viene de «Pendiente de pago». Un
+	 * presupuesto pagado viene de «Presupuesto aceptado», así que sin esta
+	 * equivalencia nadie recibía nada.
+	 *
+	 * @return array<string,string>
+	 */
+	private static function get_payment_transitions() {
+		$transitions = array();
+
+		foreach ( iwq_get_quote_statuses() as $from ) {
+			foreach ( array( 'processing', 'completed', 'on-hold', 'failed' ) as $to ) {
+				$transitions[ "woocommerce_order_status_{$from}_to_{$to}" ] = "woocommerce_order_status_pending_to_{$to}";
+			}
+		}
+
+		return $transitions;
+	}
+
+	/**
+	 * Pide a WooCommerce que trate esos pasos como los suyos.
+	 *
+	 * Al pasar por su lista, respetan el envío en segundo plano si la tienda
+	 * lo tiene activo.
+	 *
+	 * @param string[] $actions Acciones que disparan correos.
+	 * @return string[]
+	 */
+	public function add_payment_transitions( $actions ) {
+		return array_merge( $actions, array_keys( self::get_payment_transitions() ) );
 	}
 
 	/**

@@ -357,7 +357,7 @@ class IWQ_PDF_Blocks {
 		$order = $quote->get_order();
 		$rows  = array(
 			__( 'Número', 'imagina-woo-quotes' ) => $order->get_order_number(),
-			__( 'Fecha', 'imagina-woo-quotes' )  => wc_format_datetime( $order->get_date_created() ),
+			__( 'Fecha', 'imagina-woo-quotes' )  => wc_format_datetime( $quote->get_request_date() ),
 		);
 
 		if ( $quote->get_expiry_date() ) {

@@ -17,6 +17,12 @@ defined( 'ABSPATH' ) || exit;
 class IWQ_PDF {
 
 	/**
+	 * Versión del plugin con la que se generó el PDF guardado. Sin ella, el
+	 * documento se vuelve a generar.
+	 */
+	const META_VERSION = '_iwq_pdf_version';
+
+	/**
 	 * Constructor.
 	 */
 	public function __construct() {
@@ -44,7 +50,7 @@ class IWQ_PDF {
 	public static function get_or_generate( $order_id, $force = false ) {
 		$order = wc_get_order( $order_id );
 
-		if ( ! $order || ! iwq_is_quote( $order ) ) {
+		if ( ! $order || ! iwq_has_quote( $order ) ) {
 			return false;
 		}
 
@@ -67,7 +73,7 @@ class IWQ_PDF {
 
 		// Un PDF generado por otra versión del plugin se descarta: así una
 		// corrección en el render llega a los documentos ya cacheados.
-		$same_version = IWQ_VERSION === $order->get_meta( '_iwq_pdf_version' );
+		$same_version = IWQ_VERSION === $order->get_meta( self::META_VERSION );
 
 		if ( ! $force && $same_version && is_readable( $path ) && filemtime( $path ) >= $stamp ) {
 			return $path;
@@ -119,7 +125,7 @@ class IWQ_PDF {
 			file_put_contents( $path, $dompdf->output() );
 
 			$order->update_meta_data( IWQ_Quote::META_PDF_FILE, basename( $path ) );
-			$order->update_meta_data( '_iwq_pdf_version', IWQ_VERSION );
+			$order->update_meta_data( self::META_VERSION, IWQ_VERSION );
 			$order->save();
 
 			return $path;
@@ -300,7 +306,7 @@ class IWQ_PDF {
 
 		$order = wc_get_order( $order_id );
 
-		if ( ! $order || ! iwq_is_quote( $order ) ) {
+		if ( ! $order || ! iwq_has_quote( $order ) ) {
 			wp_die( esc_html__( 'Ese presupuesto no existe.', 'imagina-woo-quotes' ), 404 );
 		}
 

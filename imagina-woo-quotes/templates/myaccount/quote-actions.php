@@ -14,7 +14,7 @@ $iwq_thread = $quote->get_negotiation_thread();
 ?>
 <section class="iwq iwq-quote-response">
 
-	<?php if ( $quote->get_expiry_date() ) : ?>
+	<?php if ( $quote->get_expiry_date() && in_array( $order->get_status(), array( 'iwq-pending', 'iwq-expired' ), true ) ) : ?>
 		<p class="iwq-expiry-notice">
 			<?php
 			$iwq_days = $quote->get_days_to_expiry();
@@ -31,6 +31,14 @@ $iwq_thread = $quote->get_negotiation_thread();
 				);
 			}
 			?>
+		</p>
+	<?php endif; ?>
+
+	<?php if ( iwq_option_enabled( 'pdf_enabled', true ) && IWQ_PDF::is_available() ) : ?>
+		<p>
+			<a href="<?php echo esc_url( IWQ_PDF::get_download_url( $order ) ); ?>" target="_blank" rel="noopener">
+				<?php esc_html_e( 'Descargar el presupuesto en PDF', 'imagina-woo-quotes' ); ?>
+			</a>
 		</p>
 	<?php endif; ?>
 

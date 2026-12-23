@@ -17,7 +17,7 @@ $iwq_show_form    = ! $iwq_is_empty || iwq_option_enabled( 'show_form_when_empty
 $iwq_woo_style    = 'plugin' !== IWQ_Design::get( 'page_list_style' );
 $iwq_button_class = $iwq_woo_style ? IWQ_Design::get_theme_button_class() : 'iwq-add-button';
 ?>
-<div class="<?php echo esc_attr( implode( ' ', $iwq_page_classes ) ); ?>">
+<div class="<?php echo esc_attr( implode( ' ', $iwq_page_classes ) ); ?>" data-iwq-state="<?php echo esc_attr( wp_json_encode( IWQ_Session::get_state() ) ); ?>">
 
 	<?php
 	// Los avisos de aceptar, rechazar o enlace caducado llegan aquí por la
@@ -28,17 +28,14 @@ $iwq_button_class = $iwq_woo_style ? IWQ_Design::get_theme_button_class() : 'iwq
 	}
 	?>
 
-	<?php if ( $iwq_is_empty ) : ?>
+	<?php // Se imprime siempre: el front lo muestra al quitar el último producto. ?>
+	<div class="iwq-empty"<?php echo $iwq_is_empty ? '' : ' hidden'; ?>>
+		<p><?php esc_html_e( 'Todavía no has añadido ningún producto a tu presupuesto.', 'imagina-woo-quotes' ); ?></p>
 
-		<div class="iwq-empty">
-			<p><?php esc_html_e( 'Todavía no has añadido ningún producto a tu presupuesto.', 'imagina-woo-quotes' ); ?></p>
-
-			<a class="<?php echo esc_attr( $iwq_woo_style ? $iwq_button_class . ' wc-backward' : 'iwq-add-button' ); ?>" href="<?php echo esc_url( wc_get_page_permalink( 'shop' ) ); ?>">
-				<?php esc_html_e( 'Ver el catálogo', 'imagina-woo-quotes' ); ?>
-			</a>
-		</div>
-
-	<?php endif; ?>
+		<a class="<?php echo esc_attr( $iwq_woo_style ? $iwq_button_class . ' wc-backward' : 'iwq-add-button' ); ?>" href="<?php echo esc_url( wc_get_page_permalink( 'shop' ) ); ?>">
+			<?php esc_html_e( 'Ver el catálogo', 'imagina-woo-quotes' ); ?>
+		</a>
+	</div>
 
 	<div class="iwq-quote-page__layout">
 
@@ -74,7 +71,7 @@ $iwq_button_class = $iwq_woo_style ? IWQ_Design::get_theme_button_class() : 'iwq
 
 	<?php if ( $iwq_show_form ) : ?>
 
-		<div class="iwq-quote-page__form">
+		<div class="iwq-quote-page__form<?php echo iwq_option_enabled( 'show_form_when_empty' ) ? '' : ' iwq-has-items'; ?>">
 			<h2><?php echo esc_html( iwq_get_option( 'form_title', __( 'Cuéntanos qué necesitas', 'imagina-woo-quotes' ) ) ); ?></h2>
 
 			<form class="iwq-request-form" method="post" enctype="multipart/form-data" novalidate>

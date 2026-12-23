@@ -14,6 +14,8 @@ class IWQ_Quote {
 
 	const META_IS_QUOTE     = '_iwq_is_quote';
 	const META_EXPIRY       = '_iwq_expiry_date';
+	const META_EXPIRY_AUTO  = '_iwq_expiry_auto';
+	const META_REQUESTED_AT = '_iwq_requested_at';
 	const META_SENT_AT      = '_iwq_sent_at';
 	const META_RESPONDED_AT = '_iwq_responded_at';
 	const META_FORM_DATA    = '_iwq_form_data';
@@ -64,6 +66,20 @@ class IWQ_Quote {
 		return $this->order->get_id();
 	}
 
+	/**
+	 * Fecha en la que el cliente hizo la solicitud.
+	 *
+	 * Al pagar, la fecha del pedido puede pasar a ser la de la venta; el
+	 * documento del presupuesto debe seguir mostrando la suya.
+	 *
+	 * @return WC_DateTime|null
+	 */
+	public function get_request_date() {
+		$requested = (int) $this->order->get_meta( self::META_REQUESTED_AT );
+
+		return $requested ? wc_string_to_datetime( gmdate( 'Y-m-d\TH:i:s\Z', $requested ) ) : $this->order->get_date_created();
+	}
+
 	/* ---------------------------------------------------------------------
 	 * Transiciones de estado
 	 * ------------------------------------------------------------------ */
@@ -72,6 +88,8 @@ class IWQ_Quote {
 	 * Marca el presupuesto como enviado al cliente.
 	 *
 	 * Fija la fecha de vencimiento, recalcula totales y dispara el email.
+	 * También sirve para mandar una versión nueva de un presupuesto que el
+	 * cliente ya tiene: tras una contraoferta o un cambio de precios.
 	 *
 	 * @param bool $notify Si false, no se envía el email al cliente.
 	 * @return bool True si la transición se aplicó.
@@ -81,8 +99,11 @@ class IWQ_Quote {
 			return false;
 		}
 
+		$is_resend = 'iwq-pending' === $this->order->get_status();
+
 		$this->order->calculate_totals( true );
 		$this->set_expiry_from_settings();
+		$this->order->update_meta_data( self::META_IS_QUOTE, 'yes' );
 
 		// Una vez valorado por la tienda, el presupuesto siempre muestra
 		// sus precios: es justamente lo que el cliente pidió.
@@ -90,10 +111,18 @@ class IWQ_Quote {
 		$this->order->update_meta_data( self::META_SENT_AT, time() );
 		$this->order->delete_meta_data( self::META_REMINDERS );
 
-		$this->order->set_status(
-			'iwq-pending',
-			__( 'Presupuesto enviado al cliente.', 'imagina-woo-quotes' )
-		);
+		// El documento que recibe el cliente se genera siempre de nuevo.
+		$this->order->delete_meta_data( IWQ_PDF::META_VERSION );
+
+		if ( $is_resend ) {
+			$this->register_resend();
+		} else {
+			$this->order->set_status(
+				'iwq-pending',
+				__( 'Presupuesto enviado al cliente.', 'imagina-woo-quotes' )
+			);
+		}
+
 		$this->order->save();
 
 		if ( $notify ) {
@@ -109,6 +138,39 @@ class IWQ_Quote {
 		}
 
 		return true;
+	}
+
+	/**
+	 * Deja constancia de una versión nueva del presupuesto.
+	 *
+	 * El estado no cambia, así que WooCommerce no anota nada por sí solo. Si
+	 * había una contraoferta sin responder, la versión nueva es la respuesta.
+	 *
+	 * @return void
+	 */
+	private function register_resend() {
+		$total = html_entity_decode( wp_strip_all_tags( wc_price( $this->order->get_total(), array( 'currency' => $this->order->get_currency() ) ) ), ENT_QUOTES, 'UTF-8' );
+
+		$this->order->add_order_note(
+			sprintf(
+				/* translators: %s: importe del presupuesto. */
+				__( 'Presupuesto actualizado y reenviado al cliente. Total: %s.', 'imagina-woo-quotes' ),
+				$total
+			)
+		);
+
+		if ( $this->get_latest_counter_offer() ) {
+			$this->add_negotiation_entry(
+				array(
+					'author'  => 'admin',
+					'message' => sprintf(
+						/* translators: %s: importe del presupuesto. */
+						__( 'Hemos actualizado el presupuesto. El nuevo total es %s.', 'imagina-woo-quotes' ),
+						$total
+					),
+				)
+			);
+		}
 	}
 
 	/**
@@ -217,7 +279,7 @@ class IWQ_Quote {
 	 */
 	public function can_transition_to( $to ) {
 		$map = array(
-			'iwq-pending'  => array( 'iwq-new', 'iwq-expired', 'iwq-rejected' ),
+			'iwq-pending'  => array( 'iwq-new', 'iwq-pending', 'iwq-expired', 'iwq-rejected' ),
 			'iwq-accepted' => array( 'iwq-pending' ),
 			'iwq-rejected' => array( 'iwq-pending' ),
 			'iwq-expired'  => array( 'iwq-pending' ),
@@ -255,16 +317,21 @@ class IWQ_Quote {
 		}
 
 		// Se respeta una fecha puesta a mano, salvo que ya haya pasado: al
-		// reenviar un presupuesto vencido, mantenerla lo dejaría vencido.
-		$current = (int) $this->order->get_meta( self::META_EXPIRY );
+		// reenviar un presupuesto vencido, mantenerla lo dejaría vencido. La
+		// que calculó el plugin en el envío anterior sí se renueva. Se
+		// comparan los días porque la pantalla del pedido guarda sin hora.
+		$current   = (int) $this->order->get_meta( self::META_EXPIRY );
+		$automatic = (int) $this->order->get_meta( self::META_EXPIRY_AUTO );
 
-		if ( $current > time() ) {
+		if ( $current > time() && gmdate( 'Y-m-d', $current ) !== gmdate( 'Y-m-d', $automatic ) ) {
 			return;
 		}
 
-		$days = max( 1, (int) iwq_get_option( 'expiry_days', 7 ) );
+		$days   = max( 1, (int) iwq_get_option( 'expiry_days', 7 ) );
+		$expiry = time() + ( $days * DAY_IN_SECONDS );
 
-		$this->set_expiry_date( time() + ( $days * DAY_IN_SECONDS ) );
+		$this->set_expiry_date( $expiry );
+		$this->order->update_meta_data( self::META_EXPIRY_AUTO, $expiry );
 	}
 
 	/**
@@ -416,7 +483,12 @@ class IWQ_Quote {
 		$thread = array_reverse( $this->get_negotiation_thread() );
 
 		foreach ( $thread as $entry ) {
-			if ( 'customer' === $entry['author'] && ! empty( $entry['offer'] ) ) {
+			// La tienda habló después: ya está respondida.
+			if ( 'admin' === $entry['author'] ) {
+				return null;
+			}
+
+			if ( ! empty( $entry['offer'] ) ) {
 				return $entry;
 			}
 		}
@@ -641,14 +713,14 @@ class IWQ_Quote {
 	}
 
 	/**
-	 * Comprueba si ya se envió un recordatorio concreto.
+	 * Momento en que se envió un recordatorio concreto.
 	 *
 	 * @param string $type Identificador del recordatorio.
-	 * @return bool
+	 * @return int Marca de tiempo, o 0 si no se envió.
 	 */
-	public function reminder_was_sent( $type ) {
+	public function get_reminder_time( $type ) {
 		$sent = $this->order->get_meta( self::META_REMINDERS );
 
-		return is_array( $sent ) && isset( $sent[ $type ] );
+		return is_array( $sent ) && isset( $sent[ $type ] ) ? (int) $sent[ $type ] : 0;
 	}
 }

@@ -37,6 +37,7 @@ class IWQ_Order_Statuses {
 		add_filter( 'wc_order_statuses', array( __CLASS__, 'add_to_order_statuses' ) );
 		add_filter( 'woocommerce_reports_order_statuses', array( __CLASS__, 'exclude_from_reports' ) );
 		add_filter( 'woocommerce_analytics_excluded_order_statuses', array( __CLASS__, 'exclude_from_analytics' ) );
+		add_action( 'woocommerce_order_status_changed', array( __CLASS__, 'mark_as_quote' ), 5, 4 );
 		add_action( 'woocommerce_order_status_changed', array( __CLASS__, 'date_sale_on_payment' ), 10, 4 );
 		add_filter( 'wc_order_is_editable', array( __CLASS__, 'make_editable' ), 10, 2 );
 		add_filter( 'woocommerce_valid_order_statuses_for_payment', array( __CLASS__, 'valid_for_payment' ), 10, 2 );
@@ -167,6 +168,27 @@ class IWQ_Order_Statuses {
 	}
 
 	/**
+	 * Marca el pedido como presupuesto en cuanto pasa por uno de sus estados.
+	 *
+	 * La marca sobrevive al pago. Cubre también los presupuestos que la tienda
+	 * crea a mano desde Pedidos, que no pasan por el formulario.
+	 *
+	 * @param int      $order_id ID del pedido.
+	 * @param string   $from     Estado anterior, sin prefijo.
+	 * @param string   $to       Estado nuevo, sin prefijo.
+	 * @param WC_Order $order    Pedido.
+	 * @return void
+	 */
+	public static function mark_as_quote( $order_id, $from, $to, $order ) {
+		if ( ! array_intersect( array( $from, $to ), iwq_get_quote_statuses() ) || 'yes' === $order->get_meta( IWQ_Quote::META_IS_QUOTE ) ) {
+			return;
+		}
+
+		$order->update_meta_data( IWQ_Quote::META_IS_QUOTE, 'yes' );
+		$order->save_meta_data();
+	}
+
+	/**
 	 * Fecha la venta en el momento del pago.
 	 *
 	 * Un presupuesto aceptado y pagado se convierte en pedido, pero su fecha
@@ -198,7 +220,7 @@ class IWQ_Order_Statuses {
 
 		$order->set_date_created( time() );
 		$order->update_meta_data( '_iwq_sale_dated', 'yes' );
-		$order->update_meta_data( '_iwq_requested_at', $requested ? $requested->getTimestamp() : 0 );
+		$order->update_meta_data( IWQ_Quote::META_REQUESTED_AT, $requested ? $requested->getTimestamp() : 0 );
 		$order->add_order_note(
 			sprintf(
 				/* translators: %s: fecha de la solicitud. */

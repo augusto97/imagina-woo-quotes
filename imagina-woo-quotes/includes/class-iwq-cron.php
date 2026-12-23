@@ -13,6 +13,11 @@ defined( 'ABSPATH' ) || exit;
 class IWQ_Cron {
 
 	/**
+	 * Presupuestos que se tramitan como mucho en cada ejecución.
+	 */
+	const BATCH = 50;
+
+	/**
 	 * Constructor.
 	 */
 	public function __construct() {
@@ -52,30 +57,14 @@ class IWQ_Cron {
 			return;
 		}
 
-		$orders = wc_get_orders(
-			array(
-				'status'     => array( 'iwq-pending' ),
-				'limit'      => 100,
-				'meta_query' => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
-					array(
-						'key'     => IWQ_Quote::META_EXPIRY,
-						'value'   => time(),
-						'compare' => '<',
-						'type'    => 'NUMERIC',
-					),
-				),
-			)
-		);
-
-		foreach ( $orders as $order ) {
-			$quote = new IWQ_Quote( $order );
-
-			// El objeto vuelve a comprobar la fecha: entre la consulta y este
-			// punto el administrador puede haberla ampliado.
-			if ( $quote->is_expired() ) {
-				$quote->expire();
+		$this->process(
+			'iwq_check_expiration',
+			1,
+			time() - 1,
+			static function ( $quote ) {
+				return $quote->expire();
 			}
-		}
+		);
 	}
 
 	/**
@@ -88,36 +77,77 @@ class IWQ_Cron {
 			return;
 		}
 
-		$days   = max( 1, (int) iwq_get_option( 'reminder_days_before', 2 ) );
-		$window = time() + ( $days * DAY_IN_SECONDS );
+		$ahead  = max( 1, (int) iwq_get_option( 'reminder_days_before', 2 ) ) * DAY_IN_SECONDS;
+		$mailer = WC()->mailer()->get_emails();
 
-		$orders = wc_get_orders(
+		if ( ! isset( $mailer['IWQ_Email_Reminder'] ) ) {
+			return;
+		}
+
+		$this->process(
+			'iwq_send_reminders',
+			time(),
+			time() + $ahead,
+			static function ( $quote ) use ( $mailer, $ahead ) {
+				// Solo cuenta el recordatorio de este vencimiento: si la tienda
+				// amplió la fecha después, toca avisar de la nueva.
+				if ( $quote->get_reminder_time( 'expiry' ) >= $quote->get_expiry_date() - $ahead ) {
+					return false;
+				}
+
+				$mailer['IWQ_Email_Reminder']->trigger( $quote->get_id() );
+				$quote->mark_reminder_sent( 'expiry' );
+
+				return true;
+			}
+		);
+	}
+
+	/**
+	 * Recorre los presupuestos enviados que vencen entre dos fechas.
+	 *
+	 * El filtro va en `meta_key` y `meta_value` porque el almacén clásico de
+	 * pedidos descarta `meta_query` sin avisar. Aun así la fecha se comprueba
+	 * otra vez en cada pedido: mandar un aviso equivocado a un cliente es peor
+	 * que consultar de más. Si quedan muchos, sigue un minuto después para no
+	 * agotar el tiempo del servidor.
+	 *
+	 * @param string   $hook     Tarea que continúa el trabajo pendiente.
+	 * @param int      $from     Vencimiento mínimo, incluido.
+	 * @param int      $to       Vencimiento máximo, incluido.
+	 * @param callable $callback Recibe el presupuesto; devuelve true si actuó.
+	 * @return void
+	 */
+	private function process( $hook, $from, $to, $callback ) {
+		$ids = wc_get_orders(
 			array(
-				'status'     => array( 'iwq-pending' ),
-				'limit'      => 100,
-				'meta_query' => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
-					array(
-						'key'     => IWQ_Quote::META_EXPIRY,
-						'value'   => array( time(), $window ),
-						'compare' => 'BETWEEN',
-						'type'    => 'NUMERIC',
-					),
-				),
+				'status'       => array( 'iwq-pending' ),
+				'limit'        => -1,
+				'return'       => 'ids',
+				'meta_key'     => IWQ_Quote::META_EXPIRY, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
+				'meta_value'   => array( $from, $to ), // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
+				'meta_compare' => 'BETWEEN',
+				'meta_type'    => 'NUMERIC',
 			)
 		);
 
-		$mailer = WC()->mailer()->get_emails();
+		$done = 0;
 
-		foreach ( $orders as $order ) {
-			$quote = new IWQ_Quote( $order );
+		foreach ( $ids as $id ) {
+			$quote  = iwq_get_quote( $id );
+			$expiry = $quote ? $quote->get_expiry_date() : 0;
 
-			if ( $quote->reminder_was_sent( 'expiry' ) ) {
+			if ( ! $quote || 'iwq-pending' !== $quote->get_order()->get_status() || $expiry < $from || $expiry > $to ) {
 				continue;
 			}
 
-			if ( isset( $mailer['IWQ_Email_Reminder'] ) ) {
-				$mailer['IWQ_Email_Reminder']->trigger( $order->get_id() );
-				$quote->mark_reminder_sent( 'expiry' );
+			if ( $done >= self::BATCH ) {
+				wp_schedule_single_event( time() + MINUTE_IN_SECONDS, $hook );
+				return;
+			}
+
+			if ( $callback( $quote ) ) {
+				++$done;
 			}
 		}
 	}
