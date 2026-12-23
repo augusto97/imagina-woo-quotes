@@ -21,18 +21,11 @@ $iwq_part = static function ( $part, $args = array() ) use ( $order, $quote, $se
 	iwq_get_template( 'emails/parts/' . $part . '.php', array_merge( compact( 'order', 'quote', 'sent_to_admin' ), $args ) );
 };
 ?>
-<p>
-	<?php
-	printf(
-		/* translators: %s: nombre del cliente. */
-		esc_html__( 'Hola %s:', 'imagina-woo-quotes' ),
-		esc_html( $order->get_billing_first_name() )
-	);
-	?>
-</p>
-<p><?php esc_html_e( 'Ya tenemos listo tu presupuesto. Aquí tienes el detalle; también va adjunto en PDF.', 'imagina-woo-quotes' ); ?></p>
+<p><?php echo esc_html( iwq_get_greeting( $order ) ); ?></p>
+<p><?php esc_html_e( 'Ya tenemos listo tu presupuesto. Aquí tienes el detalle.', 'imagina-woo-quotes' ); ?></p>
 
 <?php
+$iwq_part( 'message', array( 'entry' => $quote->get_send_message() ) );
 $iwq_part( 'summary' );
 $iwq_part( 'items' );
 
@@ -47,15 +40,7 @@ if ( $quote->is_actionable() ) {
 		)
 	);
 
-	if ( iwq_option_enabled( 'allow_counter_offers', true ) && $order->get_customer_id() ) {
-		echo '<p class="iwq-muted">';
-		printf(
-			/* translators: %s: enlace a Mi Cuenta. */
-			esc_html__( '¿Quieres proponer otro precio? Puedes hacerlo desde %s.', 'imagina-woo-quotes' ),
-			'<a href="' . esc_url( $order->get_view_order_url() ) . '">' . esc_html__( 'tu cuenta', 'imagina-woo-quotes' ) . '</a>'
-		);
-		echo '</p>';
-	}
+	$iwq_part( 'view-link' );
 }
 
 if ( $additional_content ) {

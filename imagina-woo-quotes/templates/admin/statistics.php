@@ -49,6 +49,12 @@ $iwq_periods = array(
 		</div>
 
 		<div class="iwq-kpi">
+			<span class="iwq-kpi__label"><?php esc_html_e( 'Tasa de pago', 'imagina-woo-quotes' ); ?></span>
+			<span class="iwq-kpi__value"><?php echo esc_html( number_format_i18n( $data['pay_rate'], 1 ) ); ?>%</span>
+			<span class="iwq-kpi__help"><?php esc_html_e( 'De los aceptados, cuántos se han cobrado.', 'imagina-woo-quotes' ); ?></span>
+		</div>
+
+		<div class="iwq-kpi">
 			<span class="iwq-kpi__label"><?php esc_html_e( 'Tasa de respuesta', 'imagina-woo-quotes' ); ?></span>
 			<span class="iwq-kpi__value"><?php echo esc_html( number_format_i18n( $data['response_rate'], 1 ) ); ?>%</span>
 		</div>
@@ -76,7 +82,7 @@ $iwq_periods = array(
 							<?php $iwq_percent = round( $iwq_count / $data['total'] * 100, 1 ); ?>
 
 							<div class="iwq-bar">
-								<span class="iwq-bar__label"><?php echo esc_html( iwq_get_status_label( $iwq_status ) ); ?></span>
+								<span class="iwq-bar__label"><?php echo esc_html( 'paid' === $iwq_status ? __( 'Pagado', 'imagina-woo-quotes' ) : iwq_get_status_label( $iwq_status ) ); ?></span>
 
 								<span class="iwq-bar__track">
 									<span

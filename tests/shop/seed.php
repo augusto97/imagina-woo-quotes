@@ -58,6 +58,38 @@ foreach ( array( '120 cm' => '450', '180 cm' => '650' ) as $width => $price ) {
 
 WC_Product_Variable::sync( $table->get_id() );
 
+// Solo a presupuesto, con el precio oculto. Los importes son fáciles de buscar.
+$lamp = new WC_Product_Simple();
+$lamp->set_name( 'Lámpara a medida' );
+$lamp->set_slug( 'lampara-a-medida' );
+$lamp->set_regular_price( '9876' );
+$lamp->update_meta_data( '_iwq_mode', 'only' );
+$lamp->save();
+$ids['lamp'] = $lamp->get_id();
+
+$wardrobe = new WC_Product_Variable();
+$wardrobe->set_name( 'Armario a medida' );
+$wardrobe->set_slug( 'armario-a-medida' );
+$wardrobe->set_attributes( array( $attribute ) );
+$wardrobe->update_meta_data( '_iwq_mode', 'only' );
+$wardrobe->save();
+$ids['wardrobe'] = $wardrobe->get_id();
+
+$variation = new WC_Product_Variation();
+$variation->set_parent_id( $wardrobe->get_id() );
+$variation->set_attributes( array( 'ancho' => '120 cm' ) );
+$variation->set_regular_price( '8765' );
+$variation->save();
+WC_Product_Variable::sync( $wardrobe->get_id() );
+
+$stool = new WC_Product_Simple();
+$stool->set_name( 'Taburete agotado' );
+$stool->set_slug( 'taburete-agotado' );
+$stool->set_regular_price( '35' );
+$stool->set_stock_status( 'outofstock' );
+$stool->save();
+$ids['stool'] = $stool->get_id();
+
 $ids['customer'] = wc_create_new_customer( 'cliente@example.com', 'cliente', 'cliente' );
 
 foreach ( array( 'first_name' => 'Ana', 'last_name' => 'Pérez', 'email' => 'cliente@example.com' ) as $key => $value ) {

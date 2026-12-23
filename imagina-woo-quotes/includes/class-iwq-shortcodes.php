@@ -35,12 +35,11 @@ class IWQ_Shortcodes {
 
 		IWQ_Frontend::require_assets();
 
-		// Quien llega desde el email a aceptar o rechazar ve su presupuesto,
-		// no la lista.
-		$confirmation = IWQ_Request_Handler::get_confirmation_html();
+		// Quien llega desde un enlace del correo ve su presupuesto, no la lista.
+		$public_view = IWQ_Request_Handler::get_public_view_html();
 
-		if ( $confirmation ) {
-			return $confirmation;
+		if ( $public_view ) {
+			return $public_view;
 		}
 
 		return iwq_get_template(

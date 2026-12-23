@@ -34,13 +34,7 @@ class IWQ_Install {
 	 * @return void
 	 */
 	public static function deactivate() {
-		foreach ( array( 'iwq_check_expiration', 'iwq_send_reminders', 'iwq_clean_sessions' ) as $hook ) {
-			$timestamp = wp_next_scheduled( $hook );
-
-			if ( $timestamp ) {
-				wp_unschedule_event( $timestamp, $hook );
-			}
-		}
+		IWQ_Cron::unschedule();
 	}
 
 	/**
@@ -96,6 +90,7 @@ class IWQ_Install {
 		return array(
 			// Comportamiento general.
 			'enabled'                  => 'yes',
+			'delete_data'              => 'no',
 			'allow_guests'             => 'yes',
 			'rate_limit'               => 5,
 			'hide_price'               => 'no',
@@ -116,8 +111,6 @@ class IWQ_Install {
 			'reminders_enabled'        => 'yes',
 			'allow_counter_offers'     => 'yes',
 			'redirect_to_payment'      => 'yes',
-			'allow_customer_notes'     => 'yes',
-			'allow_quantity_change'    => 'yes',
 			'min_quantity'             => 0,
 			'max_quantity'             => 0,
 			'sale_date'                => 'paid',
@@ -157,20 +150,33 @@ class IWQ_Install {
 	/**
 	 * Completa la instalación cuando el plugin se actualizó sin pasar por la
 	 * activación (subida por FTP, actualizadores que activan en silencio,
-	 * WP-CLI): siembra las opciones nuevas, las capacidades y la carpeta de
-	 * adjuntos. Se ejecuta una vez por versión.
+	 * WP-CLI): siembra las opciones nuevas, las capacidades, la carpeta de
+	 * adjuntos y las rutas de Mi cuenta. En una instalación nueva crea también
+	 * la página de solicitud. Se ejecuta una vez por versión.
 	 *
 	 * @return void
 	 */
 	public static function maybe_update() {
-		if ( IWQ_VERSION === get_option( 'iwq_version' ) ) {
+		$installed = get_option( 'iwq_version' );
+
+		if ( IWQ_VERSION === $installed ) {
 			return;
+		}
+
+		// Solo la primera vez: en una actualización, si la página no está es
+		// porque la tienda la quitó.
+		if ( ! $installed ) {
+			self::create_pages();
 		}
 
 		self::add_default_options();
 		self::add_capabilities();
 		self::create_upload_dir();
 
+		// Se vuelven a programar con el horario de esta versión.
+		IWQ_Cron::unschedule();
+
+		update_option( 'iwq_flush_rewrite_rules', 'yes' );
 		update_option( 'iwq_version', IWQ_VERSION );
 	}
 
@@ -193,8 +199,26 @@ class IWQ_Install {
 	 * @return void
 	 */
 	private static function add_capabilities() {
-		$caps = array(
-			'manage_iwq_quotes',
+		foreach ( array( 'administrator', 'shop_manager' ) as $role_name ) {
+			$role = get_role( $role_name );
+
+			if ( ! $role ) {
+				continue;
+			}
+
+			foreach ( self::get_capabilities() as $cap ) {
+				$role->add_cap( $cap );
+			}
+		}
+	}
+
+	/**
+	 * Capacidades propias del plugin.
+	 *
+	 * @return string[]
+	 */
+	public static function get_capabilities() {
+		return array(
 			'edit_iwq_pdf_template',
 			'read_iwq_pdf_template',
 			'delete_iwq_pdf_template',
@@ -209,18 +233,6 @@ class IWQ_Install {
 			'edit_private_iwq_pdf_templates',
 			'edit_published_iwq_pdf_templates',
 		);
-
-		foreach ( array( 'administrator', 'shop_manager' ) as $role_name ) {
-			$role = get_role( $role_name );
-
-			if ( ! $role ) {
-				continue;
-			}
-
-			foreach ( $caps as $cap ) {
-				$role->add_cap( $cap );
-			}
-		}
 	}
 
 	/**

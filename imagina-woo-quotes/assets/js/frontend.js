@@ -33,13 +33,6 @@
 	}
 
 	/**
-	 * Envía una petición al servidor.
-	 *
-	 * @param {string} action Acción de WooCommerce.
-	 * @param {Object} data   Pares clave/valor a enviar.
-	 * @return {Promise<Object>} Cuerpo `data` de la respuesta.
-	 */
-	/**
 	 * Indica si la respuesta es un rechazo por nonce caducado.
 	 *
 	 * @param {Object} json Respuesta del servidor.
@@ -122,6 +115,13 @@
 			} );
 	}
 
+	/**
+	 * Envía una petición al servidor.
+	 *
+	 * @param {string} action Acción de WooCommerce.
+	 * @param {Object} data   Pares clave/valor a enviar.
+	 * @return {Promise<Object>} Cuerpo `data` de la respuesta.
+	 */
 	function post( action, data ) {
 		var body = new FormData();
 
@@ -153,6 +153,28 @@
 
 			return json.data;
 		} );
+	}
+
+	var lastChange = Promise.resolve();
+
+	/**
+	 * Envía un cambio de la lista cuando termine el anterior.
+	 *
+	 * La sesión de WooCommerce se guarda entera en cada petición: dos cambios
+	 * a la vez se pisarían y uno de los dos se perdería.
+	 *
+	 * @param {string} action Acción de WooCommerce.
+	 * @param {Object} data   Pares clave/valor a enviar.
+	 * @return {Promise<Object>} Cuerpo `data` de la respuesta.
+	 */
+	function change( action, data ) {
+		var request = lastChange.then( function () {
+			return post( action, data );
+		} );
+
+		lastChange = request.catch( function () {} );
+
+		return request;
 	}
 
 	/**
@@ -378,15 +400,19 @@
 		}
 
 		var form = findCartForm( button );
+		// Un producto que no se puede comprar no tiene formulario: la cantidad
+		// la pone el propio plugin junto al botón.
+		var own = button.closest( '.iwq-single' );
 		// Un producto agrupado usa `quantity[ID]` para cada hijo: esas
 		// cantidades no son la del producto y se dejan fuera.
-		var quantityInput = form && form.querySelector( '[name="quantity"]' );
+		var quantityInput = form ? form.querySelector( '[name="quantity"]' ) : own && own.querySelector( '[name="iwq_quantity"]' );
 		var variationInput = form && form.querySelector( '[name="variation_id"]' );
 
 		var payload = {
 			product_id: button.dataset.productId,
 			quantity: quantityInput ? quantityInput.value : 1,
-			variation_id: variationInput ? variationInput.value : 0
+			variation_id: variationInput ? variationInput.value : 0,
+			with_html: opensDrawer() ? 1 : null
 		};
 
 		// Recogemos los atributos elegidos de un producto variable.
@@ -399,7 +425,7 @@
 		button.classList.add( 'is-loading' );
 		button.setAttribute( 'aria-busy', 'true' );
 
-		post( 'iwq_add_item', payload )
+		change( 'iwq_add_item', payload )
 			.then( function ( data ) {
 				writeState( { count: data.count, ids: data.ids } );
 				syncUI( data );
@@ -410,8 +436,8 @@
 					return;
 				}
 
-				if ( settings.openAfterAdd ) {
-					openDrawer();
+				if ( opensDrawer() ) {
+					openDrawer( data );
 				}
 			} )
 			.catch( function ( error ) {
@@ -438,9 +464,20 @@
 	var lastFocused = null;
 
 	/**
-	 * Abre el panel lateral y carga su contenido.
+	 * Indica si al añadir un producto se abre el panel.
+	 *
+	 * @return {boolean}
 	 */
-	function openDrawer() {
+	function opensDrawer() {
+		return !! settings.openAfterAdd && ! settings.redirect && !! document.getElementById( 'iwq-drawer' );
+	}
+
+	/**
+	 * Abre el panel lateral con el contenido recibido o, si no lo hay, lo pide.
+	 *
+	 * @param {Object} [data] Respuesta del servidor que ya trae el contenido.
+	 */
+	function openDrawer( data ) {
 		drawer = drawer || document.getElementById( 'iwq-drawer' );
 
 		if ( ! drawer ) {
@@ -459,7 +496,11 @@
 		void drawer.offsetWidth;
 		drawer.classList.add( 'is-open' );
 
-		loadDrawerContent();
+		if ( data && typeof data.html === 'string' ) {
+			fillDrawer( data );
+		} else {
+			loadDrawerContent();
+		}
 
 		var closeButton = drawer.querySelector( '.iwq-drawer__close' );
 
@@ -517,8 +558,13 @@
 			return;
 		}
 
-		var focusables = drawer.querySelectorAll(
-			'a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])'
+		// Solo lo que se ve: el panel guarda a la vez el pie y el aviso de
+		// lista vacía, y uno de los dos está siempre oculto.
+		var focusables = Array.prototype.filter.call(
+			drawer.querySelectorAll( 'a[href]:not([tabindex="-1"]), button:not([disabled]), input:not([disabled]), select, textarea, [tabindex="0"]' ),
+			function ( node ) {
+				return node.getClientRects().length > 0;
+			}
 		);
 
 		if ( ! focusables.length ) {
@@ -538,6 +584,17 @@
 	}
 
 	/**
+	 * Pone en el panel el contenido que trae una respuesta del servidor.
+	 *
+	 * @param {Object} data Respuesta con `html` y el estado de la lista.
+	 */
+	function fillDrawer( data ) {
+		drawer.querySelector( '.iwq-drawer__body' ).innerHTML = data.html || '';
+		writeState( { count: data.count, ids: data.ids } );
+		syncUI( data );
+	}
+
+	/**
 	 * Pide al servidor el contenido del panel.
 	 */
 	function loadDrawerContent() {
@@ -549,14 +606,11 @@
 
 		body.setAttribute( 'aria-busy', 'true' );
 
-		post( 'iwq_get_list', {} )
-			.then( function ( data ) {
-				body.innerHTML = data.html || '';
-				writeState( { count: data.count, ids: data.ids } );
-				syncUI( data );
-			} )
+		change( 'iwq_get_list', {} )
+			.then( fillDrawer )
 			.catch( function () {
 				body.textContent = i18n.error;
+				notify( i18n.error, 'error' );
 			} )
 			.finally( function () {
 				body.removeAttribute( 'aria-busy' );
@@ -580,18 +634,69 @@
 		}
 
 		row.classList.add( 'is-removing' );
+		clearTimeout( quantityTimers[ row.dataset.itemKey ] );
+		delete quantityTimers[ row.dataset.itemKey ];
 
-		post( 'iwq_remove_item', { key: row.dataset.itemKey } )
+		change( 'iwq_remove_item', { key: row.dataset.itemKey } )
 			.then( function ( data ) {
-				row.remove();
+				var next = getFocusAfterRemoving( row );
+
+				// La misma línea puede estar en la página y en el panel.
+				getRows( row.dataset.itemKey ).forEach( function ( node ) {
+					node.remove();
+				} );
+
 				writeState( { count: data.count, ids: data.ids } );
 				syncUI( data );
 				notify( i18n.itemRemoved, 'success' );
+
+				if ( next ) {
+					next.focus();
+				}
 			} )
 			.catch( function ( error ) {
 				row.classList.remove( 'is-removing' );
 				notify( error.message || i18n.error, 'error' );
 			} );
+	}
+
+	/**
+	 * Filas que muestran una misma línea de la lista.
+	 *
+	 * @param {string} key Clave de la línea.
+	 * @return {HTMLElement[]}
+	 */
+	function getRows( key ) {
+		return Array.prototype.filter.call( document.querySelectorAll( '[data-item-key]' ), function ( node ) {
+			return node.dataset.itemKey === key;
+		} );
+	}
+
+	/**
+	 * Decide dónde dejar el foco al desaparecer una fila.
+	 *
+	 * Sin esto, quien usa teclado o lector de pantalla vuelve al principio de
+	 * la página cada vez que quita un producto.
+	 *
+	 * @param {HTMLElement} row Fila que se va a quitar.
+	 * @return {HTMLElement|null} Null si el foco no estaba en la fila.
+	 */
+	function getFocusAfterRemoving( row ) {
+		if ( ! row.contains( document.activeElement ) ) {
+			return null;
+		}
+
+		var rows = Array.prototype.slice.call( row.parentElement.querySelectorAll( '[data-item-key]' ) );
+		var index = rows.indexOf( row );
+		var near = rows[ index + 1 ] || rows[ index - 1 ];
+
+		if ( near ) {
+			return near.querySelector( '.iwq-remove-item' );
+		}
+
+		var scope = row.closest( '.iwq-drawer, .iwq-quote-page' );
+
+		return scope && scope.querySelector( '.iwq-empty a' );
 	}
 
 	/**
@@ -622,7 +727,10 @@
 		input.dispatchEvent( new Event( 'change', { bubbles: true } ) );
 	}
 
-	var quantityTimer = null;
+	// Un temporizador por línea: cambiar una no cancela lo pendiente en otra.
+	var quantityTimers = {};
+	// Última cantidad enviada de cada línea, mientras el servidor contesta.
+	var quantitiesSent = {};
 
 	/**
 	 * Guarda la nueva cantidad de una línea, agrupando pulsaciones seguidas.
@@ -636,26 +744,99 @@
 			return;
 		}
 
-		clearTimeout( quantityTimer );
+		var key = row.dataset.itemKey;
 
-		quantityTimer = setTimeout( function () {
-			post( 'iwq_update_item', { key: row.dataset.itemKey, quantity: input.value } )
-				.then( function ( data ) {
-					writeState( { count: data.count, ids: data.ids } );
-					syncUI( data );
+		clearTimeout( quantityTimers[ key ] );
+		delete quantityTimers[ key ];
 
-					// La tabla tipo carrito muestra el subtotal de la línea; el
-					// HTML viene de wc_price() en nuestro propio endpoint.
+		// Vacía o a cero es alguien a medio escribir.
+		if ( ! ( parseInt( input.value, 10 ) > 0 ) ) {
+			return;
+		}
+
+		quantityTimers[ key ] = setTimeout( function () {
+			saveQuantity( key, input );
+		}, 500 );
+	}
+
+	/**
+	 * Envía al servidor la cantidad de una línea y refleja la que ha quedado.
+	 *
+	 * @param {string}      key   Clave de la línea.
+	 * @param {HTMLElement} input Campo de cantidad.
+	 */
+	function saveQuantity( key, input ) {
+		var sent = input.value;
+
+		clearTimeout( quantityTimers[ key ] );
+		delete quantityTimers[ key ];
+
+		// El mismo cambio llega por varios eventos: el del navegador, el de
+		// jQuery y el de salir de la casilla.
+		if ( sent === ( quantitiesSent[ key ] || input.defaultValue ) ) {
+			return;
+		}
+
+		quantitiesSent[ key ] = sent;
+
+		change( 'iwq_update_item', { key: key, quantity: sent } )
+			.then( function ( data ) {
+				var saved = String( data.item_quantity || sent );
+				var isLast = quantitiesSent[ key ] === sent && ! quantityTimers[ key ];
+
+				if ( isLast ) {
+					delete quantitiesSent[ key ];
+				}
+
+				writeState( { count: data.count, ids: data.ids } );
+				syncUI( data );
+
+				getRows( key ).forEach( function ( row ) {
+					var field = row.querySelector( '.iwq-quantity' );
+					// El HTML viene de wc_price() en nuestro propio endpoint.
 					var subtotal = row.querySelector( '.iwq-line-subtotal' );
+
+					if ( field && isLast ) {
+						field.defaultValue = saved;
+						field.value = saved;
+					}
 
 					if ( subtotal && data.subtotal ) {
 						subtotal.innerHTML = data.subtotal;
 					}
-				} )
-				.catch( function ( error ) {
-					notify( error.message || i18n.error, 'error' );
 				} );
-		}, 500 );
+
+				if ( saved !== sent ) {
+					notify( i18n.quantityLimited.replace( '%d', saved ), 'success' );
+				}
+			} )
+			.catch( function ( error ) {
+				delete quantitiesSent[ key ];
+				input.value = input.defaultValue;
+				notify( error.message || i18n.error, 'error' );
+			} );
+	}
+
+	/**
+	 * Envía ya las cantidades que estaban esperando y avisa cuando acaben.
+	 *
+	 * @return {Promise} Se resuelve cuando no queda ningún cambio en marcha.
+	 */
+	function flushQuantities() {
+		Object.keys( quantityTimers ).forEach( function ( key ) {
+			getRows( key ).some( function ( row ) {
+				var field = row.querySelector( '.iwq-quantity' );
+
+				if ( field && field.value !== field.defaultValue ) {
+					saveQuantity( key, field );
+					return true;
+				}
+
+				return false;
+			} );
+		} );
+
+		return lastChange;
 	}
 
 	/**
@@ -666,24 +847,32 @@
 			return;
 		}
 
-		post( 'iwq_clear_list', {} )
-			.then( function ( data ) {
-				var body = drawer && drawer.querySelector( '.iwq-drawer__body' );
+		change( 'iwq_clear_list', {} )
+			.then( function () {
+				emptyList();
 
-				if ( body ) {
-					body.innerHTML = data.html || '';
+				var shop = document.querySelector( '.iwq-quote-page .iwq-empty a' );
+
+				if ( shop ) {
+					shop.focus();
 				}
-
-				document.querySelectorAll( '.iwq-list__row, .iwq-cart-row' ).forEach( function ( row ) {
-					row.remove();
-				} );
-
-				writeState( { count: 0, ids: [] } );
-				syncUI( data );
 			} )
 			.catch( function ( error ) {
 				notify( error.message || i18n.error, 'error' );
 			} );
+	}
+
+	/**
+	 * Deja toda la página como corresponde a una lista vacía.
+	 */
+	function emptyList() {
+		document.querySelectorAll( '[data-item-key]' ).forEach( function ( row ) {
+			row.remove();
+		} );
+
+		quantityTimers = {};
+		writeState( { count: 0, ids: [] } );
+		syncUI( { count: 0, ids: [], quantity: 0, total: '' } );
 	}
 
 	/**
@@ -716,12 +905,19 @@
 
 		clearFormErrors( form );
 
-		if ( button ) {
-			button.disabled = true;
-			button.setAttribute( 'aria-busy', 'true' );
+		// Sin desactivarlo: un botón desactivado pierde el foco.
+		if ( button.classList.contains( 'is-loading' ) ) {
+			return;
 		}
 
-		getRecaptchaToken( form )
+		button.classList.add( 'is-loading' );
+		button.setAttribute( 'aria-busy', 'true' );
+
+		// Una cantidad recién escrita tiene que llegar antes que la solicitud.
+		flushQuantities()
+			.then( function () {
+				return getRecaptchaToken( form );
+			} )
 			.then( function ( token ) {
 				if ( token ) {
 					body.set( 'iwq_recaptcha_token', token );
@@ -734,6 +930,7 @@
 
 				if ( ! json.success ) {
 					showFormErrors( form, json.data || {} );
+					resetRecaptcha( form );
 					return;
 				}
 
@@ -744,26 +941,52 @@
 					return;
 				}
 
-				// El mensaje sustituye al formulario y debe seguir a la vista
-				// aunque la lista ya esté vacía.
-				var wrap = form.closest( '.iwq-has-items' );
-
-				if ( wrap ) {
-					wrap.classList.remove( 'iwq-has-items' );
-				}
-
-				replaceWithMessage( form, json.data.message );
-				form.scrollIntoView( { behavior: 'smooth', block: 'center' } );
+				showRequestSent( form, json.data );
 			} )
 			.catch( function () {
 				notify( i18n.error, 'error' );
+				resetRecaptcha( form );
 			} )
 			.finally( function () {
-				if ( button ) {
-					button.disabled = false;
-					button.removeAttribute( 'aria-busy' );
-				}
+				button.classList.remove( 'is-loading' );
+				button.removeAttribute( 'aria-busy' );
 			} );
+	}
+
+	/**
+	 * Convierte la página de solicitud en la confirmación del envío.
+	 *
+	 * @param {HTMLFormElement} form Formulario enviado.
+	 * @param {Object}          data Respuesta con `message` y `view_url`.
+	 */
+	function showRequestSent( form, data ) {
+		var page = form.closest( '.iwq-quote-page' );
+		var wrap = form.closest( '.iwq-quote-page__form' ) || form;
+		var box = replaceWithMessage( wrap, data.message );
+
+		// El mensaje debe seguir a la vista aunque la lista ya esté vacía, y
+		// sin el aviso de que no hay productos.
+		wrap.classList.remove( 'iwq-has-items' );
+
+		if ( page ) {
+			page.classList.remove( 'iwq-quote-page--columns' );
+			page.querySelectorAll( '.iwq-empty' ).forEach( function ( node ) {
+				node.remove();
+			} );
+		}
+
+		if ( data.view_url ) {
+			var link = document.createElement( 'a' );
+
+			link.href = data.view_url;
+			link.textContent = i18n.viewRequest;
+			box.appendChild( document.createElement( 'br' ) );
+			box.appendChild( link );
+		}
+
+		emptyList();
+		box.focus();
+		box.scrollIntoView( { block: 'center' } );
 	}
 
 	/**
@@ -775,15 +998,19 @@
 	 *
 	 * @param {HTMLElement} form    Formulario.
 	 * @param {string}      message Texto a mostrar.
+	 * @return {HTMLElement} Caja del mensaje.
 	 */
 	function replaceWithMessage( form, message ) {
 		var box = document.createElement( 'div' );
 
 		box.className = 'iwq-success';
 		box.setAttribute( 'role', 'status' );
+		box.tabIndex = -1;
 		box.textContent = message;
 
 		form.replaceChildren( box );
+
+		return box;
 	}
 
 	/**
@@ -799,6 +1026,25 @@
 		form.querySelectorAll( '.iwq-field__error' ).forEach( function ( node ) {
 			node.remove();
 		} );
+
+		form.querySelectorAll( '[aria-invalid]' ).forEach( function ( control ) {
+			control.removeAttribute( 'aria-invalid' );
+			setDescription( control, control.dataset.iwqDescribedby || '' );
+		} );
+	}
+
+	/**
+	 * Cambia los textos que describen un control para el lector de pantalla.
+	 *
+	 * @param {HTMLElement} control Control del formulario.
+	 * @param {string}      ids     Identificadores separados por espacios.
+	 */
+	function setDescription( control, ids ) {
+		if ( ids ) {
+			control.setAttribute( 'aria-describedby', ids );
+		} else {
+			control.removeAttribute( 'aria-describedby' );
+		}
 	}
 
 	/**
@@ -811,11 +1057,12 @@
 		var errors = data.errors || {};
 		var firstField = null;
 
-		Object.keys( errors ).forEach( function ( id ) {
-			var control = form.querySelector( '#iwq-field-' + id );
-			var field = control && control.closest( '.iwq-field' );
+		// En el orden en que se ven, no en el que los devuelve el servidor.
+		form.querySelectorAll( '[data-field]' ).forEach( function ( field ) {
+			var id = field.dataset.field;
+			var controls = field.querySelectorAll( 'input, select, textarea' );
 
-			if ( ! field ) {
+			if ( ! errors[ id ] || ! controls.length ) {
 				return;
 			}
 
@@ -823,19 +1070,27 @@
 
 			var message = document.createElement( 'span' );
 
+			message.id = 'iwq-field-' + id + '-error';
 			message.className = 'iwq-field__error';
-			message.setAttribute( 'role', 'alert' );
 			message.textContent = errors[ id ];
 			field.appendChild( message );
 
-			if ( ! firstField ) {
-				firstField = control;
-			}
+			// El lector de pantalla lee el error al llegar al campo.
+			controls.forEach( function ( control ) {
+				var previous = control.getAttribute( 'aria-describedby' ) || '';
+
+				control.dataset.iwqDescribedby = previous;
+				control.setAttribute( 'aria-invalid', 'true' );
+				setDescription( control, ( message.id + ' ' + previous ).trim() );
+			} );
+
+			firstField = firstField || controls[ 0 ];
 		} );
 
 		if ( firstField ) {
-			firstField.focus();
-			firstField.scrollIntoView( { behavior: 'smooth', block: 'center' } );
+			firstField.focus( { preventScroll: true } );
+			firstField.closest( '.iwq-field' ).scrollIntoView( { block: 'center' } );
+			notify( data.message || i18n.error, 'error' );
 		} else if ( data.message ) {
 			notify( data.message, 'error' );
 		}
@@ -866,6 +1121,18 @@
 		} );
 	}
 
+	/**
+	 * Prepara la casilla de reCAPTCHA v2 para otro intento: cada respuesta
+	 * sirve una sola vez, también cuando el envío falla por otro campo.
+	 *
+	 * @param {HTMLFormElement} form Formulario.
+	 */
+	function resetRecaptcha( form ) {
+		if ( form.querySelector( '.g-recaptcha' ) && window.grecaptcha && window.grecaptcha.reset ) {
+			window.grecaptcha.reset();
+		}
+	}
+
 	/* ------------------------------------------------------------------
 	 * Contraoferta
 	 * --------------------------------------------------------------- */
@@ -884,11 +1151,12 @@
 
 		post( 'iwq_counter_offer', {
 			order_id: form.dataset.orderId,
-			offer: form.querySelector( '[name="iwq_offer"]' ).value,
+			token: form.dataset.token,
+			offer: ( form.querySelector( '[name="iwq_offer"]' ) || {} ).value || '',
 			message: ( form.querySelector( '[name="iwq_message"]' ) || {} ).value || ''
 		} )
 			.then( function ( data ) {
-				replaceWithMessage( form, data.message );
+				replaceWithMessage( form, data.message ).focus();
 			} )
 			.catch( function ( error ) {
 				notify( error.message || i18n.error, 'error' );
@@ -962,6 +1230,18 @@
 				return;
 			}
 
+			// Salir hacia la página de solicitud justo después de cambiar una
+			// cantidad no debe dejarla sin guardar.
+			var leave = target.closest( '.iwq-drawer__submit' );
+
+			if ( leave && Object.keys( quantityTimers ).length ) {
+				event.preventDefault();
+				flushQuantities().then( function () {
+					window.location.href = leave.href;
+				} );
+				return;
+			}
+
 			var remove = target.closest( '.iwq-remove-item' );
 
 			if ( remove ) {
@@ -976,10 +1256,26 @@
 			}
 		} );
 
-		document.addEventListener( 'change', function ( event ) {
-			if ( event.target.matches( '.iwq-quantity' ) ) {
-				updateQuantity( event.target );
+		// Las aspas de la tabla son enlaces con papel de botón, como en el
+		// carrito: un botón también responde a la barra espaciadora.
+		document.addEventListener( 'keydown', function ( event ) {
+			if ( event.key === ' ' && event.target.matches( 'a.iwq-remove-item' ) ) {
+				event.preventDefault();
+				removeItem( event.target );
 			}
+		} );
+
+		document.addEventListener( 'change', function ( event ) {
+			if ( ! event.target.matches( '.iwq-quantity' ) ) {
+				return;
+			}
+
+			// Al salir de una casilla vacía vuelve la cantidad guardada.
+			if ( ! ( parseInt( event.target.value, 10 ) > 0 ) ) {
+				event.target.value = event.target.defaultValue;
+			}
+
+			updateQuantity( event.target );
 		} );
 
 		// Escribir la cantidad también cuenta, sin esperar a perder el foco.

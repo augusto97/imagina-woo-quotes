@@ -55,7 +55,7 @@ class IWQ_PDF_Placeholders {
 			'{order_number}'   => $order->get_order_number(),
 			'{order_date}'     => wc_format_datetime( $quote ? $quote->get_request_date() : $order->get_date_created() ),
 			'{expiry_date}'    => $quote && $quote->get_expiry_date()
-				? date_i18n( get_option( 'date_format' ), $quote->get_expiry_date() )
+				? $quote->get_formatted_expiry_date()
 				: '—',
 			'{customer_name}'  => $order->get_formatted_billing_full_name(),
 			'{customer_email}' => $order->get_billing_email(),

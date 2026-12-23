@@ -36,7 +36,7 @@ $iwq_accepted = 'iwq-accepted' === $order->get_status();
 
 <?php
 if ( $iwq_accepted ) {
-	echo '<div class="iwq-note">' . esc_html__( 'El cliente ya puede pagar desde el enlace de su cuenta. Cuando complete el pago, el pedido seguirá el flujo normal de WooCommerce.', 'imagina-woo-quotes' ) . '</div>';
+	echo '<div class="iwq-note">' . esc_html__( 'El cliente ya puede pagar desde la página de su presupuesto. Cuando complete el pago, el pedido seguirá el flujo normal de WooCommerce.', 'imagina-woo-quotes' ) . '</div>';
 }
 
 $iwq_part( 'summary' );

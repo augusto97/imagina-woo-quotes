@@ -126,6 +126,7 @@ function iwq_get_status_color( $status ) {
 		'iwq-accepted' => '#065f46',
 		'iwq-rejected' => '#991b1b',
 		'iwq-expired'  => '#4b5563',
+		'paid'         => '#0f766e',
 	);
 
 	return isset( $colors[ $status ] ) ? $colors[ $status ] : '#4b5563';

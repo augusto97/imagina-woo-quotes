@@ -40,6 +40,7 @@ en las páginas que los necesitan.
 **Solicitud**
 - Panel lateral accesible con trampa de foco, `Escape` y avisos por `aria-live`
 - Constructor de formularios con 16 tipos de campo, reordenables arrastrando
+  o con el teclado
 - Los campos se enlazan a los datos de facturación del pedido en vez de quedar
   como metadatos sueltos
 - Adjuntos guardados fuera del alcance del navegador, servidos por un endpoint
@@ -53,7 +54,13 @@ en las páginas que los necesitan.
 - Los presupuestos son pedidos reales, así que heredan HPOS, notas, informes y
   reembolsos sin reimplementar nada
 - Vencimiento automático con recordatorio previo
-- **Contraoferta del cliente** con hilo de conversación en ambos lados
+- **Contraoferta y mensajes** entre cliente y tienda, con aviso por correo en
+  los dos sentidos
+- Página propia de cada presupuesto con enlace firmado: quien no tiene cuenta
+  lo ve, pregunta, negocia, acepta y paga
+- Panel en el pedido para enviar, descontar un porcentaje, escribir al cliente
+  y registrar una respuesta recibida por teléfono o chat
+- Exportación y borrado de datos personales con las herramientas de WordPress
 - Pasarela opcional para solicitar presupuesto desde el checkout
 
 **PDF**
@@ -63,7 +70,7 @@ en las páginas que los necesitan.
 - dompdf se carga solo al generar un documento y el resultado se cachea
 
 **Emails**
-- Seis clases `WC_Email`, configurables desde WooCommerce → Ajustes → Emails
+- Siete clases `WC_Email`, configurables desde WooCommerce → Ajustes → Emails
 - Tres diseños seleccionables (moderno, minimalista, como WooCommerce) con
   color de acento, logotipo y pie propios
 - Plantillas HTML y de texto plano, sobreescribibles desde el tema; el
@@ -72,8 +79,8 @@ en las páginas que los necesitan.
   recibe el cliente o el administrador, con envío de prueba
 
 **Datos**
-- Estadísticas: tasa de aceptación y de respuesta, valor aceptado, reparto por
-  estado
+- Estadísticas: tasa de aceptación, de respuesta y de cobro, valor aceptado,
+  reparto por estado
 - Contador de solicitudes por producto, con columna ordenable en el listado
 
 **Diseño del front**
@@ -96,8 +103,8 @@ en las páginas que los necesitan.
 - Pestaña de inicio con métricas, lista de puesta en marcha, accesos rápidos
   y actividad reciente
 - Sin frameworks: CSS y JavaScript propios que solo se cargan en esa
-  pantalla; pedidos y productos reciben una hoja de un kilobyte y ningún
-  script. El guardado usa la API de ajustes de WordPress con nonce,
+  pantalla; pedidos y productos reciben un par de archivos de dos
+  kilobytes. El guardado usa la API de ajustes de WordPress con nonce,
   capacidad `manage_woocommerce` y saneado por campo
 
 ## Manual de uso
@@ -154,6 +161,13 @@ Para generar un zip instalable:
 ./build.sh
 ```
 
+El zip lleva también los CSS y JS comprimidos (con `npx`); el repositorio solo
+tiene los originales, que son los que se cargan con `SCRIPT_DEBUG`.
+
+La plantilla de traducción está en `languages/imagina-woo-quotes.pot`. Se
+regenera con `wp i18n make-pot imagina-woo-quotes
+imagina-woo-quotes/languages/imagina-woo-quotes.pot --exclude=vendor`.
+
 Si no quieres compilar nada, la rama `release` contiene siempre un único
 `imagina-woo-quotes.zip` con la última versión publicada, listo para subir
 desde **Plugins → Añadir nuevo → Subir plugin**.
@@ -199,6 +213,7 @@ extensión. Los más útiles:
 | `iwq_request_created` | Actuar cuando llega una solicitud |
 | `iwq_quote_accepted` / `iwq_quote_rejected` | Reaccionar a la respuesta del cliente |
 | `iwq_counter_offer_received` | Reaccionar a una contraoferta |
+| `iwq_customer_message_received` / `iwq_admin_reply_added` | Reaccionar a los mensajes de la conversación |
 | `iwq_pdf_html` | Modificar el HTML del PDF antes de renderizarlo |
 | `iwq_enqueue_assets` | Forzar la carga de assets en una página concreta |
 
@@ -212,7 +227,7 @@ imagina-woo-quotes/
 │   ├── class-iwq-quote.php    Máquina de estados del presupuesto
 │   ├── class-iwq-session.php  Lista del visitante
 │   ├── admin/                 Ajustes, estadísticas, paneles
-│   ├── emails/                Seis clases WC_Email
+│   ├── emails/                Siete clases WC_Email
 │   ├── forms/                 Render, validación y reCAPTCHA
 │   └── pdf/                   Generación y bloques del documento
 ├── templates/                 Todas sobreescribibles desde el tema

@@ -21,7 +21,7 @@ $iwq_connectable = iwq_get_connectable_fields();
 <div class="iwq-builder" data-name="<?php echo esc_attr( $name ); ?>">
 
 	<p class="iwq-builder__intro">
-		<?php esc_html_e( 'Arrastra los campos para reordenarlos. Los marcados como del sistema se pueden renombrar y desactivar, pero no borrar.', 'imagina-woo-quotes' ); ?>
+		<?php esc_html_e( 'Arrastra los campos, o usa las flechas, para reordenarlos. Los marcados como del sistema se pueden renombrar y desactivar, pero no borrar.', 'imagina-woo-quotes' ); ?>
 	</p>
 
 	<ul class="iwq-builder__list">
@@ -47,6 +47,15 @@ $iwq_connectable = iwq_get_connectable_fields();
 					<?php if ( $iwq_field['core'] ) : ?>
 						<span class="iwq-builder__badge"><?php esc_html_e( 'Sistema', 'imagina-woo-quotes' ); ?></span>
 					<?php endif; ?>
+
+					<span class="iwq-builder__move">
+						<button type="button" class="iwq-btn iwq-btn--ghost iwq-btn--sm" data-move="-1" aria-label="<?php esc_attr_e( 'Subir el campo', 'imagina-woo-quotes' ); ?>">
+							<span class="dashicons dashicons-arrow-up-alt2" aria-hidden="true"></span>
+						</button>
+						<button type="button" class="iwq-btn iwq-btn--ghost iwq-btn--sm" data-move="1" aria-label="<?php esc_attr_e( 'Bajar el campo', 'imagina-woo-quotes' ); ?>">
+							<span class="dashicons dashicons-arrow-down-alt2" aria-hidden="true"></span>
+						</button>
+					</span>
 
 					<button type="button" class="iwq-btn iwq-btn--ghost iwq-btn--sm iwq-builder__toggle" aria-expanded="false">
 						<?php esc_html_e( 'Editar', 'imagina-woo-quotes' ); ?>

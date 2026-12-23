@@ -27,7 +27,13 @@ class IWQ_Admin {
 		add_filter( 'manage_edit-product_sortable_columns', array( $this, 'make_column_sortable' ) );
 		add_action( 'pre_get_posts', array( $this, 'sort_by_requests' ) );
 
-		// Acciones del listado de pedidos.
+		// Columna del listado de pedidos, con y sin almacenamiento propio.
+		add_filter( 'woocommerce_shop_order_list_table_columns', array( $this, 'add_order_column' ), 20 );
+		add_action( 'woocommerce_shop_order_list_table_custom_column', array( $this, 'render_order_column' ), 10, 2 );
+		add_filter( 'manage_edit-shop_order_columns', array( $this, 'add_order_column' ), 20 );
+		add_action( 'manage_shop_order_posts_custom_column', array( $this, 'render_order_column' ), 10, 2 );
+
+		// Acciones del pedido.
 		add_filter( 'woocommerce_order_actions', array( $this, 'add_order_actions' ) );
 		add_action( 'woocommerce_order_action_iwq_send_quote', array( $this, 'action_send_quote' ) );
 		add_action( 'woocommerce_order_action_iwq_regenerate_pdf', array( $this, 'action_regenerate_pdf' ) );
@@ -95,11 +101,11 @@ class IWQ_Admin {
 		// La pantalla del plugin lleva su propia interfaz: hoja de estilos y
 		// script completos, que ninguna otra página del admin carga.
 		if ( false !== strpos( $hook, 'iwq-settings' ) ) {
-			wp_enqueue_style( 'iwq-admin', IWQ_URL . 'assets/css/admin.css', array(), IWQ_VERSION );
+			wp_enqueue_style( 'iwq-admin', IWQ_Assets::get_url( 'assets/css/admin.css' ), array(), IWQ_VERSION );
 
 			wp_enqueue_script(
 				'iwq-admin',
-				IWQ_URL . 'assets/js/admin.js',
+				IWQ_Assets::get_url( 'assets/js/admin.js' ),
 				array( 'jquery', 'jquery-ui-sortable', 'wp-i18n', 'wp-color-picker' ),
 				IWQ_VERSION,
 				true
@@ -142,11 +148,15 @@ class IWQ_Admin {
 		}
 
 		// En pedidos y productos solo hace falta un puñado de reglas para los
-		// metaboxes: un archivo aparte de un kilobyte, sin JavaScript.
-		$order_screens = array( 'shop_order', 'woocommerce_page_wc-orders', 'edit-product' );
+		// metaboxes: archivos aparte, de un par de kilobytes.
+		$order_screens = array( 'shop_order', wc_get_page_screen_id( 'shop-order' ) );
 
 		if ( $screen && in_array( $screen->id, $order_screens, true ) ) {
-			wp_enqueue_style( 'iwq-admin-order', IWQ_URL . 'assets/css/admin-order.css', array(), IWQ_VERSION );
+			wp_enqueue_script( 'iwq-admin-order', IWQ_Assets::get_url( 'assets/js/admin-order.js' ), array(), IWQ_VERSION, true );
+		}
+
+		if ( $screen && in_array( $screen->id, array_merge( $order_screens, array( 'edit-shop_order', 'edit-product' ) ), true ) ) {
+			wp_enqueue_style( 'iwq-admin-order', IWQ_Assets::get_url( 'assets/css/admin-order.css' ), array(), IWQ_VERSION );
 		}
 	}
 
@@ -210,6 +220,79 @@ class IWQ_Admin {
 		);
 
 		return $links;
+	}
+
+	/* ---------------------------------------------------------------------
+	 * Listado de pedidos
+	 * ------------------------------------------------------------------ */
+
+	/**
+	 * Añade la columna «Presupuesto» después del estado.
+	 *
+	 * @param array<string,string> $columns Columnas actuales.
+	 * @return array<string,string>
+	 */
+	public function add_order_column( $columns ) {
+		$new = array();
+
+		foreach ( $columns as $key => $label ) {
+			$new[ $key ] = $label;
+
+			if ( 'order_status' === $key ) {
+				$new['iwq_quote'] = __( 'Presupuesto', 'imagina-woo-quotes' );
+			}
+		}
+
+		return $new;
+	}
+
+	/**
+	 * Dice qué le falta a cada presupuesto, sin tener que abrirlo.
+	 *
+	 * @param string       $column Columna que se está pintando.
+	 * @param WC_Order|int $order  Pedido o su ID, según el almacenamiento.
+	 * @return void
+	 */
+	public function render_order_column( $column, $order ) {
+		if ( 'iwq_quote' !== $column ) {
+			return;
+		}
+
+		$order = $order instanceof WC_Order ? $order : wc_get_order( $order );
+
+		if ( ! $order || ! iwq_has_quote( $order ) ) {
+			return;
+		}
+
+		$quote  = new IWQ_Quote( $order );
+		$thread = $quote->get_negotiation_thread();
+		$last   = end( $thread );
+
+		if ( $quote->is_open() && $last && 'customer' === $last['author'] ) {
+			printf(
+				'<span class="iwq-flag">%s</span><br>',
+				$quote->get_latest_counter_offer()
+					? esc_html__( 'Contraoferta', 'imagina-woo-quotes' )
+					: esc_html__( 'Mensaje del cliente', 'imagina-woo-quotes' )
+			);
+		}
+
+		switch ( $order->get_status() ) {
+			case 'iwq-new':
+				esc_html_e( 'Por valorar', 'imagina-woo-quotes' );
+				break;
+
+			case 'iwq-pending':
+				echo $quote->get_expiry_date()
+					/* translators: %s: fecha. */
+					? esc_html( sprintf( __( 'Vence el %s', 'imagina-woo-quotes' ), $quote->get_formatted_expiry_date() ) )
+					: esc_html__( 'Sin vencimiento', 'imagina-woo-quotes' );
+				break;
+
+			case 'iwq-accepted':
+				esc_html_e( 'Por cobrar', 'imagina-woo-quotes' );
+				break;
+		}
 	}
 
 	/* ---------------------------------------------------------------------
@@ -309,7 +392,7 @@ class IWQ_Admin {
 			$actions['iwq_send_quote'] = __( 'Enviar el presupuesto al cliente', 'imagina-woo-quotes' );
 		}
 
-		if ( IWQ_PDF::is_available() ) {
+		if ( IWQ_PDF::is_enabled() ) {
 			$actions['iwq_regenerate_pdf'] = __( 'Regenerar el PDF', 'imagina-woo-quotes' );
 		}
 

@@ -21,6 +21,8 @@ class IWQ_Quote {
 	const META_FORM_DATA    = '_iwq_form_data';
 	const META_NEGOTIATION  = '_iwq_negotiation';
 	const META_REMINDERS    = '_iwq_reminders_sent';
+	const META_REJECT_REASON = '_iwq_reject_reason';
+	const META_SEND_MESSAGE = '_iwq_send_message';
 	const META_PDF_FILE     = '_iwq_pdf_file';
 	const META_LIST_PRICES  = '_iwq_list_prices';
 	const META_PRICES_VISIBLE = '_iwq_prices_visible';
@@ -91,16 +93,28 @@ class IWQ_Quote {
 	 * También sirve para mandar una versión nueva de un presupuesto que el
 	 * cliente ya tiene: tras una contraoferta o un cambio de precios.
 	 *
-	 * @param bool $notify Si false, no se envía el email al cliente.
+	 * @param bool   $notify  Si false, no se envía el email al cliente.
+	 * @param string $message Mensaje que acompaña al presupuesto.
 	 * @return bool True si la transición se aplicó.
 	 */
-	public function send( $notify = true ) {
+	public function send( $notify = true, $message = '' ) {
 		if ( ! $this->can_transition_to( 'iwq-pending' ) ) {
 			return false;
 		}
 
 		$is_resend = 'iwq-pending' === $this->order->get_status();
 
+		if ( '' !== $message ) {
+			$this->add_negotiation_entry(
+				array(
+					'author'  => 'admin',
+					'message' => $message,
+				)
+			);
+		}
+
+		$this->order->update_meta_data( self::META_SEND_MESSAGE, $message );
+		$this->update_discount_line();
 		$this->order->calculate_totals( true );
 		$this->set_expiry_from_settings();
 		$this->order->update_meta_data( self::META_IS_QUOTE, 'yes' );
@@ -198,8 +212,9 @@ class IWQ_Quote {
 		 *
 		 * @param int       $order_id ID del pedido.
 		 * @param IWQ_Quote $quote    Presupuesto.
+		 * @param string    $context  `customer` o `admin`.
 		 */
-		do_action( 'iwq_quote_accepted', $this->get_id(), $this );
+		do_action( 'iwq_quote_accepted', $this->get_id(), $this, $context );
 
 		return true;
 	}
@@ -229,6 +244,7 @@ class IWQ_Quote {
 		}
 
 		$this->order->update_meta_data( self::META_RESPONDED_AT, time() );
+		$this->order->update_meta_data( self::META_REJECT_REASON, $reason );
 		$this->order->set_status( 'iwq-rejected', $note );
 		$this->order->save();
 
@@ -238,8 +254,9 @@ class IWQ_Quote {
 		 * @param int       $order_id ID del pedido.
 		 * @param IWQ_Quote $quote    Presupuesto.
 		 * @param string    $reason   Motivo del rechazo.
+		 * @param string    $context  `customer` o `admin`.
 		 */
-		do_action( 'iwq_quote_rejected', $this->get_id(), $this, $reason );
+		do_action( 'iwq_quote_rejected', $this->get_id(), $this, $reason, $context );
 
 		return true;
 	}
@@ -300,6 +317,121 @@ class IWQ_Quote {
 	}
 
 	/* ---------------------------------------------------------------------
+	 * Descuento
+	 * ------------------------------------------------------------------ */
+
+	/**
+	 * Porcentaje de descuento aplicado a todo el presupuesto.
+	 *
+	 * @return float
+	 */
+	public function get_discount() {
+		$line = $this->get_discount_line();
+
+		return $line ? (float) $line->get_meta( '_iwq_discount' ) : 0.0;
+	}
+
+	/**
+	 * Aplica un descuento a todo el presupuesto.
+	 *
+	 * Va como una línea propia del pedido, a la vista del cliente, y no
+	 * rebajando cada producto: así se entiende qué se le ha descontado.
+	 *
+	 * @param float $percent Porcentaje, de 0 a 100. Cero lo quita.
+	 * @return void
+	 */
+	public function set_discount( $percent ) {
+		$percent = round( min( 100, max( 0, (float) $percent ) ), 2 );
+		$line    = $this->get_discount_line();
+
+		if ( ! $line && ! $percent ) {
+			return;
+		}
+
+		if ( ! $percent ) {
+			$this->order->remove_item( $line->get_id() );
+		} else {
+			if ( ! $line ) {
+				$line = new WC_Order_Item_Fee();
+				$line->set_tax_status( 'taxable' );
+				$this->order->add_item( $line );
+			}
+
+			$line->update_meta_data( '_iwq_discount', $percent );
+			$this->update_discount_line( $line );
+		}
+
+		$this->order->calculate_totals( true );
+	}
+
+	/**
+	 * Descuento sobre los productos que dejaría el total en un importe dado.
+	 *
+	 * @param float $target Total deseado, con impuestos.
+	 * @return float Porcentaje, o 0 si no se puede llegar rebajando.
+	 */
+	public function get_equivalent_discount( $target ) {
+		$items = 0;
+
+		foreach ( $this->order->get_items() as $item ) {
+			$items += (float) $item->get_total() + (float) $item->get_total_tax();
+		}
+
+		$line = $this->get_discount_line();
+		$now  = (float) $this->order->get_total() - ( $line ? (float) $line->get_total() + (float) $line->get_total_tax() : 0 );
+
+		return $items > 0 && $target < $now && $now - $target <= $items ? round( ( $now - $target ) / $items * 100, 2 ) : 0.0;
+	}
+
+	/**
+	 * Recalcula el importe del descuento sobre los productos actuales.
+	 *
+	 * @param WC_Order_Item_Fee|null $line Línea; sin ella, la del pedido.
+	 * @return void
+	 */
+	private function update_discount_line( $line = null ) {
+		$line = $line ? $line : $this->get_discount_line();
+
+		if ( ! $line ) {
+			return;
+		}
+
+		$percent = (float) $line->get_meta( '_iwq_discount' );
+		$base    = 0;
+
+		foreach ( $this->order->get_items() as $item ) {
+			$base += (float) $item->get_total();
+		}
+
+		$amount = -1 * round( $base * $percent / 100, wc_get_price_decimals() );
+
+		$line->set_name(
+			sprintf(
+				/* translators: %s: porcentaje. */
+				__( 'Descuento del %s %%', 'imagina-woo-quotes' ),
+				wc_format_localized_decimal( (string) $percent )
+			)
+		);
+		$line->set_amount( (string) $amount );
+		$line->set_total( (string) $amount );
+	}
+
+	/**
+	 * Línea del pedido que lleva el descuento.
+	 *
+	 * @return WC_Order_Item_Fee|null
+	 */
+	private function get_discount_line() {
+		foreach ( $this->order->get_fees() as $fee ) {
+			if ( '' !== $fee->get_meta( '_iwq_discount' ) ) {
+				return $fee;
+			}
+		}
+
+		return null;
+	}
+
+	/* ---------------------------------------------------------------------
 	 * Vencimiento
 	 * ------------------------------------------------------------------ */
 
@@ -318,20 +450,34 @@ class IWQ_Quote {
 
 		// Se respeta una fecha puesta a mano, salvo que ya haya pasado: al
 		// reenviar un presupuesto vencido, mantenerla lo dejaría vencido. La
-		// que calculó el plugin en el envío anterior sí se renueva. Se
-		// comparan los días porque la pantalla del pedido guarda sin hora.
-		$current   = (int) $this->order->get_meta( self::META_EXPIRY );
+		// que calculó el plugin en el envío anterior sí se renueva.
+		$current   = $this->get_expiry_date();
 		$automatic = (int) $this->order->get_meta( self::META_EXPIRY_AUTO );
 
-		if ( $current > time() && gmdate( 'Y-m-d', $current ) !== gmdate( 'Y-m-d', $automatic ) ) {
+		if ( $current > time() && wp_date( 'Y-m-d', $current ) !== wp_date( 'Y-m-d', $automatic ) ) {
 			return;
 		}
 
-		$days   = max( 1, (int) iwq_get_option( 'expiry_days', 7 ) );
-		$expiry = time() + ( $days * DAY_IN_SECONDS );
+		$expiry = self::end_of_day( '+' . max( 1, (int) iwq_get_option( 'expiry_days', 7 ) ) . ' days' );
 
 		$this->set_expiry_date( $expiry );
 		$this->order->update_meta_data( self::META_EXPIRY_AUTO, $expiry );
+	}
+
+	/**
+	 * Último segundo de un día, en la zona horaria de la tienda.
+	 *
+	 * «Válido hasta el día 30» incluye el día 30 entero, donde esté la tienda.
+	 *
+	 * @param string $day Fecha `Y-m-d` o expresión relativa como «+7 days».
+	 * @return int Marca de tiempo Unix, o 0 si la fecha no se entiende.
+	 */
+	public static function end_of_day( $day ) {
+		try {
+			return ( new DateTimeImmutable( $day, wp_timezone() ) )->setTime( 23, 59, 59 )->getTimestamp();
+		} catch ( Exception $e ) {
+			return 0;
+		}
 	}
 
 	/**
@@ -354,6 +500,17 @@ class IWQ_Quote {
 	}
 
 	/**
+	 * Fecha de vencimiento lista para mostrar.
+	 *
+	 * @return string Vacía si no vence.
+	 */
+	public function get_formatted_expiry_date() {
+		$expiry = $this->get_expiry_date();
+
+		return $expiry ? wp_date( get_option( 'date_format' ), $expiry ) : '';
+	}
+
+	/**
 	 * Indica si el presupuesto ya pasó su fecha de vencimiento.
 	 *
 	 * @return bool
@@ -365,9 +522,9 @@ class IWQ_Quote {
 	}
 
 	/**
-	 * Días que faltan para el vencimiento.
+	 * Días de calendario que faltan para el vencimiento.
 	 *
-	 * @return int|null Null si el presupuesto no vence.
+	 * @return int|null 0 si vence hoy; null si el presupuesto no vence.
 	 */
 	public function get_days_to_expiry() {
 		$expiry = $this->get_expiry_date();
@@ -376,7 +533,10 @@ class IWQ_Quote {
 			return null;
 		}
 
-		return (int) ceil( ( $expiry - time() ) / DAY_IN_SECONDS );
+		$today = new DateTimeImmutable( 'today', wp_timezone() );
+		$last  = ( new DateTimeImmutable( '@' . $expiry ) )->setTimezone( wp_timezone() )->setTime( 0, 0 );
+
+		return (int) $today->diff( $last )->format( '%r%a' );
 	}
 
 	/* ---------------------------------------------------------------------
@@ -472,6 +632,123 @@ class IWQ_Quote {
 		do_action( 'iwq_counter_offer_received', $this->get_id(), $offer, $message, $this );
 
 		return true;
+	}
+
+	/**
+	 * Indica si tienda y cliente aún pueden escribirse sobre el presupuesto.
+	 *
+	 * También antes de valorarlo: muchas veces hay algo que aclarar primero.
+	 *
+	 * @return bool
+	 */
+	public function is_open() {
+		return 'iwq-new' === $this->order->get_status() || $this->is_actionable();
+	}
+
+	/**
+	 * Indica si el cliente puede escribir en la conversación.
+	 *
+	 * Con las contraofertas desactivadas solo puede contestar si la tienda le
+	 * ha escrito antes.
+	 *
+	 * @return bool
+	 */
+	public function customer_can_write() {
+		return $this->is_open() && ( iwq_option_enabled( 'allow_counter_offers', true ) || $this->get_latest_entry( 'admin' ) );
+	}
+
+	/**
+	 * Indica si el cliente puede proponer otro importe.
+	 *
+	 * @return bool
+	 */
+	public function customer_can_offer() {
+		return $this->is_actionable() && iwq_option_enabled( 'allow_counter_offers', true );
+	}
+
+	/**
+	 * Mensaje con el que la tienda acompañó el último envío.
+	 *
+	 * @return array|null Entrada de la conversación.
+	 */
+	public function get_send_message() {
+		$message = (string) $this->order->get_meta( self::META_SEND_MESSAGE );
+
+		return '' === $message ? null : array(
+			'author'  => 'admin',
+			'message' => $message,
+			'date'    => (int) $this->order->get_meta( self::META_SENT_AT ),
+		);
+	}
+
+	/**
+	 * Registra un mensaje del cliente que no propone importe.
+	 *
+	 * @param string $message Mensaje en texto plano.
+	 * @return bool
+	 */
+	public function add_customer_message( $message ) {
+		if ( ! $this->customer_can_write() || '' === trim( $message ) ) {
+			return false;
+		}
+
+		$this->add_negotiation_entry(
+			array(
+				'author'  => 'customer',
+				'message' => $message,
+			)
+		);
+
+		/**
+		 * Se dispara cuando el cliente escribe en la conversación.
+		 *
+		 * @param int       $order_id ID del pedido.
+		 * @param string    $message  Mensaje del cliente.
+		 * @param IWQ_Quote $quote    Presupuesto.
+		 */
+		do_action( 'iwq_customer_message_received', $this->get_id(), $message, $this );
+
+		return true;
+	}
+
+	/**
+	 * Registra la respuesta de la tienda y avisa al cliente.
+	 *
+	 * @param string $message Mensaje en texto plano.
+	 * @return void
+	 */
+	public function add_admin_reply( $message ) {
+		$this->add_negotiation_entry(
+			array(
+				'author'  => 'admin',
+				'message' => $message,
+			)
+		);
+
+		/**
+		 * Se dispara cuando la tienda responde en la conversación.
+		 *
+		 * @param int       $order_id ID del pedido.
+		 * @param string    $message  Mensaje de la tienda.
+		 * @param IWQ_Quote $quote    Presupuesto.
+		 */
+		do_action( 'iwq_admin_reply_added', $this->get_id(), $message, $this );
+	}
+
+	/**
+	 * Último mensaje de la conversación escrito por una de las partes.
+	 *
+	 * @param string $author `customer` o `admin`.
+	 * @return array|null
+	 */
+	public function get_latest_entry( $author ) {
+		foreach ( array_reverse( $this->get_negotiation_thread() ) as $entry ) {
+			if ( $author === $entry['author'] ) {
+				return $entry;
+			}
+		}
+
+		return null;
 	}
 
 	/**
@@ -667,6 +944,18 @@ class IWQ_Quote {
 	 */
 	public function get_view_url() {
 		return $this->order->get_view_order_url();
+	}
+
+	/**
+	 * URL pública y firmada del presupuesto.
+	 *
+	 * Es la que va en los correos: sirve igual a quien tiene cuenta y a quien
+	 * no, y no pide iniciar sesión.
+	 *
+	 * @return string
+	 */
+	public function get_public_url() {
+		return iwq_get_quote_action_url( $this->order, 'view' );
 	}
 
 	/**

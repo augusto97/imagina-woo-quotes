@@ -93,11 +93,13 @@ final class IWQ {
 		$this->modules['my_account'] = new IWQ_My_Account();
 		$this->modules['gateway']    = new IWQ_Gateway_Loader();
 		$this->modules['blocks']     = new IWQ_Blocks();
+		$this->modules['privacy']    = new IWQ_Privacy();
 
 		// Solo front.
 		if ( ! is_admin() || wp_doing_ajax() ) {
 			$this->modules['frontend'] = new IWQ_Frontend();
 			$this->modules['assets']   = new IWQ_Assets();
+			$this->modules['prices']   = new IWQ_Hidden_Prices();
 		}
 
 		// Solo admin.

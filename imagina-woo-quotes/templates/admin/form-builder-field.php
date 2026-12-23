@@ -20,6 +20,15 @@ defined( 'ABSPATH' ) || exit;
 		<span class="iwq-builder__title"><?php esc_html_e( 'Campo nuevo', 'imagina-woo-quotes' ); ?></span>
 		<span class="iwq-builder__type"><?php esc_html_e( 'Texto', 'imagina-woo-quotes' ); ?></span>
 
+		<span class="iwq-builder__move">
+			<button type="button" class="iwq-btn iwq-btn--ghost iwq-btn--sm" data-move="-1" aria-label="<?php esc_attr_e( 'Subir el campo', 'imagina-woo-quotes' ); ?>">
+				<span class="dashicons dashicons-arrow-up-alt2" aria-hidden="true"></span>
+			</button>
+			<button type="button" class="iwq-btn iwq-btn--ghost iwq-btn--sm" data-move="1" aria-label="<?php esc_attr_e( 'Bajar el campo', 'imagina-woo-quotes' ); ?>">
+				<span class="dashicons dashicons-arrow-down-alt2" aria-hidden="true"></span>
+			</button>
+		</span>
+
 		<button type="button" class="iwq-btn iwq-btn--ghost iwq-btn--sm iwq-builder__toggle" aria-expanded="true">
 			<?php esc_html_e( 'Editar', 'imagina-woo-quotes' ); ?>
 		</button>

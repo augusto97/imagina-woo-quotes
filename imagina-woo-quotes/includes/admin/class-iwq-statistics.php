@@ -17,6 +17,32 @@ defined( 'ABSPATH' ) || exit;
 class IWQ_Statistics {
 
 	/**
+	 * Periodos que se pueden consultar, en días.
+	 */
+	const PERIODS = array( 7, 30, 90, 365 );
+
+	/**
+	 * Filtro de los pedidos que nacieron como presupuesto.
+	 */
+	const QUOTES = array(
+		'meta_key'   => IWQ_Quote::META_IS_QUOTE,
+		'meta_value' => 'yes',
+	);
+
+	/**
+	 * Filtro de los presupuestos de ejemplo.
+	 */
+	const SAMPLES = array(
+		'meta_key'   => '_iwq_sample',
+		'meta_value' => 'yes',
+	);
+
+	/**
+	 * Estados de WooCommerce de un presupuesto aceptado que falta por cobrar.
+	 */
+	const UNPAID = array( 'pending', 'on-hold', 'failed' );
+
+	/**
 	 * Calcula las métricas del periodo indicado.
 	 *
 	 * @param int $days Número de días hacia atrás.
@@ -30,40 +56,38 @@ class IWQ_Statistics {
 			return $cached;
 		}
 
-		$after  = gmdate( 'Y-m-d', time() - ( $days * DAY_IN_SECONDS ) );
+		$after  = wp_date( 'Y-m-d', time() - ( $days * DAY_IN_SECONDS ) );
 		$counts = array();
-		$total  = 0;
 
 		foreach ( iwq_get_quote_statuses() as $status ) {
-			// Con `paginate` WooCommerce devuelve el total sin cargar ningún
-			// pedido: un `limit => -1` traería todos a memoria solo para
-			// contarlos.
-			$result = wc_get_orders(
-				array(
-					'status'       => $status,
-					'date_created' => '>=' . $after,
-					'limit'        => 1,
-					'paginate'     => true,
-					'return'       => 'ids',
-				)
-			);
-
-			$counts[ $status ] = (int) $result->total;
-			$total            += $counts[ $status ];
+			$counts[ $status ] = self::count( array( 'status' => $status ), $after );
 		}
 
-		$responded = $counts['iwq-accepted'] + $counts['iwq-rejected'];
+		// Los presupuestos de ejemplo de la vista previa no son solicitudes.
+		foreach ( self::get_orders( self::SAMPLES + array( 'status' => iwq_get_quote_statuses() ), $after ) as $sample ) {
+			--$counts[ $sample->get_status() ];
+		}
+
+		// Al pagarse, un presupuesto pasa a los estados de WooCommerce. Sigue
+		// siendo un éxito: sin contarlo, cuanto más se vende, peor parece todo.
+		$counts['iwq-accepted'] += self::count( self::QUOTES + array( 'status' => self::UNPAID ), $after );
+		$counts['paid']          = self::count( self::QUOTES + array( 'status' => wc_get_is_paid_statuses() ), $after );
+
+		$total     = array_sum( $counts );
+		$accepted  = $counts['iwq-accepted'] + $counts['paid'];
+		$responded = $accepted + $counts['iwq-rejected'];
 
 		$data = array(
-			'total'     => $total,
-			'counts'    => $counts,
-			'accepted'  => $counts['iwq-accepted'],
+			'total'         => $total,
+			'counts'        => $counts,
+			'accepted'      => $accepted,
 			// Tasa de aceptación sobre los que el cliente respondió: incluir
 			// los que siguen pendientes falsearía el dato a la baja.
-			'accept_rate' => $responded ? round( $counts['iwq-accepted'] / $responded * 100, 1 ) : 0,
+			'accept_rate'   => $responded ? round( $accepted / $responded * 100, 1 ) : 0,
+			'pay_rate'      => $accepted ? round( $counts['paid'] / $accepted * 100, 1 ) : 0,
 			'response_rate' => $total ? round( $responded / $total * 100, 1 ) : 0,
-			'value'     => self::get_accepted_value( $after ),
-			'top'       => self::get_top_products(),
+			'value'         => self::get_accepted_value( $after ),
+			'top'           => self::get_top_products(),
 		);
 
 		set_transient( $cache_key, $data, HOUR_IN_SECONDS );
@@ -72,21 +96,59 @@ class IWQ_Statistics {
 	}
 
 	/**
-	 * Suma el importe de los presupuestos aceptados del periodo.
+	 * Descarta las cifras guardadas cuando un presupuesto cambia de estado.
 	 *
-	 * @param string $after Fecha de inicio.
-	 * @return float
+	 * @param int      $order_id ID del pedido.
+	 * @param string   $from     Estado anterior.
+	 * @param string   $to       Estado nuevo.
+	 * @param WC_Order $order    Pedido.
+	 * @return void
 	 */
-	private static function get_accepted_value( $after ) {
-		$total = 0;
-		$page  = 1;
+	public static function flush( $order_id, $from, $to, $order ) {
+		if ( ! iwq_has_quote( $order ) ) {
+			return;
+		}
 
-		// Se recorre por páginas para que una tienda con miles de
-		// presupuestos aceptados no cargue todos los pedidos de golpe.
+		foreach ( self::PERIODS as $days ) {
+			delete_transient( 'iwq_stats_' . $days );
+		}
+	}
+
+	/**
+	 * Cuenta pedidos sin cargarlos: con `paginate` WooCommerce devuelve solo
+	 * el total.
+	 *
+	 * @param array  $args  Filtros de la consulta.
+	 * @param string $after Fecha de inicio.
+	 * @return int
+	 */
+	private static function count( $args, $after ) {
+		$result = wc_get_orders(
+			$args + array(
+				'date_created' => '>=' . $after,
+				'limit'        => 1,
+				'paginate'     => true,
+				'return'       => 'ids',
+			)
+		);
+
+		return (int) $result->total;
+	}
+
+	/**
+	 * Recorre pedidos por páginas, para que una tienda con miles de
+	 * presupuestos no los cargue todos de golpe.
+	 *
+	 * @param array  $args  Filtros de la consulta.
+	 * @param string $after Fecha de inicio.
+	 * @return Generator<WC_Order>
+	 */
+	private static function get_orders( $args, $after ) {
+		$page = 1;
+
 		do {
 			$result = wc_get_orders(
-				array(
-					'status'       => 'iwq-accepted',
+				$args + array(
 					'date_created' => '>=' . $after,
 					'limit'        => 100,
 					'paged'        => $page,
@@ -94,12 +156,25 @@ class IWQ_Statistics {
 				)
 			);
 
-			foreach ( $result->orders as $order ) {
-				$total += (float) $order->get_total();
-			}
+			yield from $result->orders;
 
 			++$page;
 		} while ( $page <= $result->max_num_pages );
+	}
+
+	/**
+	 * Suma el importe de los presupuestos aceptados del periodo, pagados o no.
+	 *
+	 * @param string $after Fecha de inicio.
+	 * @return float
+	 */
+	private static function get_accepted_value( $after ) {
+		$statuses = array_merge( array( 'iwq-accepted' ), self::UNPAID, wc_get_is_paid_statuses() );
+		$total    = 0;
+
+		foreach ( self::get_orders( self::QUOTES + array( 'status' => $statuses ), $after ) as $order ) {
+			$total += (float) $order->get_total();
+		}
 
 		return $total;
 	}
@@ -150,7 +225,7 @@ class IWQ_Statistics {
 	public static function render() {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- solo elige el periodo mostrado.
 		$days = isset( $_GET['days'] ) ? absint( $_GET['days'] ) : 30;
-		$days = in_array( $days, array( 7, 30, 90, 365 ), true ) ? $days : 30;
+		$days = in_array( $days, self::PERIODS, true ) ? $days : 30;
 
 		iwq_get_template(
 			'admin/statistics.php',

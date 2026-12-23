@@ -22,15 +22,7 @@ $iwq_part = static function ( $part, $args = array() ) use ( $order, $quote, $se
 };
 $iwq_days = $quote->get_days_to_expiry();
 ?>
-<p>
-	<?php
-	printf(
-		/* translators: %s: nombre del cliente. */
-		esc_html__( 'Hola %s:', 'imagina-woo-quotes' ),
-		esc_html( $order->get_billing_first_name() )
-	);
-	?>
-</p>
+<p><?php echo esc_html( iwq_get_greeting( $order ) ); ?></p>
 <p>
 	<?php
 	if ( null !== $iwq_days && $iwq_days > 0 ) {
@@ -41,6 +33,8 @@ $iwq_days = $quote->get_days_to_expiry();
 			),
 			esc_html( number_format_i18n( $iwq_days ) )
 		);
+	} elseif ( 0 === $iwq_days ) {
+		esc_html_e( 'Tu presupuesto vence hoy. Si sigue interesándote, puedes aceptarlo desde este correo.', 'imagina-woo-quotes' );
 	} else {
 		esc_html_e( 'Tu presupuesto está a punto de vencer. Si sigue interesándote, puedes aceptarlo desde este correo.', 'imagina-woo-quotes' );
 	}
@@ -61,6 +55,8 @@ if ( $quote->is_actionable() ) {
 			),
 		)
 	);
+
+	$iwq_part( 'view-link' );
 }
 
 if ( $additional_content ) {

@@ -37,7 +37,7 @@ $iwq_icon    = array( IWQ_Admin::class, 'icon' );
 	<div class="iwq-kpi">
 		<span class="iwq-kpi__label"><?php esc_html_e( 'Valor aceptado', 'imagina-woo-quotes' ); ?></span>
 		<span class="iwq-kpi__value"><?php echo wp_kses_post( wc_price( $data['value'] ) ); ?></span>
-		<span class="iwq-kpi__help"><?php esc_html_e( 'Suma de los presupuestos aceptados', 'imagina-woo-quotes' ); ?></span>
+		<span class="iwq-kpi__help"><?php esc_html_e( 'Suma de los presupuestos aceptados, pagados o no', 'imagina-woo-quotes' ); ?></span>
 	</div>
 </div>
 

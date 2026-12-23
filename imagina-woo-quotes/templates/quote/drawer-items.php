@@ -27,7 +27,7 @@ if ( empty( $items ) ) {
 
 			$iwq_qty        = max( 1, (int) $iwq_item['quantity'] );
 			$iwq_show_price = ! IWQ_Exclusions::should_hide_price( $iwq_product ) && '' !== $iwq_product->get_price();
-			$iwq_max        = $iwq_product->managing_stock() && ! $iwq_product->backorders_allowed() ? (int) $iwq_product->get_stock_quantity() : 0;
+			$iwq_limits     = IWQ_Session::get_quantity_limits( $iwq_product );
 			$iwq_name       = $iwq_product->get_name();
 			?>
 			<tr class="iwq-mini-item" data-item-key="<?php echo esc_attr( $iwq_key ); ?>">
@@ -59,8 +59,8 @@ if ( empty( $items ) ) {
 								class="iwq-qty__input iwq-quantity"
 								id="iwq-qty-<?php echo esc_attr( $iwq_key ); ?>"
 								value="<?php echo esc_attr( $iwq_qty ); ?>"
-								min="1"
-								<?php echo $iwq_max ? 'max="' . esc_attr( $iwq_max ) . '"' : ''; ?>
+								min="<?php echo esc_attr( $iwq_limits['min'] ); ?>"
+								<?php echo $iwq_limits['max'] ? 'max="' . esc_attr( $iwq_limits['max'] ) . '"' : ''; ?>
 								step="1"
 								inputmode="numeric"
 							>

@@ -33,17 +33,38 @@ class IWQ_Cron {
 	 * @return void
 	 */
 	public function schedule() {
-		$hooks = array(
-			'iwq_check_expiration' => 'daily',
-			'iwq_send_reminders'   => 'daily',
-			'iwq_clean_files'      => 'weekly',
-		);
-
-		foreach ( $hooks as $hook => $recurrence ) {
+		foreach ( self::get_tasks() as $hook => $task ) {
 			if ( ! wp_next_scheduled( $hook ) ) {
-				// Arrancamos de madrugada para no competir con el tráfico.
-				wp_schedule_event( strtotime( 'tomorrow 3:00' ), $recurrence, $hook );
+				$start = new DateTimeImmutable( 'tomorrow ' . $task['time'], wp_timezone() );
+				wp_schedule_event( $start->getTimestamp(), $task['every'], $hook );
 			}
+		}
+	}
+
+	/**
+	 * Tareas del plugin, con su hora en la zona horaria de la tienda.
+	 *
+	 * Los vencimientos, al empezar el día. Los recordatorios, por la mañana,
+	 * que es cuando un correo se lee. La limpieza, de madrugada.
+	 *
+	 * @return array<string,array{every:string,time:string}>
+	 */
+	public static function get_tasks() {
+		return array(
+			'iwq_check_expiration' => array( 'every' => 'daily', 'time' => '00:15' ),
+			'iwq_send_reminders'   => array( 'every' => 'daily', 'time' => '09:00' ),
+			'iwq_clean_files'      => array( 'every' => 'weekly', 'time' => '03:00' ),
+		);
+	}
+
+	/**
+	 * Quita del calendario todas las tareas del plugin.
+	 *
+	 * @return void
+	 */
+	public static function unschedule() {
+		foreach ( array_keys( self::get_tasks() ) as $hook ) {
+			wp_clear_scheduled_hook( $hook );
 		}
 	}
 
@@ -77,7 +98,8 @@ class IWQ_Cron {
 			return;
 		}
 
-		$ahead  = max( 1, (int) iwq_get_option( 'reminder_days_before', 2 ) ) * DAY_IN_SECONDS;
+		$days   = max( 1, (int) iwq_get_option( 'reminder_days_before', 2 ) );
+		$ahead  = ( $days + 1 ) * DAY_IN_SECONDS;
 		$mailer = WC()->mailer()->get_emails();
 
 		if ( ! isset( $mailer['IWQ_Email_Reminder'] ) ) {
@@ -87,7 +109,7 @@ class IWQ_Cron {
 		$this->process(
 			'iwq_send_reminders',
 			time(),
-			time() + $ahead,
+			IWQ_Quote::end_of_day( "+{$days} days" ),
 			static function ( $quote ) use ( $mailer, $ahead ) {
 				// Solo cuenta el recordatorio de este vencimiento: si la tienda
 				// amplió la fecha después, toca avisar de la nueva.

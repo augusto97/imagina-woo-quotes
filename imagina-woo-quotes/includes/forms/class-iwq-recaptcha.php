@@ -63,6 +63,10 @@ class IWQ_Recaptcha {
 			return '';
 		}
 
+		// Se pide al pintar el formulario, esté en la página que esté. La URL
+		// de Google ya lleva su propio versionado.
+		wp_enqueue_script( 'iwq-recaptcha', self::get_script_url(), array(), null, true ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion
+
 		$site_key = iwq_get_option( 'recaptcha_site_key' );
 
 		if ( 'v2' === self::get_version() ) {
@@ -105,7 +109,7 @@ class IWQ_Recaptcha {
 		$response = wp_remote_post(
 			self::VERIFY_URL,
 			array(
-				'timeout' => 10,
+				'timeout' => 5,
 				'body'    => array(
 					'secret'   => iwq_get_option( 'recaptcha_secret_key' ),
 					'response' => $token,

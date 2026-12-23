@@ -150,7 +150,7 @@ class IWQ_PDF_Blocks {
 			$order->set_status( 'iwq-pending' );
 			$order->update_meta_data( IWQ_Quote::META_IS_QUOTE, 'yes' );
 			$order->update_meta_data( IWQ_Quote::META_PRICES_VISIBLE, 'yes' );
-			$order->update_meta_data( IWQ_Quote::META_EXPIRY, gmdate( 'Y-m-d', time() + 15 * DAY_IN_SECONDS ) );
+			$order->update_meta_data( IWQ_Quote::META_EXPIRY, IWQ_Quote::end_of_day( '+15 days' ) );
 			$order->update_meta_data( IWQ_Quote::META_FORM_DATA, array( 'message' => __( 'Necesitamos amueblar una sala de reuniones. ¿Podéis entregarlo antes de fin de mes?', 'imagina-woo-quotes' ) ) );
 			$order->calculate_totals( false );
 
@@ -158,6 +158,19 @@ class IWQ_PDF_Blocks {
 		} catch ( \Throwable $e ) {
 			return false;
 		}
+	}
+
+	/**
+	 * Origen de una imagen: del disco en el documento, por URL en el editor.
+	 *
+	 * @param int    $attachment_id ID del adjunto.
+	 * @param string $size          Tamaño de imagen.
+	 * @return string
+	 */
+	private static function image( $attachment_id, $size ) {
+		return self::$context
+			? IWQ_PDF::get_image_source( $attachment_id, $size )
+			: (string) wp_get_attachment_image_url( $attachment_id, $size );
 	}
 
 	/**
@@ -219,7 +232,7 @@ class IWQ_PDF_Blocks {
 			$html .= '<tr><td class="iwq-pdf-table__product">';
 
 			if ( $show_images && $product ) {
-				$image = wp_get_attachment_image_url( $product->get_image_id(), 'thumbnail' );
+				$image = self::image( $product->get_image_id(), 'thumbnail' );
 
 				if ( $image ) {
 					$html .= sprintf( '<img src="%s" class="iwq-pdf-thumb" alt="">', esc_url( $image ) );
@@ -361,7 +374,7 @@ class IWQ_PDF_Blocks {
 		);
 
 		if ( $quote->get_expiry_date() ) {
-			$rows[ __( 'Válido hasta', 'imagina-woo-quotes' ) ] = date_i18n( get_option( 'date_format' ), $quote->get_expiry_date() );
+			$rows[ __( 'Válido hasta', 'imagina-woo-quotes' ) ] = $quote->get_formatted_expiry_date();
 		}
 
 		$html = '<table class="iwq-pdf-meta">';
@@ -450,7 +463,7 @@ class IWQ_PDF_Blocks {
 			return '';
 		}
 
-		$url = wp_get_attachment_image_url( $logo_id, 'medium' );
+		$url = self::image( $logo_id, 'medium' );
 
 		if ( ! $url ) {
 			return '';

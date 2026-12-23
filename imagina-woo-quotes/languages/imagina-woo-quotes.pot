@@ -1,0 +1,3549 @@
+# Copyright (C) 2026 Imagina
+# This file is distributed under the GPL-3.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Imagina Woo Quotes 1.12.0\n"
+"Report-Msgid-Bugs-To: https://imaginawp.com/\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-23T20:47:36+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: imagina-woo-quotes\n"
+
+#. Plugin Name of the plugin
+#: imagina-woo-quotes.php
+msgid "Imagina Woo Quotes"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: imagina-woo-quotes.php
+msgid "https://github.com/augusto97/imagina-woo-quotes"
+msgstr ""
+
+#. Description of the plugin
+#: imagina-woo-quotes.php
+msgid "Permite a los clientes armar una lista de productos y solicitar un presupuesto. El presupuesto se gestiona como un pedido de WooCommerce, con PDF, emails y formulario configurable."
+msgstr ""
+
+#. Author of the plugin
+#: imagina-woo-quotes.php
+msgid "Imagina"
+msgstr ""
+
+#: includes/admin/class-iwq-admin.php:50
+#: includes/admin/class-iwq-admin.php:51
+#: includes/admin/class-iwq-admin.php:315
+#: includes/admin/class-iwq-admin.php:319
+#: includes/admin/class-iwq-exclusions-admin.php:51
+#: includes/admin/class-iwq-settings.php:90
+#: templates/admin/settings-page.php:32
+#: templates/admin/settings-page.php:37
+msgid "Presupuestos"
+msgstr ""
+
+#: includes/admin/class-iwq-admin.php:122
+msgid "¿Seguro que quieres borrar este campo?"
+msgstr ""
+
+#: includes/admin/class-iwq-admin.php:123
+#: templates/admin/form-builder-field.php:20
+msgid "Campo nuevo"
+msgstr ""
+
+#: includes/admin/class-iwq-admin.php:124
+msgid "Este campo es del sistema: puedes cambiar su etiqueta, pero no borrarlo."
+msgstr ""
+
+#: includes/admin/class-iwq-admin.php:125
+msgid "Elige un presupuesto o crea uno de ejemplo para ver la vista previa."
+msgstr ""
+
+#: includes/admin/class-iwq-admin.php:126
+msgid "ninguno"
+msgstr ""
+
+#: includes/admin/class-iwq-admin.php:127
+msgid "Enviando…"
+msgstr ""
+
+#: includes/admin/class-iwq-admin.php:128
+msgid "Creando el presupuesto de ejemplo…"
+msgstr ""
+
+#: includes/admin/class-iwq-admin.php:129
+msgid "Presupuesto de ejemplo creado."
+msgstr ""
+
+#: includes/admin/class-iwq-admin.php:130
+msgid "La petición ha fallado. Revisa el registro de errores de PHP"
+msgstr ""
+
+#: includes/admin/class-iwq-admin.php:131
+msgid "Este email no lleva PDF adjunto o la generación de PDF no está disponible."
+msgstr ""
+
+#: includes/admin/class-iwq-admin.php:132
+msgid "Ajustes guardados."
+msgstr ""
+
+#: includes/admin/class-iwq-admin.php:133
+msgid "Hay cambios sin guardar"
+msgstr ""
+
+#: includes/admin/class-iwq-admin.php:134
+#: templates/admin/settings-page.php:134
+msgid "Sin cambios pendientes"
+msgstr ""
+
+#: includes/admin/class-iwq-admin.php:135
+msgid "Guardando…"
+msgstr ""
+
+#: includes/admin/class-iwq-admin.php:136
+msgid "Tienes cambios sin guardar. ¿Salir de todos modos?"
+msgstr ""
+
+#: includes/admin/class-iwq-admin.php:213
+#: includes/admin/class-iwq-settings.php:73
+#: includes/admin/class-iwq-settings.php:79
+#: includes/admin/class-iwq-settings.php:85
+#: includes/admin/class-iwq-settings.php:91
+#: includes/admin/class-iwq-settings.php:97
+#: includes/admin/class-iwq-settings.php:103
+#: includes/admin/class-iwq-settings.php:109
+#: includes/admin/class-iwq-settings.php:115
+#: blocks/frontend-blocks.js:29
+msgid "Ajustes"
+msgstr ""
+
+#: includes/admin/class-iwq-admin.php:218
+#: templates/admin/dashboard.php:127
+#: templates/admin/settings-page.php:42
+#: templates/admin/settings-page.php:44
+msgid "Documentación"
+msgstr ""
+
+#: includes/admin/class-iwq-admin.php:242
+#: includes/admin/class-iwq-order-metabox.php:47
+#: includes/class-iwq-blocks.php:85
+#: includes/class-iwq-shortcodes.php:64
+#: templates/admin/dashboard.php:151
+#: templates/admin/preview.php:47
+#: templates/emails/parts/summary.php:14
+#: templates/myaccount/quotes.php:30
+#: templates/myaccount/quotes.php:44
+msgid "Presupuesto"
+msgstr ""
+
+#: includes/admin/class-iwq-admin.php:275
+msgid "Contraoferta"
+msgstr ""
+
+#: includes/admin/class-iwq-admin.php:276
+msgid "Mensaje del cliente"
+msgstr ""
+
+#: includes/admin/class-iwq-admin.php:282
+msgid "Por valorar"
+msgstr ""
+
+#. translators: %s: fecha.
+#: includes/admin/class-iwq-admin.php:288
+#, php-format
+msgid "Vence el %s"
+msgstr ""
+
+#: includes/admin/class-iwq-admin.php:289
+msgid "Sin vencimiento"
+msgstr ""
+
+#: includes/admin/class-iwq-admin.php:293
+msgid "Por cobrar"
+msgstr ""
+
+#: includes/admin/class-iwq-admin.php:392
+msgid "Enviar el presupuesto al cliente"
+msgstr ""
+
+#: includes/admin/class-iwq-admin.php:396
+msgid "Regenerar el PDF"
+msgstr ""
+
+#: includes/admin/class-iwq-admin.php:412
+msgid "No se pudo enviar el presupuesto desde este estado."
+msgstr ""
+
+#: includes/admin/class-iwq-dashboard.php:36
+msgid "Sistema de presupuestos activo"
+msgstr ""
+
+#: includes/admin/class-iwq-dashboard.php:37
+msgid "Mientras esté apagado no se muestra ningún botón en la tienda."
+msgstr ""
+
+#: includes/admin/class-iwq-dashboard.php:39
+#: includes/class-iwq-gateway.php:46
+msgid "Activar"
+msgstr ""
+
+#: includes/admin/class-iwq-dashboard.php:43
+msgid "Página de solicitud publicada"
+msgstr ""
+
+#. translators: %s: page title
+#: includes/admin/class-iwq-dashboard.php:45
+#, php-format
+msgid "Los clientes envían el formulario desde «%s»."
+msgstr ""
+
+#. translators: %s: page title
+#: includes/admin/class-iwq-dashboard.php:46
+msgid "Elige la página que contiene la lista de presupuesto y el formulario."
+msgstr ""
+
+#: includes/admin/class-iwq-dashboard.php:48
+msgid "Elegir página"
+msgstr ""
+
+#: includes/admin/class-iwq-dashboard.php:52
+msgid "Generador de PDF disponible"
+msgstr ""
+
+#: includes/admin/class-iwq-dashboard.php:54
+msgid "Cada presupuesto lleva su documento adjunto."
+msgstr ""
+
+#: includes/admin/class-iwq-dashboard.php:55
+msgid "Falta la librería dompdf: instala el zip de la versión publicada o ejecuta composer install."
+msgstr ""
+
+#: includes/admin/class-iwq-dashboard.php:57
+msgid "Ver ajustes"
+msgstr ""
+
+#: includes/admin/class-iwq-dashboard.php:61
+msgid "Plantilla de PDF elegida"
+msgstr ""
+
+#: includes/admin/class-iwq-dashboard.php:62
+msgid "Sin plantilla se usa el diseño por defecto; puedes editarla con el editor de bloques."
+msgstr ""
+
+#: includes/admin/class-iwq-dashboard.php:64
+msgid "Elegir plantilla"
+msgstr ""
+
+#: includes/admin/class-iwq-dashboard.php:68
+msgid "Aviso de nueva solicitud activo"
+msgstr ""
+
+#. translators: %s: email address
+#: includes/admin/class-iwq-dashboard.php:69
+#, php-format
+msgid "Las solicitudes nuevas llegan a %s."
+msgstr ""
+
+#: includes/admin/class-iwq-dashboard.php:71
+msgid "Configurar"
+msgstr ""
+
+#: includes/admin/class-iwq-dashboard.php:75
+msgid "Formulario protegido contra spam"
+msgstr ""
+
+#: includes/admin/class-iwq-dashboard.php:76
+msgid "Con visitantes sin cuenta conviene activar reCAPTCHA además del límite por IP."
+msgstr ""
+
+#: includes/admin/class-iwq-dashboard.php:78
+msgid "Añadir reCAPTCHA"
+msgstr ""
+
+#: includes/admin/class-iwq-exclusions-admin.php:33
+msgid "Según los ajustes generales"
+msgstr ""
+
+#: includes/admin/class-iwq-exclusions-admin.php:34
+msgid "Permitir presupuesto"
+msgstr ""
+
+#: includes/admin/class-iwq-exclusions-admin.php:35
+msgid "Solo presupuesto"
+msgstr ""
+
+#: includes/admin/class-iwq-exclusions-admin.php:36
+msgid "Nunca presupuestar"
+msgstr ""
+
+#: includes/admin/class-iwq-exclusions-admin.php:52
+msgid "«Solo presupuesto» oculta el precio y el botón de compra de este producto."
+msgstr ""
+
+#. translators: %s: número de solicitudes.
+#: includes/admin/class-iwq-exclusions-admin.php:68
+#, php-format
+msgid "Este producto se ha pedido en %s presupuesto."
+msgid_plural "Este producto se ha pedido en %s presupuestos."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/admin/class-iwq-order-metabox.php:56
+msgid "Datos de la solicitud"
+msgstr ""
+
+#: includes/admin/class-iwq-order-metabox.php:189
+msgid "El presupuesto ha cambiado de estado y esa acción ya no se puede hacer."
+msgstr ""
+
+#: includes/admin/class-iwq-preview.php:74
+#: templates/admin/dashboard.php:163
+msgid "Sin nombre"
+msgstr ""
+
+#: includes/admin/class-iwq-preview.php:92
+msgid "No tienes permiso para ver esto."
+msgstr ""
+
+#: includes/admin/class-iwq-preview.php:134
+#: includes/admin/class-iwq-preview.php:167
+msgid "Elige un email y un presupuesto."
+msgstr ""
+
+#: includes/admin/class-iwq-preview.php:177
+msgid "no generado"
+msgstr ""
+
+#: includes/admin/class-iwq-preview.php:185
+msgid "(sin destinatario: el pedido no tiene email)"
+msgstr ""
+
+#: includes/admin/class-iwq-preview.php:206
+#: includes/pdf/class-iwq-pdf.php:358
+msgid "Ese presupuesto no existe."
+msgstr ""
+
+#: includes/admin/class-iwq-preview.php:212
+msgid "No se pudo generar el PDF. Revisa el registro de WooCommerce → Estado → Registros."
+msgstr ""
+
+#: includes/admin/class-iwq-preview.php:236
+msgid "Indica una dirección válida."
+msgstr ""
+
+#: includes/admin/class-iwq-preview.php:241
+msgid "Prueba"
+msgstr ""
+
+#: includes/admin/class-iwq-preview.php:244
+msgid "WordPress no pudo enviarlo. Revisa la configuración de correo del servidor o un plugin SMTP."
+msgstr ""
+
+#. translators: %s: dirección de email.
+#: includes/admin/class-iwq-preview.php:251
+#, php-format
+msgid "Enviado a %s con el mismo asunto, contenido y adjuntos que recibiría el destinatario."
+msgstr ""
+
+#. translators: %s: mensaje de error.
+#: includes/admin/class-iwq-preview.php:272
+#, php-format
+msgid "No se pudo crear el ejemplo: %s"
+msgstr ""
+
+#: includes/admin/class-iwq-preview.php:307
+msgid "No hay productos publicados con los que crear el ejemplo."
+msgstr ""
+
+#: includes/admin/class-iwq-preview.php:323
+#: includes/pdf/class-iwq-pdf-blocks.php:344
+#: templates/admin/dashboard.php:152
+#: templates/admin/order-metabox.php:83
+#: templates/emails/parts/customer.php:21
+msgid "Cliente"
+msgstr ""
+
+#: includes/admin/class-iwq-preview.php:324
+msgid "de ejemplo"
+msgstr ""
+
+#: includes/admin/class-iwq-preview.php:331
+msgid "Este es un presupuesto de ejemplo creado desde la vista previa. Puedes borrarlo cuando quieras."
+msgstr ""
+
+#: includes/admin/class-iwq-preview.php:351
+msgid "¿Podríais ajustar un poco más el precio? Somos clientes habituales."
+msgstr ""
+
+#: includes/admin/class-iwq-preview.php:356
+msgid "Cliente de ejemplo"
+msgstr ""
+
+#: includes/admin/class-iwq-settings-fields.php:145
+msgid "— Ninguna —"
+msgstr ""
+
+#: includes/admin/class-iwq-settings-fields.php:154
+msgid "— Diseño por defecto —"
+msgstr ""
+
+#: includes/admin/class-iwq-settings-fields.php:161
+msgid "Gestionar plantillas"
+msgstr ""
+
+#: includes/admin/class-iwq-settings-fields.php:236
+msgid "Visitantes sin cuenta"
+msgstr ""
+
+#: includes/admin/class-iwq-settings-fields.php:245
+msgid "Todos los usuarios"
+msgstr ""
+
+#: includes/admin/class-iwq-settings-fields.php:286
+msgid "Ninguna"
+msgstr ""
+
+#: includes/admin/class-iwq-settings-fields.php:314
+msgid "Busca productos…"
+msgstr ""
+
+#: includes/admin/class-iwq-settings-fields.php:348
+msgid "Elegir imagen"
+msgstr ""
+
+#: includes/admin/class-iwq-settings-fields.php:350
+#: templates/quote/quote-table.php:43
+msgid "Quitar"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:54
+msgid "Inicio"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:55
+#: includes/admin/class-iwq-settings.php:61
+#: includes/admin/class-iwq-settings.php:67
+msgid "Panel"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:57
+msgid "Un vistazo a la actividad reciente y a lo que falta por configurar."
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:60
+msgid "Estadísticas"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:63
+msgid "Cuántas solicitudes entran, cuántas se aceptan y qué productos generan más interés."
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:66
+#: includes/admin/class-iwq-settings.php:245
+#: templates/admin/dashboard.php:97
+#: templates/admin/preview.php:81
+msgid "Vista previa"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:69
+msgid "Mira cada email y el PDF exactamente como los recibe el cliente o el administrador."
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:72
+msgid "General"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:75
+msgid "Activación, páginas y quién puede pedir presupuesto."
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:78
+msgid "Botones y catálogo"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:81
+msgid "Dónde aparece el botón y cómo se comportan los precios y la compra."
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:84
+#: includes/admin/class-iwq-settings.php:885
+msgid "Diseño"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:87
+msgid "Colores, tipografía y forma del botón, del panel lateral y de la página de solicitud. Los cambios se ven en la vista previa al momento."
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:93
+msgid "Caducidad, recordatorios, contraofertas y cantidades permitidas."
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:96
+#: templates/admin/dashboard.php:109
+msgid "Formulario"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:99
+msgid "Los campos que rellena el cliente, los textos y la protección contra spam."
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:102
+#: templates/myaccount/quotes.php:78
+msgid "PDF"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:105
+msgid "El documento que acompaña a cada presupuesto: plantilla, logotipo y formato."
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:108
+msgid "Emails"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:111
+msgid "Diseño, color y logotipo de todos los emails del plugin."
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:114
+#: templates/admin/dashboard.php:121
+msgid "Reglas"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:117
+msgid "Qué productos, categorías y roles pueden pedir presupuesto."
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:132
+msgid "Funcionamiento"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:135
+msgid "Activar los presupuestos"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:137
+msgid "Desactívalo para ocultar el sistema sin desinstalar el plugin."
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:140
+msgid "Página de la solicitud"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:142
+msgid "Debe contener el bloque «Lista de presupuesto» o el shortcode [iwq_quote_list]."
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:145
+msgid "Página de agradecimiento"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:147
+msgid "Opcional. Si la dejas vacía, el cliente ve el mensaje sin salir de la página."
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:150
+msgid "Permitir a visitantes sin cuenta"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:154
+msgid "Limitar a estos roles"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:156
+msgid "Déjalo vacío para permitirlo a todo el mundo."
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:159
+msgid "Máximo de solicitudes por hora e IP"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:161
+msgid "Protege el formulario del envío masivo. Cero lo desactiva."
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:164
+msgid "Borrar los datos al desinstalar"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:166
+msgid "Al eliminar el plugin se borran también sus ajustes, las plantillas de PDF y los archivos de los clientes. Los pedidos se conservan siempre."
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:174
+msgid "Botón"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:177
+#: blocks/frontend-blocks.js:31
+msgid "Texto del botón"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:181
+msgid "Texto cuando ya está añadido"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:185
+msgid "Mostrar en la ficha de producto"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:189
+msgid "Posición en la ficha"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:192
+msgid "Debajo del botón de compra"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:193
+msgid "Encima del botón de compra"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:197
+msgid "Mostrar en el catálogo"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:201
+msgid "Mostrar en el carrito"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:203
+msgid "Añade un botón para pasar el carrito entero a presupuesto."
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:206
+msgid "Abrir el panel al añadir"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:210
+msgid "Ir a la página de solicitud al añadir"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:216
+msgid "Precios y compra"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:219
+msgid "Ocultar precios"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:223
+msgid "Texto en lugar del precio"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:227
+msgid "Ocultar el precio solo a estos roles"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:231
+msgid "Ocultar el botón de compra"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:233
+msgid "El producto deja de ser comprable de verdad, no solo se esconde el botón."
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:236
+msgid "Ocultar la compra solo a estos roles"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:246
+msgid "Una muestra del botón, el panel lateral y el formulario con los ajustes de esta pestaña. Se actualiza al cambiar cualquier valor, antes de guardar."
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:255
+msgid "Colores y forma"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:256
+msgid "Se aplican a todo lo que pinta el plugin en la tienda. Déjalos vacíos para usar los valores por defecto."
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:259
+msgid "Color principal"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:261
+msgid "Botones, contador y bordes activos."
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:264
+msgid "Color principal al pasar el ratón"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:268
+msgid "Texto sobre el color principal"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:272
+#: includes/iwq-form-functions.php:18
+#: templates/admin/form-builder-field.php:21
+msgid "Texto"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:276
+msgid "Texto secundario"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:280
+msgid "Fondo"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:282
+msgid "Panel lateral, campos y tarjetas."
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:285
+msgid "Fondo secundario"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:287
+msgid "Pie del panel, campos rellenos y avisos."
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:290
+msgid "Bordes"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:294
+msgid "Redondeo general"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:298
+msgid "Esquinas de campos, tarjetas y miniaturas. El botón puede tener el suyo."
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:301
+msgid "Adaptarse al modo oscuro del sistema"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:303
+msgid "Invierte fondos y textos cuando el visitante tiene el modo oscuro activado. Actívalo solo si tu tema también lo hace."
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:308
+msgid "Botón «Solicitar presupuesto»"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:309
+msgid "También se aplica al botón de enviar del formulario y a los de aceptar y rechazar."
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:312
+msgid "Estilo"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:315
+msgid "Relleno"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:316
+msgid "Contorno"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:320
+msgid "Tipografía"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:323
+msgid "La del tema"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:324
+msgid "Del sistema (San Francisco, Segoe UI, Roboto…)"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:328
+msgid "Tamaño de letra"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:332
+#: includes/admin/class-iwq-settings.php:358
+#: includes/admin/class-iwq-settings.php:365
+msgid "Heredar"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:335
+msgid "Grosor"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:338
+msgid "Seminegrita (por defecto)"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:339
+msgid "Normal"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:340
+msgid "Medio"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:341
+msgid "Seminegrita"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:342
+msgid "Negrita"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:346
+msgid "Mayúsculas"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:349
+msgid "Tal como se escribe"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:350
+msgid "Todo en mayúsculas"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:354
+msgid "Relleno vertical"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:361
+msgid "Relleno horizontal"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:368
+msgid "Redondeo del botón"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:372
+#: includes/admin/class-iwq-settings.php:644
+msgid "Como el general"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:373
+msgid "Un valor alto, como 999, da un botón en forma de píldora."
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:376
+msgid "Sombra"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:380
+msgid "Ancho completo en la ficha de producto"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:384
+msgid "Color de los enlaces"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:386
+msgid "Nombres de producto en la lista y enlaces de texto como «Vaciar la lista»."
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:389
+msgid "Color de los enlaces al pasar el ratón"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:395
+msgid "Panel lateral"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:396
+msgid "El panel que se abre al añadir un producto. Los tamaños vacíos heredan del tema."
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:399
+#: includes/class-iwq-gateway.php:52
+msgid "Título"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:401
+#: includes/emails/class-iwq-email-quote-sent.php:62
+#: templates/admin/design-preview.php:75
+#: templates/quote/drawer.php:31
+msgid "Tu presupuesto"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:404
+msgid "Mostrar el número de productos junto al título"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:408
+msgid "Tamaño del título"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:415
+msgid "Densidad de las filas"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:418
+msgid "Compacta: precio y cantidad en la misma línea"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:419
+msgid "Holgada, como el mini carrito de WooCommerce"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:423
+msgid "Tamaño de letra de las filas"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:430
+#: includes/admin/class-iwq-settings.php:613
+msgid "Mostrar miniaturas"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:434
+#: includes/admin/class-iwq-settings.php:617
+msgid "Tamaño de la miniatura"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:441
+msgid "Lado"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:444
+msgid "Derecha"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:445
+msgid "Izquierda"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:449
+#: templates/admin/form-builder-field.php:86
+#: templates/admin/form-builder.php:129
+msgid "Ancho"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:454
+msgid "El mini carrito de WooCommerce mide 480 px."
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:457
+msgid "Cabecera"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:460
+msgid "Sobre el fondo"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:461
+msgid "Con el color principal"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:465
+msgid "Oscurecer el fondo"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:469
+msgid "Opacidad del velo sobre la página mientras el panel está abierto."
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:472
+msgid "Mostrar el subtotal"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:476
+msgid "Nota bajo el subtotal"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:478
+#: templates/admin/design-preview.php:93
+#: templates/quote/drawer.php:59
+msgid "Precios de catálogo, orientativos. Te confirmaremos el presupuesto."
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:479
+msgid "Escribe un guion (-) para no mostrar ninguna nota."
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:482
+msgid "Texto del botón principal"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:484
+#: templates/admin/design-preview.php:94
+#: templates/quote/drawer.php:71
+msgid "Ver y enviar la solicitud"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:487
+msgid "Mostrar el botón de seguir comprando"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:491
+msgid "Texto del botón de seguir comprando"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:493
+#: templates/admin/design-preview.php:94
+#: templates/quote/drawer.php:67
+#: templates/quote/quote-table.php:127
+msgid "Seguir viendo productos"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:496
+msgid "Disposición de los botones"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:499
+msgid "Uno debajo del otro, a ancho completo"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:500
+msgid "Los dos en una fila"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:504
+msgid "Tamaño de letra de los botones"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:511
+msgid "Altura de los botones (relleno vertical)"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:518
+msgid "Botón principal: fondo"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:520
+msgid "Vacío: el color de botón del tema."
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:523
+msgid "Botón principal: texto"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:527
+msgid "Botón secundario: fondo"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:529
+msgid "Vacío: transparente, solo con borde."
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:532
+msgid "Botón secundario: texto"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:536
+msgid "Botón secundario: borde"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:542
+msgid "Página de solicitud"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:543
+msgid "La página con la lista de productos y el formulario. Los textos del formulario se cambian en la pestaña Formulario."
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:546
+msgid "Lista de productos"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:549
+msgid "Como el carrito de WooCommerce"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:550
+msgid "Lista compacta del plugin"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:552
+msgid "Con la tabla del carrito, la lista, la caja de cantidad, el aspa de quitar y los botones usan las mismas clases que el carrito, así que el tema los pinta idénticos. La lista compacta es la del panel lateral, con los colores de esta pestaña."
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:555
+msgid "Disposición"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:558
+msgid "Lista arriba, formulario debajo"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:559
+msgid "Dos columnas: lista y formulario"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:560
+msgid "Dos columnas: formulario y lista"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:562
+msgid "En pantallas estrechas siempre se apilan."
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:565
+msgid "Ancho en escritorio"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:568
+msgid "Automático: amplio con dos columnas, normal con una"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:569
+msgid "El del contenido del tema"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:570
+msgid "Amplio (alignwide)"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:571
+msgid "Completo (alignfull)"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:573
+msgid "Los anchos amplio y completo los definen los temas de bloques y los clásicos con soporte de alineaciones anchas. Si usas el bloque «Lista de presupuesto», su alineación en el editor manda sobre este ajuste."
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:576
+msgid "Reparto de las columnas"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:579
+msgid "Lista 30 % · Formulario 70 %"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:580
+msgid "Lista 40 % · Formulario 60 %"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:581
+msgid "Mitad y mitad"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:582
+msgid "Lista 60 % · Formulario 40 %"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:583
+msgid "Lista 70 % · Formulario 30 %"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:585
+msgid "Solo con dos columnas. El orden lo decide la disposición."
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:588
+msgid "Separación entre columnas"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:594
+msgid "Fijar la lista al hacer scroll"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:596
+msgid "Con dos columnas, la lista de productos acompaña al formulario mientras se rellena."
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:599
+msgid "Bloques"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:602
+msgid "Sin fondo"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:603
+msgid "Tarjetas con borde"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:604
+msgid "Tarjetas con sombra"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:608
+msgid "Título de la lista"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:610
+#: templates/quote/quote-page.php:45
+msgid "Productos en tu solicitud"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:622
+msgid "Ancho de la imagen en la lista. WooCommerce genera la miniatura a 300 px y el tema no siempre la limita fuera del carrito."
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:625
+msgid "Redondeo de la miniatura"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:631
+msgid "Estilo de los campos"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:634
+msgid "Con borde"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:635
+msgid "Rellenos"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:636
+msgid "Solo línea inferior"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:640
+msgid "Redondeo de los campos"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:649
+#: includes/admin/class-iwq-settings.php:872
+msgid "CSS adicional"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:650
+msgid "Para lo que no cubran los ajustes. Se imprime solo en las páginas donde carga el plugin, después de sus estilos."
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:653
+msgid "CSS del front"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:663
+msgid "Ciclo de vida"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:666
+msgid "Los presupuestos vencen"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:670
+msgid "Días de validez"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:674
+msgid "Enviar recordatorio antes de vencer"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:678
+msgid "Días de antelación del recordatorio"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:682
+msgid "Permitir contraofertas del cliente"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:684
+msgid "El cliente puede proponer otro precio o hacer una pregunta, en lugar de solo aceptar o rechazar."
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:687
+msgid "Llevar al pago tras aceptar"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:693
+msgid "Cantidades"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:696
+msgid "Cantidad mínima por línea"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:698
+msgid "Cero para no imponer mínimo."
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:701
+msgid "Cantidad máxima por línea"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:703
+msgid "Cero para no imponer máximo."
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:708
+msgid "Informes y listado de pedidos"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:709
+msgid "Los presupuestos son pedidos de WooCommerce con estados propios. Mientras no se pagan quedan fuera de los informes y de WooCommerce Analytics; aquí decides cómo entran cuando se convierten en venta y cómo se muestran en el listado."
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:712
+msgid "Fecha de la venta"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:715
+msgid "La del pago: el pedido se fecha cuando el cliente paga (recomendado)"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:716
+msgid "La de la solicitud: el pedido conserva la fecha en que se pidió el presupuesto"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:718
+msgid "Afecta a la fecha con la que Analytics cuenta la venta cuando un presupuesto aceptado se paga. La fecha de la solicitud queda anotada en el pedido."
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:721
+msgid "Ocultar los presupuestos de la vista «Todos» de Pedidos"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:723
+msgid "Siguen visibles en sus filtros por estado (solicitados, enviados, aceptados, rechazados, vencidos) y en Presupuestos → Inicio."
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:731
+msgid "Campos del formulario"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:740
+msgid "Textos"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:743
+msgid "Título sobre el formulario"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:747
+msgid "Texto del botón de envío"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:751
+msgid "Mensaje tras enviar"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:755
+msgid "Texto de privacidad"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:757
+msgid "Usa [privacy_policy] para enlazar la política de privacidad."
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:760
+msgid "Mostrar el formulario con la lista vacía"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:764
+msgid "Precargar los datos del cliente registrado"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:770
+msgid "reCAPTCHA"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:773
+msgid "Activar reCAPTCHA"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:775
+msgid "El script de Google solo se carga en la página del formulario."
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:778
+msgid "Versión"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:781
+msgid "v3 (invisible)"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:782
+msgid "v2 (casilla)"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:786
+msgid "Clave del sitio"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:790
+msgid "Clave secreta"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:794
+msgid "Puntuación mínima (v3)"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:796
+msgid "Entre 0 y 1. Por defecto 0,5."
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:801
+#: templates/admin/preview.php:75
+msgid "Adjuntos"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:804
+msgid "Tamaño máximo por archivo (MB)"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:813
+msgid "Documento"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:816
+msgid "Generar PDF de los presupuestos"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:820
+msgid "Adjuntarlo al email del presupuesto"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:824
+msgid "Plantilla"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:828
+#: includes/admin/class-iwq-settings.php:895
+msgid "Logotipo"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:830
+msgid "Si lo dejas vacío se usa el logo del tema."
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:833
+msgid "Nombre del archivo"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:835
+msgid "Admite {order_number}, {order_id}, {date} y {site_title}."
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:838
+msgid "Tamaño"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:842
+msgid "Carta"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:843
+msgid "Oficio"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:847
+msgid "Orientación"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:850
+msgid "Vertical"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:851
+msgid "Horizontal"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:855
+msgid "Botones de aceptar y rechazar en el PDF"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:857
+msgid "Solo aparecen en presupuestos enviados y vigentes: el PDF de la solicitud inicial aún no tiene precio que aceptar, y al aceptarse, rechazarse o vencer desaparecen al regenerarlo. La plantilla debe llevar el bloque «Botones de respuesta»; las que crea el plugin ya lo incluyen."
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:860
+msgid "Tachar el precio de catálogo si el presupuesto mejora"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:864
+msgid "Mostrar pie de página"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:868
+msgid "Texto del pie"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:874
+msgid "dompdf admite un subconjunto de CSS 2.1: nada de flexbox ni grid."
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:882
+msgid "Diseño de los emails"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:887
+msgid "Se aplica a los seis emails del plugin. Compruébalo en la pestaña «Vista previa»."
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:890
+msgid "Color de acento"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:892
+msgid "Botones y barra superior. Vacío: azul por defecto, o el color de WooCommerce en el diseño «Como WooCommerce»."
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:897
+msgid "Si lo dejas vacío se usa el del PDF o el del tema."
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:900
+msgid "Pie de los emails"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:902
+msgid "Vacío: nombre y dirección de la tienda. No se usa en el diseño «Como WooCommerce», que lleva el pie de la tienda."
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:910
+msgid "Alcance"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:913
+msgid "Ofrecer presupuesto en"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:916
+msgid "Todo el catálogo"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:917
+msgid "Solo lo que indiquen las inclusiones"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:921
+msgid "Según el stock"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:924
+msgid "Sin condición"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:925
+msgid "Solo productos agotados"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:926
+msgid "Solo productos con stock"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:930
+msgid "Incluir productos externos y agrupados"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:936
+msgid "Inclusiones"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:939
+#: includes/admin/class-iwq-settings.php:958
+msgid "Categorías"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:944
+#: includes/admin/class-iwq-settings.php:963
+msgid "Etiquetas"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:949
+#: includes/admin/class-iwq-settings.php:968
+#: templates/emails/parts/items.php:16
+msgid "Productos"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:955
+msgid "Exclusiones"
+msgstr ""
+
+#: includes/class-iwq-assets.php:92
+#: includes/class-iwq-install.php:100
+#: templates/quote/add-to-quote-button.php:19
+msgid "Ya está en tu presupuesto"
+msgstr ""
+
+#: includes/class-iwq-assets.php:93
+#: includes/class-iwq-gateway-blocks.php:68
+#: includes/class-iwq-gateway.php:24
+#: includes/class-iwq-gateway.php:55
+#: includes/class-iwq-install.php:48
+#: includes/class-iwq-install.php:99
+#: templates/admin/design-preview.php:16
+#: templates/quote/add-to-quote-button.php:20
+#: templates/quote/add-to-quote-button.php:34
+#: blocks/checkout-gateway.js:9
+msgid "Solicitar presupuesto"
+msgstr ""
+
+#: includes/class-iwq-assets.php:94
+msgid "Algo ha fallado. Inténtalo de nuevo."
+msgstr ""
+
+#: includes/class-iwq-assets.php:95
+msgid "¿Seguro que quieres vaciar la lista?"
+msgstr ""
+
+#: includes/class-iwq-assets.php:96
+msgid "Producto añadido a tu lista de presupuesto."
+msgstr ""
+
+#: includes/class-iwq-assets.php:97
+msgid "Producto quitado de tu lista."
+msgstr ""
+
+#. translators: %d: cantidad que ha quedado tras aplicar los límites del producto.
+#: includes/class-iwq-assets.php:99
+#, php-format
+msgid "La cantidad ha quedado en %d por los límites de este producto."
+msgstr ""
+
+#: includes/class-iwq-assets.php:100
+#: templates/emails/iwq-request-received.php:32
+msgid "Ver mi solicitud"
+msgstr ""
+
+#: includes/class-iwq-assets.php:101
+msgid "(1 producto)"
+msgstr ""
+
+#. translators: %d: número de productos.
+#: includes/class-iwq-assets.php:103
+#, php-format
+msgid "(%d productos)"
+msgstr ""
+
+#: includes/class-iwq-frontend.php:133
+msgid "Ese enlace ya no es válido. Inténtalo de nuevo."
+msgstr ""
+
+#. translators: %s: número de productos.
+#: includes/class-iwq-frontend.php:168
+#, php-format
+msgid "Hemos añadido %s producto a tu solicitud de presupuesto."
+msgid_plural "Hemos añadido %s productos a tu solicitud de presupuesto."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: número de productos.
+#: includes/class-iwq-frontend.php:184
+#, php-format
+msgid "%s producto no admite presupuesto y se ha quedado en el carrito."
+msgid_plural "%s productos no admiten presupuesto y se han quedado en el carrito."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-iwq-frontend.php:468
+#: includes/class-iwq-install.php:97
+msgid "Precio bajo consulta"
+msgstr ""
+
+#: includes/class-iwq-gateway.php:25
+msgid "Permite al cliente terminar el checkout como solicitud de presupuesto en vez de como compra. El pedido queda pendiente de valoración."
+msgstr ""
+
+#: includes/class-iwq-gateway.php:48
+msgid "Ofrecer «Solicitar presupuesto» en el checkout"
+msgstr ""
+
+#: includes/class-iwq-gateway.php:54
+msgid "Lo que ve el cliente al elegir la forma de pago."
+msgstr ""
+
+#: includes/class-iwq-gateway.php:59
+msgid "Descripción"
+msgstr ""
+
+#: includes/class-iwq-gateway.php:61
+msgid "Enviaremos tu pedido como solicitud de presupuesto y te responderemos con los precios."
+msgstr ""
+
+#: includes/class-iwq-gateway.php:87
+msgid "Solicitud de presupuesto creada desde el checkout."
+msgstr ""
+
+#: includes/class-iwq-install.php:119
+#: templates/admin/design-preview.php:59
+#: templates/quote/quote-page.php:75
+msgid "Cuéntanos qué necesitas"
+msgstr ""
+
+#: includes/class-iwq-install.php:120
+#: templates/admin/design-preview.php:17
+#: templates/quote/quote-page.php:98
+msgid "Enviar solicitud"
+msgstr ""
+
+#: includes/class-iwq-install.php:121
+#: includes/class-iwq-request-handler.php:92
+msgid "¡Gracias! Hemos recibido tu solicitud y te responderemos en breve."
+msgstr ""
+
+#: includes/class-iwq-install.php:129
+msgid "Tus datos se usarán para procesar tu solicitud y responderte. Consulta nuestra [privacy_policy]."
+msgstr ""
+
+#: includes/class-iwq-my-account.php:84
+#: includes/class-iwq-my-account.php:89
+msgid "Mis presupuestos"
+msgstr ""
+
+#: includes/class-iwq-order-statuses.php:60
+msgctxt "Estado de pedido"
+msgid "Presupuesto solicitado"
+msgstr ""
+
+#: includes/class-iwq-order-statuses.php:61
+msgctxt "Estado de pedido"
+msgid "Presupuesto enviado"
+msgstr ""
+
+#: includes/class-iwq-order-statuses.php:62
+msgctxt "Estado de pedido"
+msgid "Presupuesto aceptado"
+msgstr ""
+
+#: includes/class-iwq-order-statuses.php:63
+msgctxt "Estado de pedido"
+msgid "Presupuesto rechazado"
+msgstr ""
+
+#: includes/class-iwq-order-statuses.php:64
+msgctxt "Estado de pedido"
+msgid "Presupuesto vencido"
+msgstr ""
+
+#: includes/class-iwq-order-statuses.php:75
+#, php-format
+msgid "Presupuesto solicitado <span class=\"count\">(%s)</span>"
+msgid_plural "Presupuestos solicitados <span class=\"count\">(%s)</span>"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-iwq-order-statuses.php:76
+#, php-format
+msgid "Presupuesto enviado <span class=\"count\">(%s)</span>"
+msgid_plural "Presupuestos enviados <span class=\"count\">(%s)</span>"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-iwq-order-statuses.php:77
+#, php-format
+msgid "Presupuesto aceptado <span class=\"count\">(%s)</span>"
+msgid_plural "Presupuestos aceptados <span class=\"count\">(%s)</span>"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-iwq-order-statuses.php:78
+#, php-format
+msgid "Presupuesto rechazado <span class=\"count\">(%s)</span>"
+msgid_plural "Presupuestos rechazados <span class=\"count\">(%s)</span>"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-iwq-order-statuses.php:79
+#, php-format
+msgid "Presupuesto vencido <span class=\"count\">(%s)</span>"
+msgid_plural "Presupuestos vencidos <span class=\"count\">(%s)</span>"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: fecha de la solicitud.
+#: includes/class-iwq-order-statuses.php:231
+#, php-format
+msgid "Presupuesto convertido en pedido. La fecha del pedido pasa a ser la del pago; la solicitud se hizo el %s."
+msgstr ""
+
+#: includes/class-iwq-privacy.php:57
+msgid "Mensaje en el presupuesto"
+msgstr ""
+
+#: includes/class-iwq-quote.php:136
+msgid "Presupuesto enviado al cliente."
+msgstr ""
+
+#. translators: %s: importe del presupuesto.
+#: includes/class-iwq-quote.php:171
+#, php-format
+msgid "Presupuesto actualizado y reenviado al cliente. Total: %s."
+msgstr ""
+
+#. translators: %s: importe del presupuesto.
+#: includes/class-iwq-quote.php:182
+#, php-format
+msgid "Hemos actualizado el presupuesto. El nuevo total es %s."
+msgstr ""
+
+#: includes/class-iwq-quote.php:205
+msgid "Presupuesto aceptado desde el administrador."
+msgstr ""
+
+#: includes/class-iwq-quote.php:206
+msgid "El cliente aceptó el presupuesto."
+msgstr ""
+
+#: includes/class-iwq-quote.php:235
+msgid "Presupuesto rechazado desde el administrador."
+msgstr ""
+
+#: includes/class-iwq-quote.php:236
+msgid "El cliente rechazó el presupuesto."
+msgstr ""
+
+#. translators: %s: motivo indicado por el cliente.
+#: includes/class-iwq-quote.php:241
+#, php-format
+msgid "Motivo: %s"
+msgstr ""
+
+#: includes/class-iwq-quote.php:276
+msgid "El presupuesto venció sin respuesta del cliente."
+msgstr ""
+
+#. translators: %s: porcentaje.
+#: includes/class-iwq-quote.php:411
+#, php-format
+msgid "Descuento del %s %%"
+msgstr ""
+
+#. translators: %s: importe propuesto por el cliente.
+#: includes/class-iwq-quote.php:619
+#, php-format
+msgid "El cliente envió una contraoferta de %s."
+msgstr ""
+
+#: includes/class-iwq-request-handler.php:51
+#: templates/quote/drawer-content.php:14
+#: templates/quote/drawer.php:47
+msgid "Tu lista de presupuesto está vacía."
+msgstr ""
+
+#: includes/class-iwq-request-handler.php:55
+msgid "Has enviado varias solicitudes seguidas. Espera unos minutos antes de volver a intentarlo."
+msgstr ""
+
+#: includes/class-iwq-request-handler.php:71
+msgid "Revisa los campos marcados."
+msgstr ""
+
+#: includes/class-iwq-request-handler.php:273
+msgid "Solicitud de presupuesto recibida."
+msgstr ""
+
+#: includes/class-iwq-request-handler.php:295
+msgid "No pudimos registrar tu solicitud. Inténtalo de nuevo en unos minutos."
+msgstr ""
+
+#: includes/class-iwq-request-handler.php:470
+msgid "Ese enlace no es válido o ha caducado."
+msgstr ""
+
+#: includes/class-iwq-request-handler.php:484
+msgid "Este presupuesto ha vencido. Escríbenos si quieres que lo actualicemos."
+msgstr ""
+
+#: includes/class-iwq-request-handler.php:485
+#: includes/class-iwq-request-handler.php:667
+msgid "Este presupuesto ya no admite cambios."
+msgstr ""
+
+#: includes/class-iwq-request-handler.php:506
+msgid "Hemos registrado tu respuesta. Gracias por avisarnos."
+msgstr ""
+
+#: includes/class-iwq-request-handler.php:612
+msgid "Has aceptado el presupuesto. ¡Gracias!"
+msgstr ""
+
+#: includes/class-iwq-request-handler.php:653
+msgid "No tienes permiso sobre este presupuesto."
+msgstr ""
+
+#: includes/class-iwq-request-handler.php:659
+msgid "Escribe un mensaje o propón un importe."
+msgstr ""
+
+#: includes/class-iwq-request-handler.php:672
+msgid "Mensaje enviado. Te responderemos en breve."
+msgstr ""
+
+#: includes/class-iwq-session.php:203
+msgid "Ese producto no existe."
+msgstr ""
+
+#: includes/class-iwq-session.php:209
+msgid "Elige las opciones del producto antes de pedir presupuesto."
+msgstr ""
+
+#: includes/class-iwq-session.php:213
+msgid "Ese producto no admite solicitud de presupuesto."
+msgstr ""
+
+#: includes/class-iwq-session.php:457
+msgid "La sesión caducó. Recarga la página e inténtalo de nuevo."
+msgstr ""
+
+#: includes/class-iwq-uploads.php:138
+msgid "No se pudo subir el archivo. Inténtalo de nuevo."
+msgstr ""
+
+#. translators: %s: tamaño máximo legible.
+#: includes/class-iwq-uploads.php:148
+#, php-format
+msgid "El archivo supera el tamaño máximo de %s."
+msgstr ""
+
+#. translators: %s: lista de extensiones admitidas.
+#: includes/class-iwq-uploads.php:163
+#, php-format
+msgid "Tipo de archivo no admitido. Se aceptan: %s."
+msgstr ""
+
+#: includes/class-iwq-uploads.php:179
+msgid "El contenido del archivo no coincide con su extensión."
+msgstr ""
+
+#: includes/class-iwq-uploads.php:228
+msgid "No se pudo preparar el destino del archivo."
+msgstr ""
+
+#: includes/class-iwq-uploads.php:237
+msgid "No se pudo guardar el archivo."
+msgstr ""
+
+#: includes/class-iwq-uploads.php:351
+msgid "Este enlace de descarga ya no es válido."
+msgstr ""
+
+#: includes/class-iwq-uploads.php:362
+msgid "No tienes permiso para descargar este archivo."
+msgstr ""
+
+#: includes/class-iwq-uploads.php:369
+#: includes/class-iwq-uploads.php:399
+msgid "El archivo solicitado no existe."
+msgstr ""
+
+#: includes/class-iwq.php:141
+msgid "IWQ es un singleton y no debe clonarse."
+msgstr ""
+
+#: includes/class-iwq.php:150
+msgid "IWQ es un singleton y no debe deserializarse."
+msgstr ""
+
+#: includes/emails/class-iwq-email-base.php:195
+msgid "Destinatarios"
+msgstr ""
+
+#. translators: %s: dirección de email del administrador.
+#: includes/emails/class-iwq-email-base.php:199
+#, php-format
+msgid "Direcciones separadas por comas. Por defecto: %s"
+msgstr ""
+
+#: includes/emails/class-iwq-email-counter-offer.php:24
+msgid "Contraoferta o mensaje del cliente"
+msgstr ""
+
+#: includes/emails/class-iwq-email-counter-offer.php:25
+msgid "Avisa al administrador cuando un cliente propone otro precio o escribe sobre su presupuesto."
+msgstr ""
+
+#: includes/emails/class-iwq-email-counter-offer.php:65
+msgid "[{site_title}] Mensaje sobre el presupuesto {order_number}"
+msgstr ""
+
+#: includes/emails/class-iwq-email-counter-offer.php:68
+msgid "[{site_title}] Contraoferta en el presupuesto {order_number}"
+msgstr ""
+
+#: includes/emails/class-iwq-email-counter-offer.php:77
+msgid "Mensaje de un cliente"
+msgstr ""
+
+#: includes/emails/class-iwq-email-counter-offer.php:77
+msgid "Nueva contraoferta"
+msgstr ""
+
+#: includes/emails/class-iwq-email-new-request.php:24
+#: includes/emails/class-iwq-email-new-request.php:62
+msgid "Nueva solicitud de presupuesto"
+msgstr ""
+
+#: includes/emails/class-iwq-email-new-request.php:25
+msgid "Avisa al administrador de que un cliente ha solicitado un presupuesto."
+msgstr ""
+
+#: includes/emails/class-iwq-email-new-request.php:53
+msgid "[{site_title}] Nueva solicitud de presupuesto ({order_number}) de {customer_name}"
+msgstr ""
+
+#: includes/emails/class-iwq-email-quote-sent.php:24
+msgid "Presupuesto enviado (cliente)"
+msgstr ""
+
+#: includes/emails/class-iwq-email-quote-sent.php:25
+msgid "Envía al cliente el presupuesto ya valorado, con los enlaces para aceptarlo o rechazarlo."
+msgstr ""
+
+#: includes/emails/class-iwq-email-quote-sent.php:53
+msgid "Tu presupuesto {order_number} ya está listo"
+msgstr ""
+
+#: includes/emails/class-iwq-email-quote-status.php:24
+msgid "Respuesta del cliente"
+msgstr ""
+
+#: includes/emails/class-iwq-email-quote-status.php:25
+msgid "Avisa al administrador cuando el cliente acepta o rechaza un presupuesto."
+msgstr ""
+
+#: includes/emails/class-iwq-email-quote-status.php:53
+msgid "[{site_title}] El presupuesto {order_number} ha sido respondido"
+msgstr ""
+
+#: includes/emails/class-iwq-email-quote-status.php:62
+msgid "Respuesta a un presupuesto"
+msgstr ""
+
+#: includes/emails/class-iwq-email-reminder.php:24
+msgid "Recordatorio de vencimiento (cliente)"
+msgstr ""
+
+#: includes/emails/class-iwq-email-reminder.php:25
+msgid "Recuerda al cliente que su presupuesto está a punto de vencer."
+msgstr ""
+
+#: includes/emails/class-iwq-email-reminder.php:53
+msgid "Tu presupuesto {order_number} vence el {expiry_date}"
+msgstr ""
+
+#: includes/emails/class-iwq-email-reminder.php:62
+msgid "Tu presupuesto está a punto de vencer"
+msgstr ""
+
+#: includes/emails/class-iwq-email-reply.php:20
+msgid "Respuesta de la tienda"
+msgstr ""
+
+#: includes/emails/class-iwq-email-reply.php:21
+msgid "Lleva al cliente el mensaje que escribes en la conversación de su presupuesto."
+msgstr ""
+
+#: includes/emails/class-iwq-email-reply.php:40
+msgid "Tienes un mensaje sobre tu presupuesto {order_number}"
+msgstr ""
+
+#: includes/emails/class-iwq-email-reply.php:49
+msgid "Te hemos respondido"
+msgstr ""
+
+#: includes/emails/class-iwq-email-request-received.php:24
+msgid "Solicitud recibida (cliente)"
+msgstr ""
+
+#: includes/emails/class-iwq-email-request-received.php:25
+msgid "Confirma al cliente que hemos recibido su solicitud."
+msgstr ""
+
+#: includes/emails/class-iwq-email-request-received.php:53
+msgid "Hemos recibido tu solicitud de presupuesto ({order_number})"
+msgstr ""
+
+#: includes/emails/class-iwq-email-request-received.php:62
+msgid "Gracias por tu solicitud"
+msgstr ""
+
+#: includes/emails/class-iwq-email-styles.php:28
+msgid "Moderno"
+msgstr ""
+
+#: includes/emails/class-iwq-email-styles.php:29
+msgid "Tarjeta blanca con barra de color, resumen destacado y botones grandes. Es el diseño por defecto."
+msgstr ""
+
+#: includes/emails/class-iwq-email-styles.php:32
+msgid "Minimalista"
+msgstr ""
+
+#: includes/emails/class-iwq-email-styles.php:33
+msgid "Texto sobre fondo blanco, sin tarjetas ni colores de fondo. Sobrio y muy legible."
+msgstr ""
+
+#: includes/emails/class-iwq-email-styles.php:36
+msgid "Como WooCommerce"
+msgstr ""
+
+#: includes/emails/class-iwq-email-styles.php:37
+msgid "Usa la cabecera, el pie y los colores configurados en WooCommerce → Emails, para que encajen con el resto de emails de la tienda."
+msgstr ""
+
+#: includes/forms/class-iwq-form-validator.php:115
+#: includes/forms/class-iwq-form-validator.php:191
+msgid "Introduce una dirección de email válida."
+msgstr ""
+
+#. translators: %s: nombre del campo.
+#: includes/forms/class-iwq-form-validator.php:122
+#, php-format
+msgid "«%s» es obligatorio."
+msgstr ""
+
+#: includes/forms/class-iwq-form-validator.php:199
+msgid "Introduce un número de teléfono válido."
+msgstr ""
+
+#: includes/forms/class-iwq-form-validator.php:205
+msgid "Introduce una fecha válida."
+msgstr ""
+
+#. translators: %s: fecha mínima admitida.
+#: includes/forms/class-iwq-form-validator.php:211
+#, php-format
+msgid "La fecha no puede ser anterior al %s."
+msgstr ""
+
+#. translators: %s: fecha máxima admitida.
+#: includes/forms/class-iwq-form-validator.php:219
+#, php-format
+msgid "La fecha no puede ser posterior al %s."
+msgstr ""
+
+#: includes/forms/class-iwq-form-validator.php:230
+msgid "La opción elegida no es válida."
+msgstr ""
+
+#. translators: %s: nombre del campo.
+#: includes/forms/class-iwq-form-validator.php:301
+#, php-format
+msgid "Debes adjuntar un archivo en «%s»."
+msgstr ""
+
+#: includes/forms/class-iwq-form.php:112
+msgid "obligatorio"
+msgstr ""
+
+#: includes/forms/class-iwq-form.php:300
+msgid "Elige una opción"
+msgstr ""
+
+#. translators: %s: tamaño máximo legible, por ejemplo «5 MB».
+#: includes/forms/class-iwq-form.php:380
+#, php-format
+msgid "Tamaño máximo: %s"
+msgstr ""
+
+#: includes/forms/class-iwq-recaptcha.php:106
+msgid "Confirma que no eres un robot antes de enviar."
+msgstr ""
+
+#: includes/forms/class-iwq-recaptcha.php:135
+msgid "No hemos podido verificar que seas una persona. Inténtalo de nuevo."
+msgstr ""
+
+#: includes/forms/class-iwq-recaptcha.php:143
+msgid "Tu envío se ha marcado como sospechoso. Si es un error, escríbenos."
+msgstr ""
+
+#: includes/iwq-core-functions.php:17
+msgid "Imagina Woo Quotes necesita que WooCommerce esté instalado y activo."
+msgstr ""
+
+#: includes/iwq-core-functions.php:171
+msgid "Hola:"
+msgstr ""
+
+#. translators: %s: nombre del cliente.
+#: includes/iwq-core-functions.php:173
+#, php-format
+msgid "Hola %s:"
+msgstr ""
+
+#: includes/iwq-form-functions.php:23
+#: includes/iwq-form-functions.php:141
+#: templates/admin/design-preview.php:62
+#: templates/admin/preview.php:27
+#: templates/admin/preview.php:65
+#: templates/emails/parts/customer.php:16
+#: templates/emails/parts/customer.php:27
+msgid "Email"
+msgstr ""
+
+#: includes/iwq-form-functions.php:28
+#: includes/iwq-form-functions.php:151
+#: templates/emails/parts/customer.php:17
+msgid "Teléfono"
+msgstr ""
+
+#: includes/iwq-form-functions.php:33
+#: includes/pdf/class-iwq-pdf-blocks.php:372
+msgid "Número"
+msgstr ""
+
+#: includes/iwq-form-functions.php:38
+msgid "Área de texto"
+msgstr ""
+
+#: includes/iwq-form-functions.php:43
+msgid "Desplegable"
+msgstr ""
+
+#: includes/iwq-form-functions.php:48
+msgid "Selección múltiple"
+msgstr ""
+
+#: includes/iwq-form-functions.php:53
+msgid "Opción única"
+msgstr ""
+
+#: includes/iwq-form-functions.php:58
+msgid "Casillas"
+msgstr ""
+
+#: includes/iwq-form-functions.php:63
+msgid "País"
+msgstr ""
+
+#: includes/iwq-form-functions.php:68
+msgid "Provincia / Estado"
+msgstr ""
+
+#: includes/iwq-form-functions.php:73
+#: includes/pdf/class-iwq-pdf-blocks.php:373
+#: templates/admin/dashboard.php:154
+#: templates/emails/parts/summary.php:15
+#: templates/myaccount/quotes.php:31
+#: templates/myaccount/quotes.php:50
+msgid "Fecha"
+msgstr ""
+
+#: includes/iwq-form-functions.php:78
+msgid "Hora"
+msgstr ""
+
+#: includes/iwq-form-functions.php:83
+msgid "Archivo adjunto"
+msgstr ""
+
+#: includes/iwq-form-functions.php:88
+msgid "Aceptación"
+msgstr ""
+
+#: includes/iwq-form-functions.php:93
+msgid "Encabezado"
+msgstr ""
+
+#: includes/iwq-form-functions.php:121
+#: templates/admin/design-preview.php:61
+#: templates/emails/parts/customer.php:14
+msgid "Nombre"
+msgstr ""
+
+#: includes/iwq-form-functions.php:131
+msgid "Apellidos"
+msgstr ""
+
+#: includes/iwq-form-functions.php:160
+#: templates/emails/parts/customer.php:15
+msgid "Empresa"
+msgstr ""
+
+#: includes/iwq-form-functions.php:169
+#: templates/admin/design-preview.php:63
+#: templates/myaccount/quote-actions.php:140
+msgid "Mensaje"
+msgstr ""
+
+#: includes/iwq-form-functions.php:258
+msgid "— No enlazar —"
+msgstr ""
+
+#: includes/iwq-form-functions.php:259
+msgid "Facturación: nombre"
+msgstr ""
+
+#: includes/iwq-form-functions.php:260
+msgid "Facturación: apellidos"
+msgstr ""
+
+#: includes/iwq-form-functions.php:261
+msgid "Facturación: empresa"
+msgstr ""
+
+#: includes/iwq-form-functions.php:262
+msgid "Facturación: email"
+msgstr ""
+
+#: includes/iwq-form-functions.php:263
+msgid "Facturación: teléfono"
+msgstr ""
+
+#: includes/iwq-form-functions.php:264
+msgid "Facturación: dirección"
+msgstr ""
+
+#: includes/iwq-form-functions.php:265
+msgid "Facturación: dirección 2"
+msgstr ""
+
+#: includes/iwq-form-functions.php:266
+msgid "Facturación: ciudad"
+msgstr ""
+
+#: includes/iwq-form-functions.php:267
+msgid "Facturación: provincia"
+msgstr ""
+
+#: includes/iwq-form-functions.php:268
+msgid "Facturación: código postal"
+msgstr ""
+
+#: includes/iwq-form-functions.php:269
+msgid "Facturación: país"
+msgstr ""
+
+#: includes/iwq-form-functions.php:270
+msgid "Nota del pedido"
+msgstr ""
+
+#: includes/iwq-form-functions.php:288
+msgid "Ancho completo"
+msgstr ""
+
+#: includes/iwq-form-functions.php:289
+msgid "Media fila"
+msgstr ""
+
+#: includes/iwq-form-functions.php:290
+msgid "Un tercio"
+msgstr ""
+
+#: includes/iwq-template-functions.php:50
+msgid "Sí"
+msgstr ""
+
+#: includes/iwq-template-functions.php:51
+msgid "No"
+msgstr ""
+
+#: includes/pdf/class-iwq-pdf-blocks.php:124
+msgid "Ana"
+msgstr ""
+
+#: includes/pdf/class-iwq-pdf-blocks.php:125
+msgid "García"
+msgstr ""
+
+#: includes/pdf/class-iwq-pdf-blocks.php:126
+msgid "Estudio Ejemplo S.L."
+msgstr ""
+
+#: includes/pdf/class-iwq-pdf-blocks.php:127
+msgid "Calle Mayor 12, 3.º B"
+msgstr ""
+
+#: includes/pdf/class-iwq-pdf-blocks.php:137
+#: templates/admin/design-preview.php:49
+#: templates/admin/design-preview.php:82
+msgid "Silla de roble"
+msgstr ""
+
+#: includes/pdf/class-iwq-pdf-blocks.php:138
+msgid "Mesa extensible 180 cm"
+msgstr ""
+
+#: includes/pdf/class-iwq-pdf-blocks.php:154
+msgid "Necesitamos amueblar una sala de reuniones. ¿Podéis entregarlo antes de fin de mes?"
+msgstr ""
+
+#. translators: %s: nombre del bloque.
+#: includes/pdf/class-iwq-pdf-blocks.php:188
+#, php-format
+msgid "[%s: se rellena al generar el PDF]"
+msgstr ""
+
+#: includes/pdf/class-iwq-pdf-blocks.php:205
+#: blocks/pdf-blocks.js:132
+#: blocks/pdf-blocks.js:173
+msgid "Tabla de productos"
+msgstr ""
+
+#: includes/pdf/class-iwq-pdf-blocks.php:217
+#: templates/admin/statistics.php:121
+#: templates/emails/parts/items.php:21
+#: templates/quote/quote-table.php:45
+#: templates/quote/quote-table.php:79
+#: templates/quote/respond.php:72
+msgid "Producto"
+msgstr ""
+
+#: includes/pdf/class-iwq-pdf-blocks.php:218
+#: templates/quote/drawer-content.php:53
+#: templates/quote/quote-table.php:49
+#: templates/quote/quote-table.php:92
+msgid "Cantidad"
+msgstr ""
+
+#: includes/pdf/class-iwq-pdf-blocks.php:221
+#: templates/emails/parts/items.php:24
+#: templates/quote/quote-table.php:47
+#: templates/quote/quote-table.php:87
+msgid "Precio"
+msgstr ""
+
+#: includes/pdf/class-iwq-pdf-blocks.php:222
+#: templates/admin/dashboard.php:155
+#: templates/emails/parts/items.php:25
+#: templates/emails/parts/summary.php:25
+#: templates/myaccount/quotes.php:33
+#: templates/myaccount/quotes.php:62
+#: templates/quote/quote-page.php:57
+#: templates/quote/quote-table.php:119
+#: templates/quote/quote-table.php:120
+#: templates/quote/respond.php:74
+msgid "Total"
+msgstr ""
+
+#: includes/pdf/class-iwq-pdf-blocks.php:300
+msgid "Totales"
+msgstr ""
+
+#: includes/pdf/class-iwq-pdf-blocks.php:306
+#: templates/emails/parts/items.php:85
+msgid "Precios pendientes de valoración. Te enviaremos el presupuesto en breve."
+msgstr ""
+
+#: includes/pdf/class-iwq-pdf-blocks.php:312
+#: templates/emails/parts/items.php:82
+msgid "Precios de catálogo, orientativos. Te confirmaremos el presupuesto definitivo en breve."
+msgstr ""
+
+#: includes/pdf/class-iwq-pdf-blocks.php:337
+#: blocks/pdf-blocks.js:96
+msgid "Datos del cliente"
+msgstr ""
+
+#: includes/pdf/class-iwq-pdf-blocks.php:367
+#: blocks/pdf-blocks.js:103
+msgid "Datos del presupuesto"
+msgstr ""
+
+#: includes/pdf/class-iwq-pdf-blocks.php:377
+#: templates/emails/parts/summary.php:19
+msgid "Válido hasta"
+msgstr ""
+
+#: includes/pdf/class-iwq-pdf-blocks.php:398
+msgid "Datos del formulario"
+msgstr ""
+
+#: includes/pdf/class-iwq-pdf-blocks.php:434
+#: blocks/pdf-blocks.js:117
+msgid "Botones de respuesta"
+msgstr ""
+
+#: includes/pdf/class-iwq-pdf-blocks.php:444
+#: templates/emails/iwq-quote-sent.php:37
+#: templates/emails/iwq-reminder.php:53
+#: templates/myaccount/quote-actions.php:52
+#: templates/quote/respond.php:142
+msgid "Aceptar el presupuesto"
+msgstr ""
+
+#: includes/pdf/class-iwq-pdf-blocks.php:446
+#: templates/emails/iwq-quote-sent.php:38
+#: templates/emails/iwq-reminder.php:54
+#: templates/myaccount/quote-actions.php:56
+msgid "Rechazarlo"
+msgstr ""
+
+#: includes/pdf/class-iwq-pdf-placeholders.php:28
+msgid "Número del presupuesto"
+msgstr ""
+
+#: includes/pdf/class-iwq-pdf-placeholders.php:29
+msgid "Fecha de la solicitud"
+msgstr ""
+
+#: includes/pdf/class-iwq-pdf-placeholders.php:30
+msgid "Fecha de vencimiento"
+msgstr ""
+
+#: includes/pdf/class-iwq-pdf-placeholders.php:31
+msgid "Nombre completo del cliente"
+msgstr ""
+
+#: includes/pdf/class-iwq-pdf-placeholders.php:32
+msgid "Email del cliente"
+msgstr ""
+
+#: includes/pdf/class-iwq-pdf-placeholders.php:33
+msgid "Teléfono del cliente"
+msgstr ""
+
+#: includes/pdf/class-iwq-pdf-placeholders.php:34
+msgid "Empresa del cliente"
+msgstr ""
+
+#: includes/pdf/class-iwq-pdf-placeholders.php:35
+msgid "Importe total"
+msgstr ""
+
+#: includes/pdf/class-iwq-pdf-placeholders.php:36
+#: templates/admin/preview.php:76
+msgid "Estado del presupuesto"
+msgstr ""
+
+#: includes/pdf/class-iwq-pdf-placeholders.php:37
+msgid "Enlace para aceptar"
+msgstr ""
+
+#: includes/pdf/class-iwq-pdf-placeholders.php:38
+msgid "Enlace para rechazar"
+msgstr ""
+
+#: includes/pdf/class-iwq-pdf-placeholders.php:39
+msgid "Nombre de la tienda"
+msgstr ""
+
+#: includes/pdf/class-iwq-pdf-placeholders.php:40
+msgid "Dirección de la tienda"
+msgstr ""
+
+#: includes/pdf/class-iwq-pdf-template-cpt.php:42
+#: templates/admin/dashboard.php:103
+msgid "Plantillas de PDF"
+msgstr ""
+
+#: includes/pdf/class-iwq-pdf-template-cpt.php:43
+#: templates/admin/order-metabox.php:193
+msgid "Plantilla de PDF"
+msgstr ""
+
+#: includes/pdf/class-iwq-pdf-template-cpt.php:44
+msgid "Añadir plantilla"
+msgstr ""
+
+#: includes/pdf/class-iwq-pdf-template-cpt.php:45
+msgid "Editar plantilla"
+msgstr ""
+
+#: includes/pdf/class-iwq-pdf-template-cpt.php:46
+msgid "Nueva plantilla"
+msgstr ""
+
+#: includes/pdf/class-iwq-pdf-template-cpt.php:47
+msgid "Buscar plantillas"
+msgstr ""
+
+#: includes/pdf/class-iwq-pdf-template-cpt.php:48
+msgid "No hay plantillas todavía."
+msgstr ""
+
+#: includes/pdf/class-iwq-pdf-template-cpt.php:245
+msgid "Plantilla de presupuesto"
+msgstr ""
+
+#: includes/pdf/class-iwq-pdf-template-cpt.php:266
+msgid "Presupuesto {order_number}"
+msgstr ""
+
+#: includes/pdf/class-iwq-pdf-template-cpt.php:276
+msgid "Gracias por confiar en {site_title}."
+msgstr ""
+
+#: includes/pdf/class-iwq-pdf.php:365
+msgid "No tienes permiso para ver este presupuesto."
+msgstr ""
+
+#: includes/pdf/class-iwq-pdf.php:371
+msgid "No se pudo generar el PDF del presupuesto."
+msgstr ""
+
+#: templates/admin/dashboard.php:20
+msgid "Solicitudes en 30 días"
+msgstr ""
+
+#: templates/admin/dashboard.php:22
+msgid "Ver todos los presupuestos"
+msgstr ""
+
+#: templates/admin/dashboard.php:26
+msgid "Esperan respuesta"
+msgstr ""
+
+#: templates/admin/dashboard.php:28
+msgid "Solicitudes nuevas sin presupuesto enviado"
+msgstr ""
+
+#: templates/admin/dashboard.php:32
+#: templates/admin/statistics.php:41
+msgid "Aceptados"
+msgstr ""
+
+#. translators: %s: percentage
+#: templates/admin/dashboard.php:34
+#, php-format
+msgid "%s%% de tasa de aceptación"
+msgstr ""
+
+#: templates/admin/dashboard.php:38
+#: templates/admin/statistics.php:63
+msgid "Valor aceptado"
+msgstr ""
+
+#: templates/admin/dashboard.php:40
+msgid "Suma de los presupuestos aceptados, pagados o no"
+msgstr ""
+
+#: templates/admin/dashboard.php:49
+msgid "Puesta en marcha"
+msgstr ""
+
+#. translators: 1: done, 2: total
+#: templates/admin/dashboard.php:51
+#, php-format
+msgid "%1$d de %2$d pasos completados"
+msgstr ""
+
+#: templates/admin/dashboard.php:82
+msgid "Accesos rápidos"
+msgstr ""
+
+#: templates/admin/dashboard.php:83
+msgid "Lo que más se toca en el día a día."
+msgstr ""
+
+#: templates/admin/dashboard.php:91
+msgid "Solicitudes nuevas"
+msgstr ""
+
+#: templates/admin/dashboard.php:92
+msgid "Responder y enviar precio"
+msgstr ""
+
+#: templates/admin/dashboard.php:98
+msgid "Emails y PDF como los ve el cliente"
+msgstr ""
+
+#: templates/admin/dashboard.php:104
+msgid "Editar con bloques"
+msgstr ""
+
+#: templates/admin/dashboard.php:110
+msgid "Campos que rellena el cliente"
+msgstr ""
+
+#: templates/admin/dashboard.php:115
+msgid "Emails de WooCommerce"
+msgstr ""
+
+#: templates/admin/dashboard.php:116
+msgid "Activar, asuntos y destinatarios"
+msgstr ""
+
+#: templates/admin/dashboard.php:122
+msgid "Qué productos admiten presupuesto"
+msgstr ""
+
+#: templates/admin/dashboard.php:128
+msgid "Manual de uso y de cada ajuste"
+msgstr ""
+
+#: templates/admin/dashboard.php:139
+msgid "Actividad reciente"
+msgstr ""
+
+#: templates/admin/dashboard.php:140
+msgid "Las últimas solicitudes recibidas."
+msgstr ""
+
+#: templates/admin/dashboard.php:142
+msgid "Ver todas"
+msgstr ""
+
+#: templates/admin/dashboard.php:153
+#: templates/emails/parts/summary.php:22
+#: templates/myaccount/quotes.php:32
+#: templates/myaccount/quotes.php:56
+msgid "Estado"
+msgstr ""
+
+#. translators: %s: human time diff
+#: templates/admin/dashboard.php:174
+#, php-format
+msgid "hace %s"
+msgstr ""
+
+#: templates/admin/dashboard.php:184
+msgid "Todavía no ha llegado ninguna solicitud. Cuando un cliente pida presupuesto aparecerá aquí."
+msgstr ""
+
+#: templates/admin/design-preview.php:51
+msgid "Añadir al carrito"
+msgstr ""
+
+#: templates/admin/design-preview.php:53
+msgid "Así se verá junto al botón de compra de tu tema."
+msgstr ""
+
+#: templates/admin/design-preview.php:63
+msgid "Necesito 12 unidades para una oficina."
+msgstr ""
+
+#: templates/admin/design-preview.php:65
+#: templates/quote/quote-page.php:63
+#: templates/quote/quote-table.php:126
+msgid "Vaciar la lista"
+msgstr ""
+
+#: templates/admin/design-preview.php:75
+msgid "(3 productos)"
+msgstr ""
+
+#: templates/admin/design-preview.php:76
+msgid "Cerrar"
+msgstr ""
+
+#: templates/admin/design-preview.php:87
+msgid "Mesa extensible"
+msgstr ""
+
+#: templates/admin/design-preview.php:93
+#: templates/quote/drawer.php:56
+#: templates/quote/quote-table.php:51
+#: templates/quote/quote-table.php:110
+msgid "Subtotal"
+msgstr ""
+
+#: templates/admin/design-preview.php:107
+msgid "Vista previa del diseño"
+msgstr ""
+
+#: templates/admin/form-builder-field.php:24
+#: templates/admin/form-builder.php:52
+msgid "Subir el campo"
+msgstr ""
+
+#: templates/admin/form-builder-field.php:27
+#: templates/admin/form-builder.php:55
+msgid "Bajar el campo"
+msgstr ""
+
+#: templates/admin/form-builder-field.php:33
+#: templates/admin/form-builder.php:61
+msgid "Editar"
+msgstr ""
+
+#: templates/admin/form-builder-field.php:36
+#: templates/admin/form-builder.php:65
+msgid "Borrar el campo"
+msgstr ""
+
+#: templates/admin/form-builder-field.php:46
+#: templates/admin/form-builder.php:76
+msgid "Etiqueta"
+msgstr ""
+
+#: templates/admin/form-builder-field.php:52
+#: templates/admin/form-builder.php:82
+msgid "Tipo"
+msgstr ""
+
+#: templates/admin/form-builder-field.php:62
+#: templates/admin/form-builder.php:97
+msgid "Marcador de posición"
+msgstr ""
+
+#: templates/admin/form-builder-field.php:68
+#: templates/admin/form-builder.php:103
+msgid "Texto de ayuda"
+msgstr ""
+
+#: templates/admin/form-builder-field.php:74
+#: templates/admin/form-builder.php:109
+msgid "Opciones (una por línea)"
+msgstr ""
+
+#: templates/admin/form-builder-field.php:80
+#: templates/admin/form-builder.php:123
+msgid "Extensiones admitidas"
+msgstr ""
+
+#: templates/admin/form-builder-field.php:96
+#: templates/admin/form-builder.php:141
+msgid "Guardar en el pedido como"
+msgstr ""
+
+#: templates/admin/form-builder-field.php:108
+#: templates/admin/form-builder.php:155
+msgid "Obligatorio"
+msgstr ""
+
+#: templates/admin/form-builder-field.php:113
+#: templates/admin/form-builder.php:160
+msgid "Activo"
+msgstr ""
+
+#: templates/admin/form-builder.php:24
+msgid "Arrastra los campos, o usa las flechas, para reordenarlos. Los marcados como del sistema se pueden renombrar y desactivar, pero no borrar."
+msgstr ""
+
+#: templates/admin/form-builder.php:48
+msgid "Sistema"
+msgstr ""
+
+#: templates/admin/form-builder.php:172
+msgid "Añadir campo"
+msgstr ""
+
+#: templates/admin/order-metabox.php:31
+msgid "Contraoferta pendiente"
+msgstr ""
+
+#. translators: 1: importe propuesto, 2: importe del presupuesto.
+#: templates/admin/order-metabox.php:37
+#, php-format
+msgid "El cliente propone %1$s frente a los %2$s del presupuesto."
+msgstr ""
+
+#. translators: %s: porcentaje.
+#: templates/admin/order-metabox.php:48
+#, php-format
+msgid "Equivale a un descuento del %s %% en total."
+msgstr ""
+
+#: templates/admin/order-metabox.php:63
+#: templates/myaccount/quote-actions.php:62
+msgid "Conversación"
+msgstr ""
+
+#. translators: 1: autor, 2: fecha.
+#: templates/admin/order-metabox.php:81
+#: templates/myaccount/quote-actions.php:88
+#, php-format
+msgid "%1$s · %2$s"
+msgstr ""
+
+#: templates/admin/order-metabox.php:84
+msgid "Tienda"
+msgstr ""
+
+#: templates/admin/order-metabox.php:97
+msgid "Descuento para todo el presupuesto (%)"
+msgstr ""
+
+#: templates/admin/order-metabox.php:111
+msgid "Sale como una línea aparte y se recalcula al guardar o enviar."
+msgstr ""
+
+#: templates/admin/order-metabox.php:117
+msgid "Vence el"
+msgstr ""
+
+#: templates/admin/order-metabox.php:130
+msgid "Déjalo vacío para que no venza."
+msgstr ""
+
+#. translators: %s: número de días.
+#: templates/admin/order-metabox.php:134
+#, php-format
+msgid "Si lo dejas vacío, vencerá %s días después de enviarlo."
+msgstr ""
+
+#: templates/admin/order-metabox.php:145
+msgid "Mensaje para el cliente (opcional)"
+msgstr ""
+
+#: templates/admin/order-metabox.php:152
+msgid "Reenviar el presupuesto"
+msgstr ""
+
+#: templates/admin/order-metabox.php:152
+msgid "Enviar el presupuesto"
+msgstr ""
+
+#: templates/admin/order-metabox.php:156
+msgid "Enviar solo el mensaje"
+msgstr ""
+
+#: templates/admin/order-metabox.php:163
+msgid "¿Has cambiado precios o productos? Reenvíalo para que el cliente reciba la versión nueva."
+msgstr ""
+
+#: templates/admin/order-metabox.php:164
+msgid "Revisa los precios en las líneas del pedido. Al enviarlo se guardan los cambios y el cliente lo recibe por correo."
+msgstr ""
+
+#: templates/admin/order-metabox.php:170
+msgid "¿Te respondió por teléfono o por chat?"
+msgstr ""
+
+#: templates/admin/order-metabox.php:173
+msgid "¿Marcar el presupuesto como aceptado por el cliente?"
+msgstr ""
+
+#: templates/admin/order-metabox.php:173
+msgid "Lo acepta"
+msgstr ""
+
+#: templates/admin/order-metabox.php:174
+msgid "¿Marcar el presupuesto como rechazado por el cliente?"
+msgstr ""
+
+#: templates/admin/order-metabox.php:174
+msgid "Lo rechaza"
+msgstr ""
+
+#: templates/admin/order-metabox.php:180
+msgid "Enlace para el cliente"
+msgstr ""
+
+#: templates/admin/order-metabox.php:180
+msgid "Enlace para que el cliente pague"
+msgstr ""
+
+#: templates/admin/order-metabox.php:184
+msgid "Copiado"
+msgstr ""
+
+#: templates/admin/order-metabox.php:184
+msgid "Copiar"
+msgstr ""
+
+#: templates/admin/order-metabox.php:187
+msgid "Quien lo tenga puede ver el presupuesto y responderlo sin cuenta. Sirve para mandarlo por WhatsApp."
+msgstr ""
+
+#: templates/admin/order-metabox.php:196
+msgid "— La configurada por defecto —"
+msgstr ""
+
+#: templates/admin/order-metabox.php:208
+msgid "Ver el PDF"
+msgstr ""
+
+#: templates/admin/order-request-data.php:29
+msgid "Esta solicitud no trae datos de formulario (por ejemplo, llegó desde el checkout)."
+msgstr ""
+
+#: templates/admin/preview.php:19
+msgid "Qué recibe cada destinatario"
+msgstr ""
+
+#: templates/admin/preview.php:20
+msgid "Mismo asunto, mismo contenido y mismos adjuntos que el email real, con el diseño elegido en la pestaña Emails. Los datos salen del presupuesto que elijas."
+msgstr ""
+
+#: templates/admin/preview.php:29
+msgid "Al cliente"
+msgstr ""
+
+#: templates/admin/preview.php:36
+msgid "Al administrador"
+msgstr ""
+
+#: templates/admin/preview.php:50
+msgid "— No hay presupuestos todavía —"
+msgstr ""
+
+#: templates/admin/preview.php:60
+msgid "Crear presupuesto de ejemplo"
+msgstr ""
+
+#: templates/admin/preview.php:64
+msgid "Qué ver"
+msgstr ""
+
+#: templates/admin/preview.php:66
+msgid "Texto plano"
+msgstr ""
+
+#: templates/admin/preview.php:67
+msgid "PDF adjunto"
+msgstr ""
+
+#: templates/admin/preview.php:72
+msgid "Asunto"
+msgstr ""
+
+#: templates/admin/preview.php:73
+msgid "De"
+msgstr ""
+
+#: templates/admin/preview.php:74
+msgid "Para"
+msgstr ""
+
+#: templates/admin/preview.php:77
+msgid "Este email está desactivado en WooCommerce → Ajustes → Emails: no se enviará."
+msgstr ""
+
+#: templates/admin/preview.php:89
+msgid "Enviar una prueba"
+msgstr ""
+
+#: templates/admin/preview.php:90
+msgid "Recibe el email elegido, con sus adjuntos, en la dirección que quieras."
+msgstr ""
+
+#: templates/admin/preview.php:96
+msgid "Enviar a"
+msgstr ""
+
+#: templates/admin/preview.php:98
+msgid "Enviar prueba"
+msgstr ""
+
+#: templates/admin/settings-page.php:47
+#: templates/admin/settings-page.php:49
+msgid "Pedidos"
+msgstr ""
+
+#: templates/admin/settings-page.php:55
+msgid "Guardar"
+msgstr ""
+
+#: templates/admin/settings-page.php:64
+msgid "Secciones del plugin"
+msgstr ""
+
+#: templates/admin/settings-page.php:105
+msgid "La librería de PDF no está instalada. Instala el zip de la versión publicada o ejecuta «composer install --no-dev» en el directorio del plugin para activar la generación de documentos."
+msgstr ""
+
+#: templates/admin/settings-page.php:139
+msgid "Guardar cambios"
+msgstr ""
+
+#: templates/admin/statistics.php:14
+msgid "7 días"
+msgstr ""
+
+#: templates/admin/statistics.php:15
+msgid "30 días"
+msgstr ""
+
+#: templates/admin/statistics.php:16
+msgid "90 días"
+msgstr ""
+
+#: templates/admin/statistics.php:17
+msgid "Un año"
+msgstr ""
+
+#: templates/admin/statistics.php:22
+msgid "Periodo"
+msgstr ""
+
+#: templates/admin/statistics.php:36
+#: templates/admin/statistics.php:122
+msgid "Solicitudes"
+msgstr ""
+
+#: templates/admin/statistics.php:46
+msgid "Tasa de aceptación"
+msgstr ""
+
+#: templates/admin/statistics.php:48
+msgid "Sobre los presupuestos que el cliente respondió."
+msgstr ""
+
+#: templates/admin/statistics.php:52
+msgid "Tasa de pago"
+msgstr ""
+
+#: templates/admin/statistics.php:54
+msgid "De los aceptados, cuántos se han cobrado."
+msgstr ""
+
+#: templates/admin/statistics.php:58
+msgid "Tasa de respuesta"
+msgstr ""
+
+#: templates/admin/statistics.php:73
+msgid "Reparto por estado"
+msgstr ""
+
+#: templates/admin/statistics.php:74
+msgid "En qué punto del ciclo está cada solicitud del periodo."
+msgstr ""
+
+#: templates/admin/statistics.php:85
+msgid "Pagado"
+msgstr ""
+
+#: templates/admin/statistics.php:102
+msgid "Todavía no hay presupuestos en este periodo."
+msgstr ""
+
+#: templates/admin/statistics.php:110
+msgid "Productos más solicitados"
+msgstr ""
+
+#: templates/admin/statistics.php:111
+msgid "Acumulado desde que instalaste el plugin. Un producto muy solicitado y poco vendido suele avisar de que su precio no está claro."
+msgstr ""
+
+#: templates/admin/statistics.php:141
+msgid "Todavía no hay datos."
+msgstr ""
+
+#. translators: 1: nombre del cliente, 2: número de presupuesto.
+#: templates/emails/iwq-counter-offer.php:31
+#, php-format
+msgid "%1$s propone otro precio para el presupuesto #%2$s."
+msgstr ""
+
+#. translators: 1: nombre del cliente, 2: número de presupuesto.
+#: templates/emails/iwq-counter-offer.php:33
+#, php-format
+msgid "%1$s te ha escrito sobre el presupuesto #%2$s."
+msgstr ""
+
+#: templates/emails/iwq-counter-offer.php:43
+msgid "Responder a la contraoferta"
+msgstr ""
+
+#: templates/emails/iwq-counter-offer.php:43
+msgid "Responder"
+msgstr ""
+
+#. translators: %s: nombre del cliente.
+#: templates/emails/iwq-new-request.php:28
+#, php-format
+msgid "%s acaba de solicitar un presupuesto. Estos son los datos para prepararlo:"
+msgstr ""
+
+#: templates/emails/iwq-new-request.php:39
+msgid "Preparar el presupuesto"
+msgstr ""
+
+#: templates/emails/iwq-quote-sent.php:25
+msgid "Ya tenemos listo tu presupuesto. Aquí tienes el detalle."
+msgstr ""
+
+#. translators: 1: nombre del cliente, 2: número de presupuesto, 3: estado.
+#: templates/emails/iwq-quote-status.php:29
+#, php-format
+msgid "%1$s ha respondido al presupuesto #%2$s: %3$s."
+msgstr ""
+
+#: templates/emails/iwq-quote-status.php:32
+msgid "aceptado"
+msgstr ""
+
+#: templates/emails/iwq-quote-status.php:32
+msgid "rechazado"
+msgstr ""
+
+#: templates/emails/iwq-quote-status.php:39
+msgid "El cliente ya puede pagar desde la página de su presupuesto. Cuando complete el pago, el pedido seguirá el flujo normal de WooCommerce."
+msgstr ""
+
+#: templates/emails/iwq-quote-status.php:45
+msgid "Ver el pedido"
+msgstr ""
+
+#. translators: %s: número de días.
+#: templates/emails/iwq-reminder.php:32
+#, php-format
+msgid "Tu presupuesto vence en %s día. Si sigue interesándote, puedes aceptarlo desde este correo."
+msgid_plural "Tu presupuesto vence en %s días. Si sigue interesándote, puedes aceptarlo desde este correo."
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/emails/iwq-reminder.php:37
+msgid "Tu presupuesto vence hoy. Si sigue interesándote, puedes aceptarlo desde este correo."
+msgstr ""
+
+#: templates/emails/iwq-reminder.php:39
+msgid "Tu presupuesto está a punto de vencer. Si sigue interesándote, puedes aceptarlo desde este correo."
+msgstr ""
+
+#: templates/emails/iwq-reply.php:26
+#: templates/emails/plain/iwq-reply.php:21
+msgid "Te hemos escrito sobre tu presupuesto:"
+msgstr ""
+
+#: templates/emails/iwq-reply.php:31
+msgid "Ver y responder"
+msgstr ""
+
+#: templates/emails/iwq-request-received.php:25
+msgid "Hemos recibido tu solicitud y ya la estamos revisando. En cuanto tengamos el presupuesto preparado te lo enviaremos a este mismo correo."
+msgstr ""
+
+#: templates/emails/parts/form-data.php:33
+msgid "Lo que nos cuenta"
+msgstr ""
+
+#: templates/emails/parts/form-data.php:33
+msgid "Tus datos"
+msgstr ""
+
+#: templates/emails/parts/items.php:22
+msgid "Cant."
+msgstr ""
+
+#: templates/emails/parts/negotiation.php:25
+msgid "Nuestro presupuesto"
+msgstr ""
+
+#: templates/emails/parts/negotiation.php:29
+msgid "Propuesta del cliente"
+msgstr ""
+
+#: templates/emails/parts/summary.php:25
+msgid "Importe orientativo"
+msgstr ""
+
+#: templates/emails/parts/view-link.php:13
+msgid "la página de tu presupuesto"
+msgstr ""
+
+#. translators: %s: enlace a la página del presupuesto.
+#: templates/emails/parts/view-link.php:20
+#, php-format
+msgid "¿Tienes dudas o quieres proponer otro precio? Escríbenos desde %s."
+msgstr ""
+
+#. translators: %s: enlace a la página del presupuesto.
+#: templates/emails/parts/view-link.php:22
+#, php-format
+msgid "También puedes verlo en %s."
+msgstr ""
+
+#: templates/emails/plain/form-data.php:38
+msgid "DATOS DE LA SOLICITUD"
+msgstr ""
+
+#. translators: %s: nombre del cliente.
+#: templates/emails/plain/iwq-counter-offer.php:24
+#, php-format
+msgid "%s ha propuesto un precio distinto."
+msgstr ""
+
+#: templates/emails/plain/iwq-counter-offer.php:28
+msgid "Nuestro presupuesto:"
+msgstr ""
+
+#: templates/emails/plain/iwq-counter-offer.php:29
+msgid "Propuesta del cliente:"
+msgstr ""
+
+#. translators: %s: nombre del cliente.
+#: templates/emails/plain/iwq-counter-offer.php:33
+#, php-format
+msgid "%s te ha escrito sobre su presupuesto."
+msgstr ""
+
+#: templates/emails/plain/iwq-counter-offer.php:42
+msgid "Responder:"
+msgstr ""
+
+#. translators: %s: nombre del cliente.
+#: templates/emails/plain/iwq-new-request.php:21
+#, php-format
+msgid "%s ha solicitado un presupuesto."
+msgstr ""
+
+#: templates/emails/plain/iwq-new-request.php:25
+msgid "Prepararlo:"
+msgstr ""
+
+#: templates/emails/plain/iwq-quote-sent.php:21
+msgid "Ya tenemos listo tu presupuesto."
+msgstr ""
+
+#. translators: %s: fecha de vencimiento.
+#: templates/emails/plain/iwq-quote-sent.php:32
+#: templates/quote/respond.php:60
+#, php-format
+msgid "Válido hasta el %s."
+msgstr ""
+
+#: templates/emails/plain/iwq-quote-sent.php:38
+#: templates/emails/plain/iwq-reminder.php:30
+msgid "Verlo o responder:"
+msgstr ""
+
+#: templates/emails/plain/iwq-quote-sent.php:39
+#: templates/emails/plain/iwq-reminder.php:31
+msgid "Aceptarlo:"
+msgstr ""
+
+#: templates/emails/plain/iwq-quote-sent.php:40
+msgid "Rechazarlo:"
+msgstr ""
+
+#. translators: 1: número de pedido, 2: estado legible.
+#: templates/emails/plain/iwq-quote-status.php:21
+#, php-format
+msgid "El presupuesto %1$s ha pasado a: %2$s"
+msgstr ""
+
+#: templates/emails/plain/iwq-quote-status.php:26
+msgid "Verlo:"
+msgstr ""
+
+#. translators: %s: fecha de vencimiento.
+#: templates/emails/plain/iwq-reminder.php:24
+#, php-format
+msgid "Tu presupuesto vence el %s."
+msgstr ""
+
+#: templates/emails/plain/iwq-reply.php:30
+msgid "Ver y responder:"
+msgstr ""
+
+#: templates/emails/plain/iwq-request-received.php:21
+msgid "Hemos recibido tu solicitud de presupuesto y te enviaremos los precios en breve."
+msgstr ""
+
+#: templates/emails/plain/iwq-request-received.php:24
+msgid "Ver mi solicitud:"
+msgstr ""
+
+#: templates/myaccount/quote-actions.php:25
+msgid "Este presupuesto ha vencido."
+msgstr ""
+
+#: templates/myaccount/quote-actions.php:27
+msgid "Este presupuesto vence hoy."
+msgstr ""
+
+#. translators: %s: número de días.
+#: templates/myaccount/quote-actions.php:32
+#, php-format
+msgid "Válido durante %s día más."
+msgid_plural "Válido durante %s días más."
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/myaccount/quote-actions.php:44
+msgid "Descargar el presupuesto en PDF"
+msgstr ""
+
+#. translators: %s: importe propuesto.
+#: templates/myaccount/quote-actions.php:72
+#, php-format
+msgid "Propuesta: %s"
+msgstr ""
+
+#: templates/myaccount/quote-actions.php:90
+msgid "Tú"
+msgstr ""
+
+#: templates/myaccount/quote-actions.php:108
+msgid "¿Tienes dudas o quieres proponer otro precio?"
+msgstr ""
+
+#: templates/myaccount/quote-actions.php:109
+msgid "Escríbenos sobre este presupuesto"
+msgstr ""
+
+#. translators: %s: símbolo de la moneda.
+#: templates/myaccount/quote-actions.php:120
+#, php-format
+msgid "Importe que propones en %s (opcional)"
+msgstr ""
+
+#: templates/myaccount/quote-actions.php:147
+msgid "Enviar"
+msgstr ""
+
+#: templates/myaccount/quotes.php:17
+msgid "Todavía no has solicitado ningún presupuesto."
+msgstr ""
+
+#: templates/myaccount/quotes.php:20
+#: templates/quote/drawer.php:49
+#: templates/quote/quote-page.php:36
+msgid "Ver el catálogo"
+msgstr ""
+
+#: templates/myaccount/quotes.php:34
+msgid "Acciones"
+msgstr ""
+
+#: templates/myaccount/quotes.php:73
+msgid "Ver"
+msgstr ""
+
+#: templates/myaccount/quotes.php:88
+msgid "Paginación de presupuestos"
+msgstr ""
+
+#: templates/myaccount/quotes.php:91
+msgid "Anterior"
+msgstr ""
+
+#: templates/myaccount/quotes.php:97
+msgid "Siguiente"
+msgstr ""
+
+#. translators: %s: número de presupuesto.
+#: templates/pdf/document.php:19
+#: templates/pdf/fallback.php:17
+#: templates/quote/respond.php:23
+#, php-format
+msgid "Presupuesto %s"
+msgstr ""
+
+#: templates/quote/cart-button.php:11
+msgid "Pedir presupuesto de estos productos"
+msgstr ""
+
+#. translators: %s: nombre del producto.
+#: templates/quote/drawer-content.php:73
+#: templates/quote/drawer-items.php:71
+#: templates/quote/quote-table.php:70
+#, php-format
+msgid "Quitar %s de la lista"
+msgstr ""
+
+#. translators: %s: nombre del producto.
+#: templates/quote/drawer-items.php:55
+#, php-format
+msgid "Cantidad de %s"
+msgstr ""
+
+#. translators: %s: nombre del producto.
+#: templates/quote/drawer-items.php:67
+#, php-format
+msgid "Reducir la cantidad de %s"
+msgstr ""
+
+#. translators: %s: nombre del producto.
+#: templates/quote/drawer-items.php:68
+#, php-format
+msgid "Aumentar la cantidad de %s"
+msgstr ""
+
+#: templates/quote/drawer.php:37
+msgid "Cerrar el panel"
+msgstr ""
+
+#: templates/quote/quote-page.php:33
+msgid "Todavía no has añadido ningún producto a tu presupuesto."
+msgstr ""
+
+#: templates/quote/quote-table.php:44
+msgid "Imagen"
+msgstr ""
+
+#: templates/quote/respond.php:24
+msgid "¿Aceptas este presupuesto?"
+msgstr ""
+
+#: templates/quote/respond.php:25
+msgid "¿Quieres rechazar este presupuesto?"
+msgstr ""
+
+#. translators: 1: fecha de la solicitud, 2: estado.
+#: templates/quote/respond.php:41
+#, php-format
+msgid "Solicitado el %1$s. Estado: %2$s."
+msgstr ""
+
+#. translators: 1: número de presupuesto, 2: nombre de la tienda.
+#: templates/quote/respond.php:50
+#, php-format
+msgid "Presupuesto %1$s de %2$s."
+msgstr ""
+
+#: templates/quote/respond.php:108
+msgid "Estamos preparando los precios. Te avisaremos por correo cuando esté listo."
+msgstr ""
+
+#: templates/quote/respond.php:110
+msgid "Precios de catálogo, orientativos. Te confirmaremos el presupuesto definitivo por correo."
+msgstr ""
+
+#: templates/quote/respond.php:112
+msgid "Pagar"
+msgstr ""
+
+#: templates/quote/respond.php:133
+msgid "¿Por qué lo rechazas? (opcional)"
+msgstr ""
+
+#: templates/quote/respond.php:137
+msgid "Al aceptarlo pasarás a la página de pago."
+msgstr ""
+
+#: templates/quote/respond.php:142
+msgid "Rechazar el presupuesto"
+msgstr ""
+
+#: templates/quote/respond.php:145
+msgid "Ver el presupuesto completo"
+msgstr ""
+
+#: blocks/frontend-blocks.js:12
+msgid "Contador de presupuesto"
+msgstr ""
+
+#: blocks/frontend-blocks.js:13
+msgid "Botón con el número de productos de la lista; abre el panel lateral."
+msgstr ""
+
+#: blocks/frontend-blocks.js:38
+msgid "Mostrar icono"
+msgstr ""
+
+#: blocks/frontend-blocks.js:63
+#: blocks/frontend-blocks.js:77
+msgid "Lista de presupuesto"
+msgstr ""
+
+#: blocks/frontend-blocks.js:64
+msgid "Los productos de la lista y el formulario de solicitud."
+msgstr ""
+
+#: blocks/frontend-blocks.js:78
+msgid "Aquí se mostrarán los productos que el visitante haya añadido y el formulario de solicitud."
+msgstr ""
+
+#: blocks/pdf-blocks.js:32
+msgid "Vista previa con datos de ejemplo"
+msgstr ""
+
+#: blocks/pdf-blocks.js:89
+msgid "Totales del presupuesto"
+msgstr ""
+
+#: blocks/pdf-blocks.js:90
+msgid "Subtotal, impuestos, envío y total."
+msgstr ""
+
+#: blocks/pdf-blocks.js:97
+msgid "Dirección de facturación, email y teléfono."
+msgstr ""
+
+#: blocks/pdf-blocks.js:104
+msgid "Número, fecha y vencimiento."
+msgstr ""
+
+#: blocks/pdf-blocks.js:110
+msgid "Respuestas del formulario"
+msgstr ""
+
+#: blocks/pdf-blocks.js:111
+msgid "Lo que el cliente escribió al solicitar el presupuesto."
+msgstr ""
+
+#: blocks/pdf-blocks.js:118
+msgid "Enlaces para aceptar o rechazar el presupuesto."
+msgstr ""
+
+#: blocks/pdf-blocks.js:124
+msgid "Logotipo de la tienda"
+msgstr ""
+
+#: blocks/pdf-blocks.js:125
+msgid "El logo configurado en los ajustes del PDF."
+msgstr ""
+
+#: blocks/pdf-blocks.js:133
+#: blocks/pdf-blocks.js:174
+msgid "Las líneas del presupuesto con cantidades y precios."
+msgstr ""
+
+#: blocks/pdf-blocks.js:150
+msgid "Columnas"
+msgstr ""
+
+#: blocks/pdf-blocks.js:152
+msgid "Mostrar imágenes"
+msgstr ""
+
+#: blocks/pdf-blocks.js:159
+msgid "Mostrar SKU"
+msgstr ""

@@ -117,7 +117,7 @@ class IWQ_Blocks {
 	public function enqueue_editor_assets() {
 		wp_enqueue_script(
 			'iwq-blocks',
-			IWQ_URL . 'blocks/frontend-blocks.js',
+			IWQ_Assets::get_url( 'blocks/frontend-blocks.js' ),
 			array( 'wp-blocks', 'wp-element', 'wp-block-editor', 'wp-components', 'wp-i18n', 'wp-server-side-render' ),
 			IWQ_VERSION,
 			true

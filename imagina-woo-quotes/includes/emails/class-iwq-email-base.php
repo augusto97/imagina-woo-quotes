@@ -107,11 +107,7 @@ abstract class IWQ_Email_Base extends WC_Email {
 	 * @return string
 	 */
 	protected function get_expiry_placeholder() {
-		if ( ! $this->quote || ! $this->quote->get_expiry_date() ) {
-			return '';
-		}
-
-		return date_i18n( get_option( 'date_format' ), $this->quote->get_expiry_date() );
+		return $this->quote ? $this->quote->get_formatted_expiry_date() : '';
 	}
 
 	/**
@@ -160,6 +156,12 @@ abstract class IWQ_Email_Base extends WC_Email {
 	 * @return array<string,mixed>
 	 */
 	protected function get_template_args( $plain_text ) {
+		// La vista previa de WooCommerce solo pone el pedido, sin pasar por
+		// prepare().
+		if ( ! $this->quote && $this->object instanceof WC_Order ) {
+			$this->quote = new IWQ_Quote( $this->object );
+		}
+
 		return array(
 			'order'              => $this->object,
 			'quote'              => $this->quote,

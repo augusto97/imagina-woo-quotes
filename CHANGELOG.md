@@ -6,6 +6,66 @@ Versionado [semántico](https://semver.org/lang/es/): MAYOR.MENOR.PARCHE.
 El zip instalable de la última versión está en la rama `release`, siempre
 con el nombre `imagina-woo-quotes.zip`.
 
+## [1.12.0] - 2026-12-23
+
+### Añadido
+- Cada presupuesto tiene su propia página, con un enlace privado que va en los
+  correos. Quien no tiene cuenta puede verlo, preguntar, proponer otro precio,
+  aceptarlo y pagarlo
+- Panel nuevo en el pedido: botón para enviar o reenviar el presupuesto con un
+  mensaje, descuento en porcentaje para todo el presupuesto, «Lo acepta» y «Lo
+  rechaza» para respuestas por teléfono o chat, y el enlace del cliente listo
+  para copiar
+- El cliente recibe un correo cuando la tienda contesta en la conversación
+  (email «Respuesta de la tienda»), y puede escribir sin proponer un importe
+- Columna «Presupuesto» en el listado de pedidos: por valorar, cuándo vence,
+  contraoferta o mensaje sin contestar, o por cobrar
+- Las herramientas de privacidad de WordPress exportan y borran los datos de
+  los presupuestos
+- Ajuste para borrar los datos al desinstalar. Apagado por defecto; los
+  pedidos nunca se borran
+- Los productos sin botón de compra permiten elegir la cantidad, y los
+  agotados se pueden presupuestar desde su ficha
+- Las estadísticas muestran cuántos presupuestos aceptados se han pagado
+- Plantilla de traducción en `languages/`
+
+### Corregido
+- Al cambiar dos cantidades seguidas en la solicitud solo se guardaba una, y
+  vaciar la casilla quitaba el producto
+- El límite de solicitudes por hora contaba también los envíos con errores
+- Los planos DWG y DXF se rechazaban aunque estuvieran permitidos, y un envío
+  con errores dejaba los adjuntos en el servidor
+- El mensaje de error de las opciones y casillas no salía junto a su grupo
+- El vencimiento se calculaba en hora universal: ahora el último día cuenta
+  entero en la hora de la tienda, y los avisos salen por la mañana
+- Los presupuestos pagados desaparecían de las estadísticas
+- Al pagar por transferencia, la venta no tomaba la fecha del pago
+- En la página de pago de un presupuesto se ofrecía pedir otro presupuesto
+- Mi cuenta mostraba «Cancelar» en un presupuesto ya enviado, junto a
+  «Rechazarlo», y al usarlo la tienda no se enteraba
+- Un precio oculto seguía a la vista en los datos para Google, en las
+  variaciones y en la API de la tienda
+- Con el PDF desactivado, los enlaces de descarga seguían funcionando
+- Instalado por FTP o con un gestor de sitios, no se creaba la página de
+  solicitud
+- La vista previa de correos de WooCommerce fallaba con los del plugin, y el
+  saludo quedaba «Hola :» si el cliente no dejó su nombre
+- Los envíos más lentos (PDF y correos) ya no hacen esperar al cliente: la
+  confirmación aparece antes. Si el envío falla, se reintenta a los minutos
+
+### Accesibilidad
+- Los errores del formulario se anuncian y el foco va al primero; los grupos
+  de opciones tienen nombre; el foco no se pierde al quitar un producto
+- Los campos del formulario se ordenan también con el teclado
+- Más contraste en los bordes de los campos y en los textos secundarios
+
+### Cambiado
+- Los CSS y JS se sirven comprimidos, y el panel lateral se abre con una sola
+  petición en lugar de dos. En la página de pago ya no se carga nada
+- La plantilla `myaccount/quote-actions.php` y las de `quote/` y `emails/` han
+  cambiado. Si tu tema las sobreescribe, compáralas con las de esta versión
+- Actualizada la librería `masterminds/html5` a la 2.13.0
+
 ## [1.11.10] - 2026-12-23
 
 ### Corregido
@@ -470,6 +530,7 @@ Primera versión.
 - WordPress 6.9.7, WooCommerce 10.9.0, PHP 8.4, tema Twenty Twenty-Five
 - 27 comprobaciones de navegador con Playwright sobre Chromium
 
+[1.12.0]: https://github.com/augusto97/imagina-woo-quotes/releases/tag/v1.12.0
 [1.11.10]: https://github.com/augusto97/imagina-woo-quotes/releases/tag/v1.11.10
 [1.11.9]: https://github.com/augusto97/imagina-woo-quotes/releases/tag/v1.11.9
 [1.11.8]: https://github.com/augusto97/imagina-woo-quotes/releases/tag/v1.11.8

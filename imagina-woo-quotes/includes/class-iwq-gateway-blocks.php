@@ -47,7 +47,7 @@ class IWQ_Gateway_Blocks extends AbstractPaymentMethodType {
 	public function get_payment_method_script_handles() {
 		wp_register_script(
 			'iwq-gateway-blocks',
-			IWQ_URL . 'blocks/checkout-gateway.js',
+			IWQ_Assets::get_url( 'blocks/checkout-gateway.js' ),
 			array( 'wc-blocks-registry', 'wp-element', 'wp-html-entities', 'wp-i18n' ),
 			IWQ_VERSION,
 			true

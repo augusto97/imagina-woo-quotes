@@ -21,15 +21,7 @@ $iwq_part = static function ( $part, $args = array() ) use ( $order, $quote, $se
 	iwq_get_template( 'emails/parts/' . $part . '.php', array_merge( compact( 'order', 'quote', 'sent_to_admin' ), $args ) );
 };
 ?>
-<p>
-	<?php
-	printf(
-		/* translators: %s: nombre del cliente. */
-		esc_html__( 'Hola %s:', 'imagina-woo-quotes' ),
-		esc_html( $order->get_billing_first_name() )
-	);
-	?>
-</p>
+<p><?php echo esc_html( iwq_get_greeting( $order ) ); ?></p>
 <p><?php esc_html_e( 'Hemos recibido tu solicitud y ya la estamos revisando. En cuanto tengamos el presupuesto preparado te lo enviaremos a este mismo correo.', 'imagina-woo-quotes' ); ?></p>
 
 <?php
@@ -37,9 +29,7 @@ $iwq_part( 'summary' );
 $iwq_part( 'items' );
 $iwq_part( 'form-data' );
 
-if ( is_user_logged_in() || $order->get_customer_id() ) {
-	$iwq_part( 'cta', array( 'buttons' => array( array( 'url' => $order->get_view_order_url(), 'label' => __( 'Ver mi solicitud', 'imagina-woo-quotes' ), 'primary' => false ) ) ) );
-}
+$iwq_part( 'cta', array( 'buttons' => array( array( 'url' => $quote->get_public_url(), 'label' => __( 'Ver mi solicitud', 'imagina-woo-quotes' ), 'primary' => false ) ) ) );
 
 if ( $additional_content ) {
 	echo wp_kses_post( wpautop( wptexturize( $additional_content ) ) );

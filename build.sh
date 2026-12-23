@@ -66,6 +66,29 @@ while IFS= read -r -d '' PHP_FILE; do
 done < <( find "$OUT/$SLUG" -name "*.php" -not -path "*/vendor/*" -print0 )
 [[ "$LINT_ERRORS" -eq 0 ]] || { echo "Abortado: $LINT_ERRORS archivo(s) con errores de sintaxis." >&2; exit 1; }
 
+# Copias comprimidas de los CSS y JS, solo en el zip: el plugin las usa si
+# existen y SCRIPT_DEBUG está apagado. Sin Node se distribuyen los originales.
+if command -v npx >/dev/null 2>&1; then
+	PIDS=()
+	while IFS= read -r -d '' ASSET; do
+		case "$ASSET" in
+			*.js) npx --yes terser@5.44.1 "$ASSET" --compress --mangle --output "${ASSET%.js}.min.js" & ;;
+			*.css) npx --yes clean-css-cli@5.6.3 --output "${ASSET%.css}.min.css" "$ASSET" & ;;
+		esac
+		PIDS+=( $! )
+	done < <( find "$OUT/$SLUG/assets" "$OUT/$SLUG/blocks" \( -name "*.js" -o -name "*.css" \) -print0 )
+
+	for PID in "${PIDS[@]}"; do
+		wait "$PID" || { echo "Abortado: no se pudo comprimir un CSS o JS." >&2; exit 1; }
+	done
+
+	# Un archivo comprimido vacío dejaría la tienda sin estilos o sin botones.
+	EMPTY="$( find "$OUT/$SLUG/assets" -name "*.min.*" -size -50c )"
+	[[ -z "$EMPTY" ]] || { echo "Abortado: archivos comprimidos vacíos: $EMPTY" >&2; exit 1; }
+else
+	echo "AVISO: npx no está instalado; el zip saldrá con los CSS y JS sin comprimir." >&2
+fi
+
 ( cd "$OUT" && zip -qr "../$SLUG-$VERSION.zip" "$SLUG" -x "*.DS_Store" )
 
 ( cd "$ROOT" && sha256sum "$SLUG-$VERSION.zip" > "$SLUG-$VERSION.zip.sha256" )

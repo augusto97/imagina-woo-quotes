@@ -232,11 +232,21 @@ class IWQ_Frontend {
 	public function render_single_button_fallback() {
 		global $product;
 
-		if ( ! $product instanceof WC_Product || $product->is_purchasable() ) {
+		if ( ! $product instanceof WC_Product || self::has_cart_form( $product ) ) {
 			return;
 		}
 
 		$this->render_single_button();
+	}
+
+	/**
+	 * Indica si WooCommerce pinta el formulario de compra de un producto.
+	 *
+	 * @param WC_Product $product Producto.
+	 * @return bool
+	 */
+	private static function has_cart_form( $product ) {
+		return $product->is_purchasable() && ( ! $product->is_type( 'simple' ) || $product->is_in_stock() );
 	}
 
 	/**
@@ -391,7 +401,7 @@ class IWQ_Frontend {
 
 		// En un producto variable, la variación concreta la elige el usuario:
 		// el front la lee del formulario al pulsar el botón.
-		return iwq_get_template(
+		$button = iwq_get_template(
 			'quote/add-to-quote-button.php',
 			array(
 				'product'     => $product,
@@ -401,6 +411,26 @@ class IWQ_Frontend {
 			),
 			true
 		);
+
+		if ( 'single' !== $context || ! $product->is_type( 'simple' ) || self::has_cart_form( $product ) ) {
+			return $button;
+		}
+
+		// Sin formulario de compra no hay casilla de cantidad, y en un
+		// presupuesto es de lo primero que hay que decir.
+		$limits   = IWQ_Session::get_quantity_limits( $product );
+		$quantity = woocommerce_quantity_input(
+			array(
+				'input_name'  => 'iwq_quantity',
+				'input_value' => $limits['min'],
+				'min_value'   => $limits['min'],
+				'max_value'   => $limits['max'] ? $limits['max'] : '',
+			),
+			$product,
+			false
+		);
+
+		return '<div class="iwq-single">' . $quantity . $button . '</div>';
 	}
 
 	/**

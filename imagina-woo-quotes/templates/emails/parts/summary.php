@@ -12,11 +12,11 @@ defined( 'ABSPATH' ) || exit;
 
 $iwq_rows = array(
 	__( 'Presupuesto', 'imagina-woo-quotes' ) => '#' . $order->get_order_number(),
-	__( 'Fecha', 'imagina-woo-quotes' )       => wc_format_datetime( $order->get_date_created() ),
+	__( 'Fecha', 'imagina-woo-quotes' )       => wc_format_datetime( $quote->get_request_date() ),
 );
 
 if ( $quote->get_expiry_date() ) {
-	$iwq_rows[ __( 'Válido hasta', 'imagina-woo-quotes' ) ] = date_i18n( get_option( 'date_format' ), $quote->get_expiry_date() );
+	$iwq_rows[ __( 'Válido hasta', 'imagina-woo-quotes' ) ] = $quote->get_formatted_expiry_date();
 }
 
 $iwq_rows[ __( 'Estado', 'imagina-woo-quotes' ) ] = iwq_get_status_label( $order->get_status() );

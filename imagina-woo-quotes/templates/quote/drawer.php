@@ -41,7 +41,7 @@ $iwq_actions_class  = 'row' === IWQ_Design::get( 'drawer_buttons_layout' ) ? 'iw
 			</button>
 		</div>
 
-		<div class="iwq-drawer__body" aria-live="polite"></div>
+		<div class="iwq-drawer__body"></div>
 
 		<div class="iwq-drawer__empty iwq-empty" hidden>
 			<p><strong><?php esc_html_e( 'Tu lista de presupuesto está vacía.', 'imagina-woo-quotes' ); ?></strong></p>

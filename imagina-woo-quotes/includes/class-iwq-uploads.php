@@ -31,10 +31,22 @@ class IWQ_Uploads {
 	);
 
 	/**
+	 * Tipos que WordPress no reconoce y aquí hacen falta: planos y vectores.
+	 *
+	 * @var array<string,string>
+	 */
+	private static $extra_types = array(
+		'dwg' => 'image/vnd.dwg',
+		'dxf' => 'image/vnd.dxf',
+		'svg' => 'image/svg+xml',
+	);
+
+	/**
 	 * Constructor.
 	 */
 	public function __construct() {
 		add_action( 'template_redirect', array( __CLASS__, 'maybe_serve_file' ) );
+		add_action( 'woocommerce_before_delete_order', array( __CLASS__, 'delete_order_files' ), 10, 2 );
 	}
 
 	/**
@@ -113,14 +125,16 @@ class IWQ_Uploads {
 	}
 
 	/**
-	 * Valida y almacena un archivo subido.
+	 * Comprueba un archivo subido, sin guardarlo todavía.
 	 *
 	 * @param array $file  Entrada de `$_FILES`.
 	 * @param array $field Definición del campo.
-	 * @return array|WP_Error Datos del archivo guardado, o error.
+	 * @return array{name:string,extension:string,type:string}|WP_Error
 	 */
-	public static function handle( $file, $field ) {
-		if ( ! empty( $file['error'] ) && UPLOAD_ERR_OK !== $file['error'] ) {
+	public static function check( $file, $field ) {
+		if ( in_array( $file['error'], array( UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE ), true ) ) {
+			$file['size'] = PHP_INT_MAX;
+		} elseif ( UPLOAD_ERR_OK !== $file['error'] ) {
 			return new WP_Error( 'iwq_upload_error', __( 'No se pudo subir el archivo. Inténtalo de nuevo.', 'imagina-woo-quotes' ) );
 		}
 
@@ -154,12 +168,60 @@ class IWQ_Uploads {
 
 		// Comprobamos el tipo real del contenido, no solo la extensión: un
 		// `.jpg` puede contener cualquier cosa.
-		$check = wp_check_filetype_and_ext( $file['tmp_name'], $name );
+		if ( isset( self::$extra_types[ $extension ] ) ) {
+			$type = self::matches_signature( $file['tmp_name'], $extension ) ? self::$extra_types[ $extension ] : '';
+		} else {
+			$check = wp_check_filetype_and_ext( $file['tmp_name'], $name );
+			$type  = empty( $check['ext'] ) ? '' : (string) $check['type'];
+		}
 
-		if ( empty( $check['ext'] ) || empty( $check['type'] ) ) {
+		if ( '' === $type ) {
 			return new WP_Error( 'iwq_upload_bad_content', __( 'El contenido del archivo no coincide con su extensión.', 'imagina-woo-quotes' ) );
 		}
 
+		return array(
+			'name'      => $name,
+			'extension' => $extension,
+			'type'      => $type,
+		);
+	}
+
+	/**
+	 * Reconoce por su contenido los tipos que WordPress no conoce.
+	 *
+	 * @param string $path      Archivo temporal.
+	 * @param string $extension Extensión declarada.
+	 * @return bool
+	 */
+	private static function matches_signature( $path, $extension ) {
+		$head = (string) file_get_contents( $path, false, null, 0, 4096 ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+
+		switch ( $extension ) {
+			case 'dwg':
+				// Todas las versiones empiezan por AC y su número: AC1015, AC1032…
+				return 1 === preg_match( '/^AC\d\.?\d+/', $head );
+
+			case 'dxf':
+				return 0 === strpos( $head, 'AutoCAD Binary DXF' ) || 1 === preg_match( '/^\s*(999\s.*?)?0\s+SECTION\s/s', $head );
+
+			case 'svg':
+				return false !== stripos( $head, '<svg' );
+		}
+
+		return false;
+	}
+
+	/**
+	 * Guarda un archivo ya comprobado.
+	 *
+	 * Va aparte de la comprobación para no dejar en el servidor adjuntos de
+	 * formularios que al final no se enviaron por un error en otro campo.
+	 *
+	 * @param array $file    Entrada de `$_FILES`.
+	 * @param array $checked Resultado de `check()`.
+	 * @return array|WP_Error Datos del archivo guardado, o error.
+	 */
+	public static function store( $file, $checked ) {
 		$dir = trailingslashit( self::get_base_dir() ) . gmdate( 'Y/m' );
 
 		if ( ! wp_mkdir_p( $dir ) ) {
@@ -168,7 +230,7 @@ class IWQ_Uploads {
 
 		// Nombre impredecible: aunque alguien adivine el directorio, no puede
 		// enumerar los archivos de otros clientes.
-		$stored_name = wp_generate_password( 24, false, false ) . '.' . $extension;
+		$stored_name = wp_generate_password( 24, false, false ) . '.' . $checked['extension'];
 		$destination = trailingslashit( $dir ) . $stored_name;
 
 		if ( ! move_uploaded_file( $file['tmp_name'], $destination ) ) {
@@ -179,17 +241,69 @@ class IWQ_Uploads {
 		@chmod( $destination, 0644 );
 
 		return array(
-			'name'      => $name,
-			'file'      => gmdate( 'Y/m' ) . '/' . $stored_name,
-			'size'      => (int) $file['size'],
-			'type'      => $check['type'],
-			'token'     => wp_generate_password( 20, false, false ),
-			'uploaded'  => time(),
+			'name'     => $checked['name'],
+			'file'     => gmdate( 'Y/m' ) . '/' . $stored_name,
+			'size'     => (int) $file['size'],
+			'type'     => $checked['type'],
+			'uploaded' => time(),
 		);
 	}
 
 	/**
+	 * Borra del servidor los adjuntos de unos datos de formulario.
+	 *
+	 * @param array $form_data Datos del formulario.
+	 * @return void
+	 */
+	public static function delete_files( $form_data ) {
+		foreach ( (array) $form_data as $value ) {
+			$path = is_array( $value ) && ! empty( $value['file'] ) ? self::resolve_path( $value['file'] ) : '';
+
+			if ( $path ) {
+				wp_delete_file( $path );
+			}
+		}
+	}
+
+	/**
+	 * Al borrar un pedido para siempre, se van con él sus adjuntos y su PDF.
+	 *
+	 * @param int      $order_id ID del pedido.
+	 * @param WC_Order $order    Pedido.
+	 * @return void
+	 */
+	public static function delete_order_files( $order_id, $order ) {
+		if ( ! iwq_has_quote( $order ) ) {
+			return;
+		}
+
+		self::delete_files( $order->get_meta( IWQ_Quote::META_FORM_DATA ) );
+		IWQ_PDF::delete( $order );
+	}
+
+	/**
+	 * Ruta real de un adjunto, o cadena vacía si no existe.
+	 *
+	 * `realpath` más la comprobación de prefijo cierran cualquier intento de
+	 * salir del directorio con `../`.
+	 *
+	 * @param string $file Ruta relativa guardada en el pedido.
+	 * @return string
+	 */
+	private static function resolve_path( $file ) {
+		$base = realpath( self::get_base_dir() );
+		$real = realpath( trailingslashit( self::get_base_dir() ) . $file );
+
+		return $base && $real && 0 === strpos( $real, trailingslashit( $base ) ) && is_readable( $real ) ? $real : '';
+	}
+
+	/**
 	 * URL de descarga de un adjunto.
+	 *
+	 * Va firmada con la clave del pedido y no con un nonce: el enlace del
+	 * correo a la tienda lo genera la visita del cliente, y un nonce suyo no
+	 * le sirve a quien lo abre después desde el administrador. La firma no da
+	 * acceso por sí sola: hay que ser de la tienda o el titular.
 	 *
 	 * @param int   $order_id ID del pedido.
 	 * @param string $field_id ID del campo.
@@ -200,10 +314,21 @@ class IWQ_Uploads {
 			array(
 				'iwq_download' => $order_id,
 				'field'        => $field_id,
-				'nonce'        => wp_create_nonce( 'iwq_download_' . $order_id ),
+				'token'        => self::get_download_token( $order_id, $field_id ),
 			),
 			home_url( '/' )
 		);
+	}
+
+	/**
+	 * Firma del enlace de descarga.
+	 *
+	 * @param int    $order_id ID del pedido.
+	 * @param string $field_id ID del campo.
+	 * @return string
+	 */
+	private static function get_download_token( $order_id, $field_id ) {
+		return hash_hmac( 'sha256', 'download|' . $order_id . '|' . $field_id, wp_salt( 'auth' ) );
 	}
 
 	/**
@@ -212,18 +337,23 @@ class IWQ_Uploads {
 	 * @return void
 	 */
 	public static function maybe_serve_file() {
-		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- el nonce se comprueba explícitamente más abajo.
+		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- se valida con una firma propia y permisos.
 		if ( empty( $_GET['iwq_download'] ) || empty( $_GET['field'] ) ) {
 			return;
 		}
 
 		$order_id = absint( $_GET['iwq_download'] );
 		$field_id = sanitize_key( $_GET['field'] );
-		$nonce    = isset( $_GET['nonce'] ) ? sanitize_text_field( wp_unslash( $_GET['nonce'] ) ) : '';
+		$token    = isset( $_GET['token'] ) ? sanitize_text_field( wp_unslash( $_GET['token'] ) ) : '';
 		// phpcs:enable
 
-		if ( ! wp_verify_nonce( $nonce, 'iwq_download_' . $order_id ) ) {
+		if ( ! hash_equals( self::get_download_token( $order_id, $field_id ), $token ) ) {
 			wp_die( esc_html__( 'Este enlace de descarga ya no es válido.', 'imagina-woo-quotes' ), 403 );
+		}
+
+		// Quien abre el enlace desde el correo puede no tener la sesión abierta.
+		if ( ! is_user_logged_in() ) {
+			auth_redirect();
 		}
 
 		$order = wc_get_order( $order_id );
@@ -263,14 +393,9 @@ class IWQ_Uploads {
 	 * @return void
 	 */
 	private static function stream( $data ) {
-		$path = trailingslashit( self::get_base_dir() ) . $data['file'];
+		$real = self::resolve_path( $data['file'] );
 
-		// `realpath` más la comprobación de prefijo cierran cualquier intento
-		// de salir del directorio con `../`.
-		$real = realpath( $path );
-		$base = realpath( self::get_base_dir() );
-
-		if ( ! $real || ! $base || 0 !== strpos( $real, $base ) || ! is_readable( $real ) ) {
+		if ( ! $real ) {
 			wp_die( esc_html__( 'El archivo solicitado no existe.', 'imagina-woo-quotes' ), 404 );
 		}
 

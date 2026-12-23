@@ -41,6 +41,15 @@ class IWQ_PDF {
 	}
 
 	/**
+	 * Indica si la tienda quiere PDF y se pueden generar.
+	 *
+	 * @return bool
+	 */
+	public static function is_enabled() {
+		return iwq_option_enabled( 'pdf_enabled', true ) && self::is_available();
+	}
+
+	/**
 	 * Devuelve el PDF cacheado o lo genera si hace falta.
 	 *
 	 * @param int  $order_id ID del pedido.
@@ -48,7 +57,7 @@ class IWQ_PDF {
 	 * @return string|false Ruta al archivo, o false si no se pudo generar.
 	 */
 	public static function get_or_generate( $order_id, $force = false ) {
-		$order = wc_get_order( $order_id );
+		$order = self::is_enabled() ? wc_get_order( $order_id ) : false;
 
 		if ( ! $order || ! iwq_has_quote( $order ) ) {
 			return false;
@@ -110,7 +119,7 @@ class IWQ_PDF {
 			$options->set( 'isRemoteEnabled', true );
 			$options->set( 'isHtml5ParserEnabled', true );
 			$options->set( 'defaultFont', iwq_get_option( 'pdf_font', 'DejaVu Sans' ) );
-			$options->set( 'chroot', ABSPATH );
+			$options->set( 'chroot', array( ABSPATH, wp_upload_dir()['basedir'] ) );
 
 			$dompdf = new \Dompdf\Dompdf( $options );
 
@@ -129,7 +138,7 @@ class IWQ_PDF {
 			$order->save();
 
 			return $path;
-		} catch ( Exception $e ) {
+		} catch ( \Throwable $e ) {
 			wc_get_logger()->error(
 				'Error al generar el PDF del presupuesto: ' . $e->getMessage(),
 				array( 'source' => 'imagina-woo-quotes' )
@@ -232,6 +241,31 @@ class IWQ_PDF {
 	 * ------------------------------------------------------------------ */
 
 	/**
+	 * Origen de una imagen para el documento.
+	 *
+	 * Se lee del disco: pedirla por HTTP a la propia web añade un segundo por
+	 * imagen, y en servidores que bloquean esas llamadas deja el PDF colgado.
+	 *
+	 * @param int    $attachment_id ID del adjunto.
+	 * @param string $size          Tamaño de imagen.
+	 * @return string Ruta local o, si el archivo no está en el servidor, su URL.
+	 */
+	public static function get_image_source( $attachment_id, $size ) {
+		$original = get_attached_file( $attachment_id );
+		$resized  = image_get_intermediate_size( $attachment_id, $size );
+
+		if ( $original && $resized ) {
+			$path = trailingslashit( dirname( $original ) ) . wp_basename( $resized['file'] );
+
+			if ( is_readable( $path ) ) {
+				return $path;
+			}
+		}
+
+		return $original && is_readable( $original ) ? $original : (string) wp_get_attachment_image_url( $attachment_id, $size );
+	}
+
+	/**
 	 * Directorio donde se guardan los PDF.
 	 *
 	 * @return string
@@ -251,6 +285,20 @@ class IWQ_PDF {
 	}
 
 	/**
+	 * Borra el PDF guardado de un pedido.
+	 *
+	 * @param WC_Order $order Pedido.
+	 * @return void
+	 */
+	public static function delete( $order ) {
+		$file = (string) $order->get_meta( IWQ_Quote::META_PDF_FILE );
+
+		if ( '' !== $file ) {
+			wp_delete_file( trailingslashit( self::get_dir() ) . basename( $file ) );
+		}
+	}
+
+	/**
 	 * Nombre del archivo, según el patrón configurado.
 	 *
 	 * @param WC_Order $order Pedido.
@@ -264,7 +312,7 @@ class IWQ_PDF {
 			array(
 				'{order_number}' => $order->get_order_number(),
 				'{order_id}'     => $order->get_id(),
-				'{date}'         => gmdate( 'Y-m-d' ),
+				'{date}'         => wp_date( 'Y-m-d' ),
 				'{site_title}'   => sanitize_title( get_bloginfo( 'name' ) ),
 			)
 		);

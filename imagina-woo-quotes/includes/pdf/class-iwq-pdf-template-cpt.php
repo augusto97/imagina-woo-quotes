@@ -154,7 +154,7 @@ class IWQ_PDF_Template_CPT {
 
 		wp_enqueue_script(
 			'iwq-pdf-blocks',
-			IWQ_URL . 'blocks/pdf-blocks.js',
+			IWQ_Assets::get_url( 'blocks/pdf-blocks.js' ),
 			array( 'wp-blocks', 'wp-element', 'wp-block-editor', 'wp-components', 'wp-i18n', 'wp-server-side-render' ),
 			IWQ_VERSION,
 			true
@@ -162,7 +162,7 @@ class IWQ_PDF_Template_CPT {
 
 		wp_enqueue_style(
 			'iwq-pdf-blocks',
-			IWQ_URL . 'blocks/pdf-blocks.css',
+			IWQ_Assets::get_url( 'blocks/pdf-blocks.css' ),
 			array(),
 			IWQ_VERSION
 		);

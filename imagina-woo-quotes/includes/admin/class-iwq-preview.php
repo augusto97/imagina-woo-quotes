@@ -185,7 +185,7 @@ class IWQ_Preview {
 				'to'          => $email->get_recipient() ? $email->get_recipient() : __( '(sin destinatario: el pedido no tiene email)', 'imagina-woo-quotes' ),
 				'enabled'     => $email->is_enabled(),
 				'attachments' => $attachments,
-				'pdf_url'     => IWQ_PDF::is_available() ? add_query_arg( array( 'action' => 'iwq_preview_pdf', 'order' => $order->get_id(), 'nonce' => wp_create_nonce( 'iwq_preview' ) ), admin_url( 'admin-ajax.php' ) ) : '',
+				'pdf_url'     => IWQ_PDF::is_enabled() ? add_query_arg( array( 'action' => 'iwq_preview_pdf', 'order' => $order->get_id(), 'nonce' => wp_create_nonce( 'iwq_preview' ) ), admin_url( 'admin-ajax.php' ) ) : '',
 				'status'      => iwq_get_status_label( $order->get_status() ),
 			)
 		);

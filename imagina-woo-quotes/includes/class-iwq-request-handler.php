@@ -14,12 +14,12 @@ defined( 'ABSPATH' ) || exit;
 class IWQ_Request_Handler {
 
 	/**
-	 * Respuesta que el cliente aún tiene que confirmar, si ha llegado desde
-	 * un enlace válido.
+	 * Presupuesto que se está viendo desde un enlace firmado, y para qué:
+	 * verlo (`view`) o confirmar una respuesta (`accept`, `reject`).
 	 *
 	 * @var array{quote:IWQ_Quote,action:string}|null
 	 */
-	private static $pending_response = null;
+	private static $public_view = null;
 
 	/**
 	 * Constructor.
@@ -27,6 +27,9 @@ class IWQ_Request_Handler {
 	public function __construct() {
 		add_action( 'wc_ajax_iwq_submit_request', array( $this, 'ajax_submit' ) );
 		add_action( 'wc_ajax_iwq_counter_offer', array( $this, 'ajax_counter_offer' ) );
+
+		// Repesca del aviso de una solicitud, por si el envío se cortó.
+		add_action( 'iwq_notify_request', array( $this, 'notify_request' ) );
 
 		// Las respuestas por enlace del email llegan como GET.
 		add_action( 'template_redirect', array( $this, 'handle_quote_action' ) );
@@ -48,7 +51,7 @@ class IWQ_Request_Handler {
 			wp_send_json_error( array( 'message' => __( 'Tu lista de presupuesto está vacía.', 'imagina-woo-quotes' ) ), 400 );
 		}
 
-		if ( ! $this->passes_rate_limit() ) {
+		if ( $this->is_rate_limited() ) {
 			wp_send_json_error( array( 'message' => __( 'Has enviado varias solicitudes seguidas. Espera unos minutos antes de volver a intentarlo.', 'imagina-woo-quotes' ) ), 429 );
 		}
 
@@ -75,49 +78,163 @@ class IWQ_Request_Handler {
 		$order = $this->create_quote_order( $validator->get_values() );
 
 		if ( is_wp_error( $order ) ) {
+			IWQ_Uploads::delete_files( $validator->get_values() );
 			wp_send_json_error( array( 'message' => $order->get_error_message() ), 500 );
 		}
 
+		$this->count_request();
 		IWQ_Session::clear();
 
-		wp_send_json_success(
+		$this->respond_and_notify(
+			$order->get_id(),
 			array(
 				'order_id' => $order->get_id(),
 				'message'  => iwq_get_option( 'success_message', __( '¡Gracias! Hemos recibido tu solicitud y te responderemos en breve.', 'imagina-woo-quotes' ) ),
 				'redirect' => $this->get_redirect_url( $order ),
+				'view_url' => ( new IWQ_Quote( $order ) )->get_public_url(),
 			)
 		);
+	}
+
+	/**
+	 * Contesta al cliente y después prepara el PDF y los correos.
+	 *
+	 * Generar el documento y hablar con el servidor de correo puede llevar
+	 * varios segundos. Donde el servidor lo permite (PHP-FPM y LiteSpeed), el
+	 * cliente recibe su «gracias» antes de empezar con eso. No se usa la cola
+	 * de tareas de WooCommerce porque depende del cron, y en una tienda con
+	 * pocas visitas el aviso podría tardar horas.
+	 *
+	 * @param int   $order_id ID del pedido.
+	 * @param array $payload  Datos de la respuesta.
+	 * @return void
+	 */
+	private function respond_and_notify( $order_id, $payload ) {
+		$finish = '';
+
+		foreach ( array( 'fastcgi_finish_request', 'litespeed_finish_request' ) as $function ) {
+			if ( function_exists( $function ) ) {
+				$finish = $function;
+			}
+		}
+
+		// Si el proceso muere a medias, esto lo recupera.
+		wp_schedule_single_event( time() + 5 * MINUTE_IN_SECONDS, 'iwq_notify_request', array( $order_id ) );
+
+		if ( ! $finish ) {
+			$this->notify_request( $order_id );
+			wp_send_json_success( $payload );
+		}
+
+		ignore_user_abort( true );
+		nocache_headers();
+		status_header( 200 );
+		header( 'Content-Type: application/json; charset=' . get_option( 'blog_charset' ) );
+
+		// La lista vacía debe quedar guardada antes de soltar al cliente: su
+		// siguiente página la lee.
+		if ( WC()->session instanceof WC_Session_Handler ) {
+			WC()->session->save_data();
+		}
+
+		echo wp_json_encode( array( 'success' => true, 'data' => $payload ) );
+		$finish();
+
+		$this->notify_request( $order_id );
+		exit;
+	}
+
+	/**
+	 * Anuncia una solicitud nueva: correos, PDF e integraciones.
+	 *
+	 * @param int $order_id ID del pedido.
+	 * @return void
+	 */
+	public function notify_request( $order_id ) {
+		$order = wc_get_order( $order_id );
+
+		if ( ! $order || ! iwq_has_quote( $order ) || $order->get_meta( '_iwq_notified' ) ) {
+			return;
+		}
+
+		try {
+			/**
+			 * Se dispara cuando se registra una nueva solicitud de presupuesto.
+			 *
+			 * @param int      $order_id  ID del pedido creado.
+			 * @param array    $form_data Datos del formulario.
+			 * @param WC_Order $order     Pedido.
+			 */
+			do_action( 'iwq_request_created', $order->get_id(), ( new IWQ_Quote( $order ) )->get_form_data(), $order );
+		} catch ( \Throwable $e ) {
+			// La solicitud ya está guardada: un fallo en un correo o en una
+			// integración no debe perderla ni repetirla.
+			wc_get_logger()->error( 'Error al avisar de la solicitud ' . $order_id . ': ' . $e->getMessage(), array( 'source' => 'imagina-woo-quotes' ) );
+		}
+
+		$order = wc_get_order( $order_id );
+		$order->update_meta_data( '_iwq_notified', time() );
+		$order->save_meta_data();
+		wp_clear_scheduled_hook( 'iwq_notify_request', array( $order_id ) );
 	}
 
 	/**
 	 * Limita cuántas solicitudes puede enviar una misma IP.
 	 *
 	 * Sin esto el formulario es un vector cómodo para inundar la tienda de
-	 * pedidos basura.
+	 * pedidos basura. Solo cuentan las solicitudes creadas: equivocarse al
+	 * rellenar el formulario no debe dejar a nadie fuera.
 	 *
 	 * @return bool
 	 */
-	private function passes_rate_limit() {
-		if ( current_user_can( 'manage_woocommerce' ) ) {
-			return true;
-		}
-
+	private function is_rate_limited() {
 		$limit = (int) iwq_get_option( 'rate_limit', 5 );
 
-		if ( $limit < 1 ) {
-			return true;
-		}
-
-		$key   = 'iwq_rl_' . md5( WC_Geolocation::get_ip_address() );
-		$count = (int) get_transient( $key );
-
-		if ( $count >= $limit ) {
+		if ( $limit < 1 || current_user_can( 'manage_woocommerce' ) ) {
 			return false;
 		}
 
-		set_transient( $key, $count + 1, HOUR_IN_SECONDS );
+		return count( $this->get_recent_requests() ) >= $limit;
+	}
 
-		return true;
+	/**
+	 * Apunta una solicitud creada en la cuenta de la IP.
+	 *
+	 * @return void
+	 */
+	private function count_request() {
+		$recent   = $this->get_recent_requests();
+		$recent[] = time();
+
+		set_transient( $this->get_rate_key(), $recent, HOUR_IN_SECONDS );
+	}
+
+	/**
+	 * Momentos de las solicitudes de la última hora desde esta IP.
+	 *
+	 * @return int[]
+	 */
+	private function get_recent_requests() {
+		$recent = get_transient( $this->get_rate_key() );
+		$recent = is_array( $recent ) ? $recent : array();
+
+		return array_values(
+			array_filter(
+				$recent,
+				static function ( $time ) {
+					return $time > time() - HOUR_IN_SECONDS;
+				}
+			)
+		);
+	}
+
+	/**
+	 * Clave de la cuenta de solicitudes de la IP actual.
+	 *
+	 * @return string
+	 */
+	private function get_rate_key() {
+		return 'iwq_rl_' . md5( WC_Geolocation::get_ip_address() );
 	}
 
 	/**
@@ -127,6 +244,8 @@ class IWQ_Request_Handler {
 	 * @return WC_Order|WP_Error
 	 */
 	public function create_quote_order( $form_data ) {
+		$order = null;
+
 		try {
 			$order = wc_create_order(
 				array(
@@ -160,17 +279,14 @@ class IWQ_Request_Handler {
 
 			$this->bump_request_counters( $order );
 
-			/**
-			 * Se dispara cuando se registra una nueva solicitud de presupuesto.
-			 *
-			 * @param int      $order_id  ID del pedido creado.
-			 * @param array    $form_data Datos del formulario.
-			 * @param WC_Order $order     Pedido.
-			 */
-			do_action( 'iwq_request_created', $order->get_id(), $form_data, $order );
-
 			return $order;
-		} catch ( Exception $e ) {
+		} catch ( \Throwable $e ) {
+			// El pedido se guarda antes de completarlo: si algo falla a medias
+			// quedaría uno «pendiente de pago» que nadie hizo.
+			if ( $order instanceof WC_Order && $order->get_id() ) {
+				$order->delete( true );
+			}
+
 			wc_get_logger()->error(
 				'No se pudo crear el presupuesto: ' . $e->getMessage(),
 				array( 'source' => 'imagina-woo-quotes' )
@@ -323,9 +439,10 @@ class IWQ_Request_Handler {
 	 * ------------------------------------------------------------------ */
 
 	/**
-	 * Procesa los enlaces de aceptar y rechazar que van en el email y el PDF.
+	 * Procesa los enlaces firmados que van en los correos y el PDF: ver el
+	 * presupuesto, aceptarlo o rechazarlo.
 	 *
-	 * Abrir el enlace solo muestra una confirmación. Los filtros de correo y
+	 * Abrir el enlace de una respuesta solo muestra una confirmación. Los filtros de correo y
 	 * los antivirus visitan los enlaces para analizarlos: si con eso bastara,
 	 * responderían ellos en lugar del cliente.
 	 *
@@ -356,6 +473,11 @@ class IWQ_Request_Handler {
 
 		$quote = new IWQ_Quote( $order );
 
+		if ( 'view' === $action ) {
+			$this->show_quote( $quote );
+			return;
+		}
+
 		if ( ! $quote->is_actionable() ) {
 			wc_add_notice(
 				$quote->is_expired()
@@ -363,13 +485,16 @@ class IWQ_Request_Handler {
 					: __( 'Este presupuesto ya no admite cambios.', 'imagina-woo-quotes' ),
 				'notice'
 			);
+			$this->show_quote( $quote );
 			return;
 		}
 
 		if ( ! $confirm ) {
-			$this->ask_for_confirmation( $quote, $action );
+			$this->show_quote( $quote, $action );
 			return;
 		}
+
+		$this->identify_guest( $order );
 
 		if ( 'accept' === $action ) {
 			$quote->accept();
@@ -380,21 +505,51 @@ class IWQ_Request_Handler {
 			$quote->reject( mb_substr( $reason, 0, 1000 ) );
 			wc_add_notice( __( 'Hemos registrado tu respuesta. Gracias por avisarnos.', 'imagina-woo-quotes' ), 'success' );
 		}
+
+		$this->show_quote( $quote );
 	}
 
 	/**
-	 * Prepara la página de confirmación.
+	 * Reconoce a quien llega sin cuenta desde un enlace firmado.
+	 *
+	 * WooCommerce pide a los invitados que confirmen su correo antes de pagar
+	 * si no los reconoce. Quien trae este enlace lo recibió precisamente en
+	 * ese correo. La sesión también conserva los avisos al cambiar de página.
+	 *
+	 * @param WC_Order $order Pedido.
+	 * @return void
+	 */
+	private function identify_guest( $order ) {
+		if ( is_user_logged_in() || $order->get_customer_id() || ! WC()->session || ! WC()->customer ) {
+			return;
+		}
+
+		if ( ! WC()->session->has_session() ) {
+			WC()->session->set_customer_session_cookie( true );
+		}
+
+		WC()->customer->set_billing_email( $order->get_billing_email() );
+		WC()->customer->save();
+	}
+
+	/**
+	 * Prepara la página del presupuesto.
 	 *
 	 * La pinta el shortcode o el bloque de la lista. Si la página de la
 	 * solicitud no lo lleva, se añade a su contenido, y si la tienda no tiene
 	 * esa página, se muestra suelta: el enlace nunca puede quedarse sin salida.
 	 *
 	 * @param IWQ_Quote $quote  Presupuesto.
-	 * @param string    $action `accept` o `reject`.
+	 * @param string    $action `view`, `accept` o `reject`.
 	 * @return void
 	 */
-	private function ask_for_confirmation( $quote, $action ) {
-		self::$pending_response = array(
+	private function show_quote( $quote, $action = 'view' ) {
+		// Desde aquí se puede ir a pagar.
+		if ( $quote->get_order()->needs_payment() ) {
+			$this->identify_guest( $quote->get_order() );
+		}
+
+		self::$public_view = array(
 			'quote'  => $quote,
 			'action' => $action,
 		);
@@ -403,45 +558,45 @@ class IWQ_Request_Handler {
 		add_filter( 'wp_robots', 'wp_robots_no_robots' );
 
 		if ( IWQ_Frontend::is_quote_page() ) {
-			add_filter( 'the_content', array( $this, 'ensure_confirmation' ), 99 );
+			add_filter( 'the_content', array( $this, 'ensure_public_view' ), 99 );
 			return;
 		}
 
-		wp_die( self::get_confirmation_html(), esc_html( get_bloginfo( 'name' ) ), array( 'response' => 200 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- la plantilla escapa su salida.
+		wp_die( self::get_public_view_html(), esc_html( get_bloginfo( 'name' ) ), array( 'response' => 200 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- la plantilla escapa su salida.
 	}
 
 	/**
-	 * Añade la confirmación a la página si su contenido no la trae.
+	 * Añade el presupuesto a la página si su contenido no lo trae.
 	 *
 	 * @param string $content Contenido de la página.
 	 * @return string
 	 */
-	public function ensure_confirmation( $content ) {
+	public function ensure_public_view( $content ) {
 		if ( (int) iwq_get_option( 'quote_page_id' ) !== get_the_ID() || false !== strpos( $content, 'iwq-respond' ) ) {
 			return $content;
 		}
 
-		return self::get_confirmation_html() . $content;
+		return self::get_public_view_html() . $content;
 	}
 
 	/**
-	 * HTML de la confirmación, o cadena vacía si no hay nada que confirmar.
+	 * HTML del presupuesto, o cadena vacía si no se ha llegado por un enlace.
 	 *
 	 * @return string
 	 */
-	public static function get_confirmation_html() {
-		if ( ! self::$pending_response ) {
+	public static function get_public_view_html() {
+		if ( ! self::$public_view ) {
 			return '';
 		}
 
-		$quote = self::$pending_response['quote'];
+		$quote = self::$public_view['quote'];
 
 		return iwq_get_template(
 			'quote/respond.php',
 			array(
 				'quote'  => $quote,
 				'order'  => $quote->get_order(),
-				'action' => self::$pending_response['action'],
+				'action' => self::$public_view['action'],
 			),
 			true
 		);
@@ -484,31 +639,37 @@ class IWQ_Request_Handler {
 	public function ajax_counter_offer() {
 		IWQ_Session::verify_nonce_or_die();
 
-		if ( ! iwq_option_enabled( 'allow_counter_offers', true ) ) {
-			wp_send_json_error( array( 'message' => __( 'Las contraofertas no están habilitadas.', 'imagina-woo-quotes' ) ), 400 );
-		}
-
 		// phpcs:disable WordPress.Security.NonceVerification.Missing -- comprobado arriba.
 		$order_id = isset( $_POST['order_id'] ) ? absint( $_POST['order_id'] ) : 0;
 		$offer    = isset( $_POST['offer'] ) ? (float) wc_clean( wp_unslash( $_POST['offer'] ) ) : 0;
 		$message  = isset( $_POST['message'] ) ? sanitize_textarea_field( wp_unslash( $_POST['message'] ) ) : '';
+		$token    = isset( $_POST['token'] ) ? sanitize_text_field( wp_unslash( $_POST['token'] ) ) : '';
 		// phpcs:enable
 
 		$order = wc_get_order( $order_id );
 
-		if ( ! $order || ! $this->user_owns_order( $order ) ) {
+		// Vale ser el titular o venir de la página pública del presupuesto.
+		if ( ! $order || ! ( $this->user_owns_order( $order ) || iwq_verify_quote_action_token( $order, 'view', $token ) ) ) {
 			wp_send_json_error( array( 'message' => __( 'No tienes permiso sobre este presupuesto.', 'imagina-woo-quotes' ) ), 403 );
 		}
 
 		$quote = new IWQ_Quote( $order );
 
-		if ( ! $quote->add_counter_offer( $offer, $message ) ) {
-			wp_send_json_error( array( 'message' => __( 'No se pudo registrar tu contraoferta.', 'imagina-woo-quotes' ) ), 400 );
+		if ( $offer <= 0 && '' === trim( $message ) ) {
+			wp_send_json_error( array( 'message' => __( 'Escribe un mensaje o propón un importe.', 'imagina-woo-quotes' ) ), 400 );
+		}
+
+		$sent = $offer > 0
+			? $quote->customer_can_offer() && $quote->add_counter_offer( $offer, $message )
+			: $quote->add_customer_message( $message );
+
+		if ( ! $sent ) {
+			wp_send_json_error( array( 'message' => __( 'Este presupuesto ya no admite cambios.', 'imagina-woo-quotes' ) ), 400 );
 		}
 
 		wp_send_json_success(
 			array(
-				'message' => __( 'Hemos enviado tu contraoferta. Te responderemos en breve.', 'imagina-woo-quotes' ),
+				'message' => __( 'Mensaje enviado. Te responderemos en breve.', 'imagina-woo-quotes' ),
 			)
 		);
 	}

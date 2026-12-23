@@ -15,7 +15,7 @@
 	--iwq-border-strong: #d3d8e1;
 	--iwq-text: #0f172a;
 	--iwq-text-2: #475569;
-	--iwq-text-3: #94a3b8;
+	--iwq-text-3: #5d6b80;
 	--iwq-accent: #2563eb;
 	--iwq-accent-hover: #1d4ed8;
 	--iwq-accent-soft: #eaf1ff;
@@ -468,6 +468,10 @@ a.iwq-kpi:hover { transform: translateY( -2px ); box-shadow: var( --iwq-shadow-l
 .iwq-builder__header { display: flex; align-items: center; gap: 12px; padding: 12px 14px; }
 .iwq-builder__handle { color: var( --iwq-text-3 ); cursor: grab; }
 .iwq-builder__handle:active { cursor: grabbing; }
+.iwq-builder__move { display: inline-flex; }
+.iwq-builder__move .iwq-btn { padding-inline: 4px; }
+.iwq-builder__item:first-child [data-move="-1"],
+.iwq-builder__item:last-child [data-move="1"] { visibility: hidden; }
 .iwq-builder__title { flex: 1 1 auto; font-weight: 600; font-size: 13.5px; }
 .iwq-builder__type { padding: 3px 9px; border-radius: 999px; background: var( --iwq-surface-2 ); border: 1px solid var( --iwq-border ); color: var( --iwq-text-2 ); font-size: 11.5px; font-weight: 500; }
 .iwq-builder__badge { padding: 3px 9px; border-radius: 999px; background: var( --iwq-accent-soft ); color: var( --iwq-accent ); font-size: 11px; font-weight: 600; }

@@ -95,13 +95,14 @@ class IWQ_My_Account {
 	/**
 	 * Pinta el listado de presupuestos del cliente.
 	 *
+	 * @param string $value Número de página, tal como viene en la dirección.
 	 * @return void
 	 */
-	public function render() {
+	public function render( $value = '' ) {
 		IWQ_Frontend::require_assets();
 
 		$per_page = (int) apply_filters( 'iwq_my_account_per_page', 10 );
-		$page     = max( 1, (int) get_query_var( 'paged' ) );
+		$page     = max( 1, absint( $value ) );
 
 		$orders = wc_get_orders(
 			array(

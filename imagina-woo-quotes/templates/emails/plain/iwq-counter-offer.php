@@ -1,6 +1,6 @@
 <?php
 /**
- * Email en texto plano: contraoferta para el administrador.
+ * Email en texto plano: contraoferta o mensaje del cliente, para el administrador.
  *
  * @package ImaginaWooQuotes
  *
@@ -16,21 +16,27 @@ defined( 'ABSPATH' ) || exit;
 
 echo "= " . esc_html( $email_heading ) . " =\n\n";
 
-$iwq_offer = $quote ? $quote->get_latest_counter_offer() : null;
+$iwq_offer = $quote ? $quote->get_latest_entry( 'customer' ) : null;
 
-printf(
-	/* translators: %s: nombre del cliente. */
-	esc_html__( '%s ha propuesto un precio distinto.', 'imagina-woo-quotes' ) . "\n\n",
-	esc_html( $order->get_formatted_billing_full_name() )
-);
+if ( $iwq_offer && ! empty( $iwq_offer['offer'] ) ) {
+	printf(
+		/* translators: %s: nombre del cliente. */
+		esc_html__( '%s ha propuesto un precio distinto.', 'imagina-woo-quotes' ) . "\n\n",
+		esc_html( $order->get_formatted_billing_full_name() )
+	);
 
-if ( $iwq_offer ) {
 	echo esc_html__( 'Nuestro presupuesto:', 'imagina-woo-quotes' ) . " " . esc_html( wp_strip_all_tags( wc_price( $order->get_total(), array( 'currency' => $order->get_currency() ) ) ) ) . "\n";
 	echo esc_html__( 'Propuesta del cliente:', 'imagina-woo-quotes' ) . " " . esc_html( wp_strip_all_tags( wc_price( $iwq_offer['offer'], array( 'currency' => $order->get_currency() ) ) ) ) . "\n";
+} else {
+	printf(
+		/* translators: %s: nombre del cliente. */
+		esc_html__( '%s te ha escrito sobre su presupuesto.', 'imagina-woo-quotes' ) . "\n",
+		esc_html( $order->get_formatted_billing_full_name() )
+	);
+}
 
-	if ( ! empty( $iwq_offer['message'] ) ) {
-		echo "\n" . esc_html( $iwq_offer['message'] ) . "\n";
-	}
+if ( ! empty( $iwq_offer['message'] ) ) {
+	echo "\n" . esc_html( $iwq_offer['message'] ) . "\n";
 }
 
 echo "\n" . esc_html__( 'Responder:', 'imagina-woo-quotes' ) . " " . esc_url( $order->get_edit_order_url() ) . "\n";

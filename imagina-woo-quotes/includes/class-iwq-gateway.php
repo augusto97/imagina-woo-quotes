@@ -109,12 +109,14 @@ class IWQ_Gateway extends WC_Payment_Gateway {
 	}
 
 	/**
-	 * La pasarela solo se ofrece si hay algún producto presupuestable.
+	 * La pasarela solo se ofrece a quien puede pedir presupuesto, y nunca al
+	 * pagar un pedido que ya existe: ahí convertiría un presupuesto aceptado
+	 * en una solicitud nueva.
 	 *
 	 * @return bool
 	 */
 	public function is_available() {
-		if ( 'yes' !== $this->enabled || ! IWQ_Exclusions::user_can_request() ) {
+		if ( 'yes' !== $this->enabled || ! IWQ_Exclusions::user_can_request() || is_checkout_pay_page() ) {
 			return false;
 		}
 

@@ -16,11 +16,15 @@ version = re.search(r'^ \* Version:\s*(\S+)', main, re.M).group(1)
 src = src.replace('{{version}}', version)
 
 def size(name):
-    # Cabecera PNG: ancho y alto en los bytes 16-24. Con ellos el navegador
-    # reserva el hueco antes de cargar la imagen y las anclas no se mueven.
+    # Tamaño al que se muestra la imagen. Con él el navegador reserva el hueco
+    # antes de cargarla y las anclas no se mueven. Las capturas a doble
+    # resolución llevan 144 ppp en su bloque pHYs y se muestran a la mitad.
     with open(os.path.join(root, 'images', name + '.png'), 'rb') as f:
-        f.seek(16)
-        return struct.unpack('>II', f.read(8))
+        data = f.read(2000)
+    w, h = struct.unpack('>II', data[16:24])
+    at = data.find(b'pHYs')
+    scale = 2 if at > 0 and struct.unpack('>I', data[at + 4:at + 8])[0] > 5000 else 1
+    return w // scale, h // scale
 
 IMG = r'<img src="\{\{img:([a-z0-9-]+)\}\}"'
 

@@ -31,7 +31,7 @@ foreach ( $tabs as $iwq_slug => $iwq_tab ) {
 <div class="wrap iwq-app" data-tab="<?php echo esc_attr( $current ); ?>"<?php echo $iwq_saved ? ' data-saved="1"' : ''; ?>>
 	<h1 class="screen-reader-text"><?php esc_html_e( 'Presupuestos', 'imagina-woo-quotes' ); ?></h1>
 
-	<header class="iwq-app__header">
+	<div class="iwq-app__header">
 		<div class="iwq-app__brand">
 			<span class="iwq-app__mark" aria-hidden="true">IQ</span>
 			<span><?php esc_html_e( 'Presupuestos', 'imagina-woo-quotes' ); ?></span>
@@ -56,7 +56,7 @@ foreach ( $tabs as $iwq_slug => $iwq_tab ) {
 				</button>
 			<?php endif; ?>
 		</div>
-	</header>
+	</div>
 
 	<div class="iwq-app__layout">
 
@@ -79,7 +79,7 @@ foreach ( $tabs as $iwq_slug => $iwq_tab ) {
 			</nav>
 		</aside>
 
-		<main class="iwq-app__main">
+		<div class="iwq-app__main">
 
 			<div class="iwq-page-head">
 				<h2><?php echo esc_html( $tabs[ $current ]['label'] ); ?></h2>
@@ -144,7 +144,7 @@ foreach ( $tabs as $iwq_slug => $iwq_tab ) {
 
 			<?php endif; ?>
 
-		</main>
+		</div>
 	</div>
 
 	<div class="iwq-toast" role="status" aria-live="polite" hidden></div>

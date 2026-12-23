@@ -138,6 +138,12 @@ class IWQ_Design {
 			}
 		}
 
+		// Los campos llevan por defecto un borde más marcado, para que se
+		// distingan. Quien eligió un color de borde lo quiere también ahí.
+		if ( isset( $vars['--iwq-border'] ) ) {
+			$vars['--iwq-field-border'] = $vars['--iwq-border'];
+		}
+
 		$sizes = array(
 			'design_radius'    => '--iwq-radius',
 			'button_radius'    => '--iwq-btn-radius',
@@ -261,7 +267,7 @@ class IWQ_Design {
 		$css .= $rules;
 
 		if ( 'yes' === self::get( 'design_dark_mode' ) ) {
-			$css .= '@media (prefers-color-scheme:dark){.iwq,:root{--iwq-text:#e5e7eb;--iwq-text-muted:#9ca3af;--iwq-surface:#1f2937;--iwq-surface-alt:#111827;--iwq-border:#374151;--iwq-shadow:0 10px 40px rgba(0,0,0,0.5);}}';
+			$css .= '@media (prefers-color-scheme:dark){.iwq,:root{--iwq-text:#e5e7eb;--iwq-text-muted:#9ca3af;--iwq-surface:#1f2937;--iwq-surface-alt:#111827;--iwq-border:#374151;--iwq-field-border:#7b8494;--iwq-success:#047857;--iwq-shadow:0 10px 40px rgba(0,0,0,0.5);}}';
 		}
 
 		$custom = self::get( 'custom_css' );

@@ -260,13 +260,9 @@ class IWQ_Session {
 	 * @return int
 	 */
 	private static function sanitize_quantity( $quantity, $product ) {
-		$quantity = max( 1, (int) $quantity );
-		$min      = (int) iwq_get_option( 'min_quantity', 0 );
+		$min      = max( 1, (int) iwq_get_option( 'min_quantity', 0 ) );
 		$max      = (int) iwq_get_option( 'max_quantity', 0 );
-
-		if ( $min > 0 ) {
-			$quantity = max( $min, $quantity );
-		}
+		$quantity = max( $min, (int) $quantity );
 
 		if ( $max > 0 ) {
 			$quantity = min( $max, $quantity );
@@ -279,6 +275,30 @@ class IWQ_Session {
 		 * @param WC_Product $product  Producto.
 		 */
 		return (int) apply_filters( 'iwq_sanitize_quantity', $quantity, $product );
+	}
+
+	/**
+	 * Límites que se ofrecen en la casilla de cantidad de un producto.
+	 *
+	 * El stock solo orienta al cliente: un presupuesto puede pedir más de lo
+	 * que hay, y eso lo decide la tienda al valorar.
+	 *
+	 * @param WC_Product $product Producto.
+	 * @return array{min:int,max:int} `max` es 0 si no hay tope.
+	 */
+	public static function get_quantity_limits( $product ) {
+		$min   = max( 1, (int) iwq_get_option( 'min_quantity', 0 ) );
+		$max   = max( 0, (int) iwq_get_option( 'max_quantity', 0 ) );
+		$stock = $product->managing_stock() && ! $product->backorders_allowed() ? (int) $product->get_stock_quantity() : 0;
+
+		if ( $stock > 0 ) {
+			$max = $max ? min( $max, $stock ) : $stock;
+		}
+
+		return array(
+			'min' => $min,
+			'max' => $max && $max < $min ? $min : $max,
+		);
 	}
 
 	/**
@@ -485,7 +505,10 @@ class IWQ_Session {
 			wp_send_json_error( $error, 400 );
 		}
 
-		wp_send_json_success( $this->get_response_payload() );
+		// Si el front va a abrir el panel, su contenido viaja en esta misma
+		// respuesta y se ahorra otra petición completa a WordPress.
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- comprobado arriba.
+		wp_send_json_success( $this->get_response_payload( ! empty( $_POST['with_html'] ) ) );
 	}
 
 	/**
@@ -514,16 +537,23 @@ class IWQ_Session {
 
 		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- comprobado arriba.
 		$key      = isset( $_POST['key'] ) ? sanitize_text_field( wp_unslash( $_POST['key'] ) ) : '';
-		$quantity = isset( $_POST['quantity'] ) ? absint( $_POST['quantity'] ) : 1;
+		$quantity = isset( $_POST['quantity'] ) ? absint( $_POST['quantity'] ) : 0;
 		// phpcs:enable
 
-		self::update_quantity( $key, $quantity );
+		// Una casilla vacía es alguien a medio escribir, no una orden de
+		// quitar el producto: para eso está su propio botón.
+		if ( $quantity > 0 ) {
+			self::update_quantity( $key, $quantity );
+		}
 
 		$payload = $this->get_response_payload();
 		$items   = self::get_items();
 
 		// Subtotal de la línea, para que la tabla lo refresque sin recargar.
 		if ( isset( $items[ $key ] ) ) {
+			// La cantidad que ha quedado, por si los límites la cambiaron.
+			$payload['item_quantity'] = (int) $items[ $key ]['quantity'];
+
 			$product = wc_get_product( $items[ $key ]['variation_id'] ? $items[ $key ]['variation_id'] : $items[ $key ]['product_id'] );
 
 			if ( $product && ! IWQ_Exclusions::should_hide_price( $product ) && '' !== $product->get_price() ) {

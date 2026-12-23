@@ -33,6 +33,20 @@
 			update: reindex
 		} );
 
+		// Las flechas hacen lo mismo que arrastrar, también con el teclado.
+		$builder.on( 'click', '[data-move]', function () {
+			var $item = $( this ).closest( '.iwq-builder__item' );
+
+			if ( $( this ).data( 'move' ) < 0 ) {
+				$item.prev().before( $item );
+			} else {
+				$item.next().after( $item );
+			}
+
+			reindex();
+			this.focus();
+		} );
+
 		// Abrir y cerrar el panel de un campo.
 		$builder.on( 'click', '.iwq-builder__toggle', function () {
 			var $body = $( this ).closest( '.iwq-builder__item' ).find( '.iwq-builder__body' );
@@ -82,6 +96,7 @@
 
 			$( this ).closest( '.iwq-builder__item' ).remove();
 			reindex();
+			$builder.find( '.iwq-builder__add' ).trigger( 'focus' );
 		} );
 
 		$builder.on( 'click', '.iwq-builder__add', function () {
@@ -101,6 +116,7 @@
 
 			$list.append( html );
 			$list.children().last()[ 0 ].scrollIntoView( { behavior: 'smooth', block: 'center' } );
+			$list.children().last().find( '.iwq-builder__label-input' )[ 0 ].focus( { preventScroll: true } );
 		} );
 	}
 

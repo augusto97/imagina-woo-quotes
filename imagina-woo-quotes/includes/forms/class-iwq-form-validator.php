@@ -29,6 +29,13 @@ class IWQ_Form_Validator {
 	private $errors = array();
 
 	/**
+	 * Archivos comprobados que faltan por guardar, indexados por id de campo.
+	 *
+	 * @var array<string,array{file:array,checked:array}>
+	 */
+	private $pending_files = array();
+
+	/**
 	 * Valida la entrada contra la definición del formulario.
 	 *
 	 * @param array $input  Datos crudos de `$_POST['iwq_field']`.
@@ -36,8 +43,9 @@ class IWQ_Form_Validator {
 	 * @return bool True si no hay errores.
 	 */
 	public function validate( $input, $files = array() ) {
-		$this->values = array();
-		$this->errors = array();
+		$this->values        = array();
+		$this->errors        = array();
+		$this->pending_files = array();
 
 		foreach ( iwq_get_form_fields() as $field ) {
 			if ( 'heading' === $field['type'] ) {
@@ -62,7 +70,30 @@ class IWQ_Form_Validator {
 		 */
 		$this->errors = apply_filters( 'iwq_validate_form', $this->errors, $this->values );
 
+		if ( ! $this->errors ) {
+			$this->store_files();
+		}
+
 		return empty( $this->errors );
+	}
+
+	/**
+	 * Guarda los adjuntos, ya con todo el formulario en orden.
+	 *
+	 * @return void
+	 */
+	private function store_files() {
+		foreach ( $this->pending_files as $id => $pending ) {
+			$result = IWQ_Uploads::store( $pending['file'], $pending['checked'] );
+
+			if ( is_wp_error( $result ) ) {
+				$this->errors[ $id ] = $result->get_error_message();
+				IWQ_Uploads::delete_files( $this->values );
+				return;
+			}
+
+			$this->values[ $id ] = $result;
+		}
 	}
 
 	/**
@@ -240,7 +271,7 @@ class IWQ_Form_Validator {
 	}
 
 	/**
-	 * Comprueba que una cadena es una fecha ISA válida.
+	 * Comprueba que una cadena es una fecha ISO válida.
 	 *
 	 * @param string $value Valor en formato Y-m-d.
 	 * @return bool
@@ -275,14 +306,17 @@ class IWQ_Form_Validator {
 			return;
 		}
 
-		$result = IWQ_Uploads::handle( $files[ $key ], $field );
+		$checked = IWQ_Uploads::check( $files[ $key ], $field );
 
-		if ( is_wp_error( $result ) ) {
-			$this->errors[ $field['id'] ] = $result->get_error_message();
+		if ( is_wp_error( $checked ) ) {
+			$this->errors[ $field['id'] ] = $checked->get_error_message();
 			return;
 		}
 
-		$this->values[ $field['id'] ] = $result;
+		$this->pending_files[ $field['id'] ] = array(
+			'file'    => $files[ $key ],
+			'checked' => $checked,
+		);
 	}
 
 	/**

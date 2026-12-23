@@ -35,9 +35,11 @@ class IWQ_Emails {
 		// Los emails se disparan desde las acciones de la máquina de estados.
 		add_action( 'iwq_request_created', array( $this, 'trigger_new_request' ) );
 		add_action( 'iwq_quote_sent', array( $this, 'trigger_quote_sent' ) );
-		add_action( 'iwq_quote_accepted', array( $this, 'trigger_status_change' ) );
-		add_action( 'iwq_quote_rejected', array( $this, 'trigger_status_change' ) );
+		add_action( 'iwq_quote_accepted', array( $this, 'trigger_accepted' ), 10, 3 );
+		add_action( 'iwq_quote_rejected', array( $this, 'trigger_rejected' ), 10, 4 );
 		add_action( 'iwq_counter_offer_received', array( $this, 'trigger_counter_offer' ) );
+		add_action( 'iwq_customer_message_received', array( $this, 'trigger_counter_offer' ) );
+		add_action( 'iwq_admin_reply_added', array( $this, 'trigger_reply' ) );
 
 		// Al pagar, los correos los manda WooCommerce, pero solo si el pedido
 		// viene de uno de sus estados.
@@ -103,6 +105,7 @@ class IWQ_Emails {
 		$emails['IWQ_Email_Quote_Sent']       = new IWQ_Email_Quote_Sent();
 		$emails['IWQ_Email_Quote_Status']     = new IWQ_Email_Quote_Status();
 		$emails['IWQ_Email_Counter_Offer']    = new IWQ_Email_Counter_Offer();
+		$emails['IWQ_Email_Reply']            = new IWQ_Email_Reply();
 		$emails['IWQ_Email_Reminder']         = new IWQ_Email_Reminder();
 
 		return $emails;
@@ -274,17 +277,48 @@ class IWQ_Emails {
 	}
 
 	/**
-	 * Avisa al administrador de la respuesta del cliente.
+	 * Avisa al administrador de que el cliente aceptó.
+	 *
+	 * Si lo marcó la propia tienda, ya lo sabe.
+	 *
+	 * @param int       $order_id ID del pedido.
+	 * @param IWQ_Quote $quote    Presupuesto.
+	 * @param string    $context  `customer` o `admin`.
+	 * @return void
+	 */
+	public function trigger_accepted( $order_id, $quote = null, $context = 'customer' ) {
+		if ( 'admin' !== $context ) {
+			$this->send( 'IWQ_Email_Quote_Status', $order_id );
+		}
+	}
+
+	/**
+	 * Avisa al administrador de que el cliente rechazó.
+	 *
+	 * @param int       $order_id ID del pedido.
+	 * @param IWQ_Quote $quote    Presupuesto.
+	 * @param string    $reason   Motivo.
+	 * @param string    $context  `customer` o `admin`.
+	 * @return void
+	 */
+	public function trigger_rejected( $order_id, $quote = null, $reason = '', $context = 'customer' ) {
+		if ( 'admin' !== $context ) {
+			$this->send( 'IWQ_Email_Quote_Status', $order_id );
+		}
+	}
+
+	/**
+	 * Lleva al cliente la respuesta de la tienda.
 	 *
 	 * @param int $order_id ID del pedido.
 	 * @return void
 	 */
-	public function trigger_status_change( $order_id ) {
-		$this->send( 'IWQ_Email_Quote_Status', $order_id );
+	public function trigger_reply( $order_id ) {
+		$this->send( 'IWQ_Email_Reply', $order_id );
 	}
 
 	/**
-	 * Avisa al administrador de una contraoferta.
+	 * Avisa al administrador de una contraoferta o un mensaje del cliente.
 	 *
 	 * @param int $order_id ID del pedido.
 	 * @return void

@@ -87,7 +87,7 @@ class IWQ_Form {
 			$classes[] = 'iwq-field--error';
 		}
 
-		$html = sprintf( '<div class="%s">', esc_attr( implode( ' ', $classes ) ) );
+		$html = sprintf( '<div class="%1$s" data-field="%2$s">', esc_attr( implode( ' ', $classes ) ), esc_attr( $field['id'] ) );
 
 		// El encabezado es puramente visual: no tiene control ni valor.
 		if ( 'heading' === $field['type'] ) {
@@ -100,13 +100,26 @@ class IWQ_Form {
 			return $html . '</div>';
 		}
 
+		// El asterisco es para la vista. El lector de pantalla lo sabe por
+		// `required`, salvo en un grupo de opciones, que no lo admite.
+		$is_group = in_array( $field['type'], array( 'radio', 'checkbox' ), true );
+		$mark     = '';
+
+		if ( $required ) {
+			$mark = '<span class="iwq-field__required" aria-hidden="true">*</span>';
+
+			if ( $is_group ) {
+				$mark .= '<span class="iwq-sr-only"> (' . esc_html__( 'obligatorio', 'imagina-woo-quotes' ) . ')</span>';
+			}
+		}
+
 		// La aceptación lleva su etiqueta a la derecha de la casilla.
 		if ( 'acceptance' !== $field['type'] ) {
 			$html .= sprintf(
-				'<label class="iwq-field__label" for="%1$s">%2$s%3$s</label>',
+				$is_group ? '<span class="iwq-field__label" id="%1$s-label">%2$s%3$s</span>' : '<label class="iwq-field__label" for="%1$s">%2$s%3$s</label>',
 				esc_attr( $id ),
 				esc_html( $field['label'] ),
-				$required ? '<abbr class="iwq-field__required" title="' . esc_attr__( 'Obligatorio', 'imagina-woo-quotes' ) . '">*</abbr>' : ''
+				$mark
 			);
 		}
 
@@ -169,16 +182,17 @@ class IWQ_Form {
 
 			case 'acceptance':
 				return sprintf(
-					'<label class="iwq-field__acceptance" for="%1$s"><input type="checkbox" name="%2$s" id="%1$s" value="1"%3$s%4$s> <span>%5$s</span></label>',
+					'<label class="iwq-field__acceptance" for="%1$s"><input type="checkbox" name="%2$s" id="%1$s" value="1"%3$s%4$s> <span>%5$s%6$s</span></label>',
 					esc_attr( $id ),
 					esc_attr( $name ),
 					checked( $value, '1', false ),
 					$required,
-					wp_kses_post( $field['label'] )
+					wp_kses_post( $field['label'] ),
+					$required ? '<span class="iwq-field__required" aria-hidden="true">*</span>' : ''
 				);
 
 			case 'file':
-				return self::render_file( $field, $id, $required );
+				return self::render_file( $field, $id, $required, $describe );
 
 			case 'date':
 			case 'time':
@@ -314,7 +328,12 @@ class IWQ_Form {
 		$value       = array_map( 'strval', (array) $value );
 		$input_name  = $is_checkbox ? $name . '[]' : $name;
 
-		$html  = '<div class="iwq-field__choices" role="group">';
+		$html = sprintf(
+			'<div class="iwq-field__choices" role="%1$s" aria-labelledby="%2$s-label"%3$s>',
+			$is_checkbox ? 'group' : 'radiogroup',
+			esc_attr( $id ),
+			$field['description'] ? sprintf( ' aria-describedby="%s-desc"', esc_attr( $id ) ) : ''
+		);
 		$index = 0;
 
 		foreach ( $options as $key => $label ) {
@@ -342,14 +361,15 @@ class IWQ_Form {
 	 * @param array  $field    Definición del campo.
 	 * @param string $id       Atributo id.
 	 * @param string $required Fragmento de obligatoriedad.
+	 * @param string $describe Fragmento aria-describedby.
 	 * @return string
 	 */
-	private static function render_file( $field, $id, $required ) {
+	private static function render_file( $field, $id, $required, $describe ) {
 		$accept   = IWQ_Uploads::get_accept_attribute( $field );
 		$max_size = IWQ_Uploads::get_max_size( $field );
 
 		return sprintf(
-			'<input type="file" class="iwq-field__control iwq-field__file" name="iwq_file_%1$s" id="%2$s"%3$s%4$s><span class="iwq-field__hint">%5$s</span>',
+			'<input type="file" class="iwq-field__control iwq-field__file" name="iwq_file_%1$s" id="%2$s"%3$s%4$s%6$s><span class="iwq-field__hint" id="%2$s-hint">%5$s</span>',
 			esc_attr( $field['id'] ),
 			esc_attr( $id ),
 			$accept ? sprintf( ' accept="%s"', esc_attr( $accept ) ) : '',
@@ -360,7 +380,8 @@ class IWQ_Form {
 					__( 'Tamaño máximo: %s', 'imagina-woo-quotes' ),
 					size_format( $max_size )
 				)
-			)
+			),
+			$describe ? str_replace( '-desc"', '-desc ' . esc_attr( $id ) . '-hint"', $describe ) : sprintf( ' aria-describedby="%s-hint"', esc_attr( $id ) )
 		);
 	}
 

@@ -16,13 +16,13 @@ defined( 'ABSPATH' ) || exit;
 
 echo "= " . esc_html( $email_heading ) . " =\n\n";
 
-printf(
-	/* translators: %s: nombre del cliente. */
-	esc_html__( 'Hola %s:', 'imagina-woo-quotes' ) . "\n\n",
-	esc_html( $order->get_billing_first_name() )
-);
+echo esc_html( iwq_get_greeting( $order ) ) . "\n\n";
 
 echo esc_html__( 'Hemos recibido tu solicitud de presupuesto y te enviaremos los precios en breve.', 'imagina-woo-quotes' ) . "\n";
+
+if ( $quote ) {
+	echo "\n" . esc_html__( 'Ver mi solicitud:', 'imagina-woo-quotes' ) . " " . esc_url( $quote->get_public_url() ) . "\n";
+}
 
 echo "\n----------------------------------------\n\n";
 

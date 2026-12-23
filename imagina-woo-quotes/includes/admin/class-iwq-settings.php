@@ -160,6 +160,11 @@ class IWQ_Settings {
 							'type'  => 'number',
 							'desc'  => __( 'Protege el formulario del envío masivo. Cero lo desactiva.', 'imagina-woo-quotes' ),
 						),
+						'delete_data'  => array(
+							'label' => __( 'Borrar los datos al desinstalar', 'imagina-woo-quotes' ),
+							'type'  => 'checkbox',
+							'desc'  => __( 'Al eliminar el plugin se borran también sus ajustes, las plantillas de PDF y los archivos de los clientes. Los pedidos se conservan siempre.', 'imagina-woo-quotes' ),
+						),
 					),
 				),
 			),
@@ -676,7 +681,7 @@ class IWQ_Settings {
 						'allow_counter_offers' => array(
 							'label' => __( 'Permitir contraofertas del cliente', 'imagina-woo-quotes' ),
 							'type'  => 'checkbox',
-							'desc'  => __( 'El cliente puede proponer otro precio en lugar de solo aceptar o rechazar.', 'imagina-woo-quotes' ),
+							'desc'  => __( 'El cliente puede proponer otro precio o hacer una pregunta, en lugar de solo aceptar o rechazar.', 'imagina-woo-quotes' ),
 						),
 						'redirect_to_payment'  => array(
 							'label' => __( 'Llevar al pago tras aceptar', 'imagina-woo-quotes' ),

@@ -39,6 +39,7 @@ class IWQ_Order_Statuses {
 		add_filter( 'woocommerce_analytics_excluded_order_statuses', array( __CLASS__, 'exclude_from_analytics' ) );
 		add_action( 'woocommerce_order_status_changed', array( __CLASS__, 'mark_as_quote' ), 5, 4 );
 		add_action( 'woocommerce_order_status_changed', array( __CLASS__, 'date_sale_on_payment' ), 10, 4 );
+		add_action( 'woocommerce_order_status_changed', array( 'IWQ_Statistics', 'flush' ), 10, 4 );
 		add_filter( 'wc_order_is_editable', array( __CLASS__, 'make_editable' ), 10, 2 );
 		add_filter( 'woocommerce_valid_order_statuses_for_payment', array( __CLASS__, 'valid_for_payment' ), 10, 2 );
 		add_filter( 'woocommerce_valid_order_statuses_for_payment_complete', array( __CLASS__, 'valid_for_payment_complete' ), 10, 2 );
@@ -194,8 +195,9 @@ class IWQ_Order_Statuses {
 	 * Un presupuesto aceptado y pagado se convierte en pedido, pero su fecha
 	 * de creación es la de la solicitud, y Analytics lo contaría como venta
 	 * de aquel día. Con el ajuste «Fecha de la venta» en «La del pago», la
-	 * fecha de creación pasa a ser la del pago. Solo una vez, y solo al
-	 * salir de un estado de presupuesto hacia un estado de venta.
+	 * fecha de creación pasa a ser la del pago. Solo una vez, al entrar en un
+	 * estado de venta, venga directamente de «aceptado» o haya esperado antes
+	 * una transferencia.
 	 *
 	 * @param int      $order_id ID del pedido.
 	 * @param string   $from     Estado anterior, sin prefijo.
@@ -208,11 +210,13 @@ class IWQ_Order_Statuses {
 			return;
 		}
 
-		if ( ! in_array( $from, iwq_get_quote_statuses(), true ) || ! in_array( $to, wc_get_is_paid_statuses(), true ) ) {
+		$paid = wc_get_is_paid_statuses();
+
+		if ( in_array( $from, $paid, true ) || ! in_array( $to, $paid, true ) ) {
 			return;
 		}
 
-		if ( ! $order instanceof WC_Order || $order->get_meta( '_iwq_sale_dated' ) ) {
+		if ( ! $order instanceof WC_Order || ! iwq_has_quote( $order ) || $order->get_meta( '_iwq_sale_dated' ) ) {
 			return;
 		}
 
@@ -239,7 +243,7 @@ class IWQ_Order_Statuses {
 	 * @return bool
 	 */
 	public static function make_editable( $is_editable, $order ) {
-		if ( $order instanceof WC_Order && in_array( $order->get_status(), array( 'iwq-new', 'iwq-pending', 'iwq-expired' ), true ) ) {
+		if ( $order instanceof WC_Order && in_array( $order->get_status(), array( 'iwq-new', 'iwq-pending', 'iwq-expired', 'iwq-rejected' ), true ) ) {
 			return true;
 		}
 
@@ -260,14 +264,17 @@ class IWQ_Order_Statuses {
 	}
 
 	/**
-	 * El cliente puede cancelar un presupuesto que aún no aceptó.
+	 * El cliente puede retirar una solicitud que aún no se ha valorado.
+	 *
+	 * Una vez enviado el presupuesto lo que corresponde es rechazarlo: la
+	 * tienda recibe el aviso y el motivo, y cancelarlo se saltaría las dos cosas.
 	 *
 	 * @param string[] $statuses Estados válidos para cancelar.
 	 * @param WC_Order $order    Pedido.
 	 * @return string[]
 	 */
 	public static function valid_for_cancel( $statuses, $order ) {
-		return array_merge( $statuses, array( 'iwq-new', 'iwq-pending' ) );
+		return array_merge( $statuses, array( 'iwq-new' ) );
 	}
 
 	/**
@@ -285,7 +292,8 @@ class IWQ_Order_Statuses {
 			return;
 		}
 
-		echo '<style id="iwq-status-colors">';
+		// La columna de WooCommerce está pensada para nombres más cortos.
+		echo '<style id="iwq-status-colors">.wp-list-table .column-order_status.column-order_status.column-order_status{width:21ch}';
 
 		foreach ( self::$colors as $status => $color ) {
 			printf(

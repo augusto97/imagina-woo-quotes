@@ -42,13 +42,13 @@ $iwq_total     = IWQ_Session::get_total_html();
 			<tr>
 				<th class="product-remove"><span class="screen-reader-text"><?php esc_html_e( 'Quitar', 'imagina-woo-quotes' ); ?></span></th>
 				<th class="product-thumbnail"><span class="screen-reader-text"><?php esc_html_e( 'Imagen', 'imagina-woo-quotes' ); ?></span></th>
-				<th scope="col" class="product-name"><?php esc_html_e( 'Producto', 'woocommerce' ); ?></th>
+				<th scope="col" class="product-name"><?php esc_html_e( 'Producto', 'imagina-woo-quotes' ); ?></th>
 				<?php if ( $iwq_any_price ) : ?>
-					<th scope="col" class="product-price"><?php esc_html_e( 'Precio', 'woocommerce' ); ?></th>
+					<th scope="col" class="product-price"><?php esc_html_e( 'Precio', 'imagina-woo-quotes' ); ?></th>
 				<?php endif; ?>
-				<th scope="col" class="product-quantity"><?php esc_html_e( 'Cantidad', 'woocommerce' ); ?></th>
+				<th scope="col" class="product-quantity"><?php esc_html_e( 'Cantidad', 'imagina-woo-quotes' ); ?></th>
 				<?php if ( $iwq_any_price ) : ?>
-					<th scope="col" class="product-subtotal"><?php esc_html_e( 'Subtotal', 'woocommerce' ); ?></th>
+					<th scope="col" class="product-subtotal"><?php esc_html_e( 'Subtotal', 'imagina-woo-quotes' ); ?></th>
 				<?php endif; ?>
 			</tr>
 		</thead>
@@ -59,7 +59,7 @@ $iwq_total     = IWQ_Session::get_total_html();
 				$iwq_product = $iwq_row['product'];
 				$iwq_item    = $iwq_row['item'];
 				$iwq_qty     = max( 1, (int) $iwq_item['quantity'] );
-				$iwq_max     = $iwq_product->managing_stock() && ! $iwq_product->backorders_allowed() ? (int) $iwq_product->get_stock_quantity() : '';
+				$iwq_limits  = IWQ_Session::get_quantity_limits( $iwq_product );
 				?>
 				<tr class="woocommerce-cart-form__cart-item cart_item iwq-cart-row" data-item-key="<?php echo esc_attr( $iwq_key ); ?>">
 					<td class="product-remove">
@@ -76,7 +76,7 @@ $iwq_total     = IWQ_Session::get_total_html();
 						<a href="<?php echo esc_url( $iwq_product->get_permalink() ); ?>"><?php echo wp_kses_post( $iwq_product->get_image() ); ?></a>
 					</td>
 
-					<td scope="row" role="rowheader" class="product-name" data-title="<?php esc_attr_e( 'Producto', 'woocommerce' ); ?>">
+					<td role="rowheader" class="product-name" data-title="<?php esc_attr_e( 'Producto', 'imagina-woo-quotes' ); ?>">
 						<a href="<?php echo esc_url( $iwq_product->get_permalink() ); ?>"><?php echo esc_html( $iwq_product->get_name() ); ?></a>
 						<?php if ( ! empty( $iwq_item['variation'] ) ) : ?>
 							<?php echo wp_kses_post( wc_get_formatted_variation( $iwq_item['variation'] ) ); ?>
@@ -84,12 +84,12 @@ $iwq_total     = IWQ_Session::get_total_html();
 					</td>
 
 					<?php if ( $iwq_any_price ) : ?>
-						<td class="product-price" data-title="<?php esc_attr_e( 'Precio', 'woocommerce' ); ?>">
+						<td class="product-price" data-title="<?php esc_attr_e( 'Precio', 'imagina-woo-quotes' ); ?>">
 							<?php echo $iwq_row['show_price'] ? wp_kses_post( wc_price( wc_get_price_to_display( $iwq_product ) ) ) : '&mdash;'; ?>
 						</td>
 					<?php endif; ?>
 
-					<td class="product-quantity" data-title="<?php esc_attr_e( 'Cantidad', 'woocommerce' ); ?>">
+					<td class="product-quantity" data-title="<?php esc_attr_e( 'Cantidad', 'imagina-woo-quotes' ); ?>">
 						<?php
 						woocommerce_quantity_input(
 							array(
@@ -97,8 +97,8 @@ $iwq_total     = IWQ_Session::get_total_html();
 								'input_name'   => 'iwq_qty[' . $iwq_key . ']',
 								'input_value'  => $iwq_qty,
 								'classes'      => array( 'input-text', 'qty', 'text', 'iwq-quantity' ),
-								'min_value'    => 1,
-								'max_value'    => $iwq_max ? $iwq_max : '',
+								'min_value'    => $iwq_limits['min'],
+								'max_value'    => $iwq_limits['max'] ? $iwq_limits['max'] : '',
 								'product_name' => $iwq_product->get_name(),
 							),
 							$iwq_product
@@ -107,7 +107,7 @@ $iwq_total     = IWQ_Session::get_total_html();
 					</td>
 
 					<?php if ( $iwq_any_price ) : ?>
-						<td class="product-subtotal iwq-line-subtotal" data-title="<?php esc_attr_e( 'Subtotal', 'woocommerce' ); ?>">
+						<td class="product-subtotal iwq-line-subtotal" data-title="<?php esc_attr_e( 'Subtotal', 'imagina-woo-quotes' ); ?>">
 							<?php echo $iwq_row['show_price'] ? wp_kses_post( wc_price( wc_get_price_to_display( $iwq_product, array( 'qty' => $iwq_qty ) ) ) ) : '&mdash;'; ?>
 						</td>
 					<?php endif; ?>
@@ -116,8 +116,8 @@ $iwq_total     = IWQ_Session::get_total_html();
 
 			<?php if ( $iwq_any_price ) : ?>
 				<tr class="iwq-cart-total"<?php echo '' === $iwq_total ? ' hidden' : ''; ?>>
-					<td colspan="<?php echo esc_attr( $iwq_columns - 1 ); ?>" class="product-name iwq-cart-total__label"><?php esc_html_e( 'Total', 'woocommerce' ); ?></td>
-					<td class="product-subtotal iwq-cart-total__value" data-title="<?php esc_attr_e( 'Total', 'woocommerce' ); ?>"><?php echo wp_kses_post( $iwq_total ); ?></td>
+					<td colspan="<?php echo esc_attr( $iwq_columns - 1 ); ?>" class="product-name iwq-cart-total__label"><?php esc_html_e( 'Total', 'imagina-woo-quotes' ); ?></td>
+					<td class="product-subtotal iwq-cart-total__value" data-title="<?php esc_attr_e( 'Total', 'imagina-woo-quotes' ); ?>"><?php echo wp_kses_post( $iwq_total ); ?></td>
 				</tr>
 			<?php endif; ?>
 

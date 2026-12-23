@@ -16,21 +16,18 @@ defined( 'ABSPATH' ) || exit;
 
 echo "= " . esc_html( $email_heading ) . " =\n\n";
 
-printf(
-	/* translators: %s: nombre del cliente. */
-	esc_html__( 'Hola %s:', 'imagina-woo-quotes' ) . "\n\n",
-	esc_html( $order->get_billing_first_name() )
-);
+echo esc_html( iwq_get_greeting( $order ) ) . "\n\n";
 
 if ( $quote && $quote->get_expiry_date() ) {
 	printf(
 		/* translators: %s: fecha de vencimiento. */
 		esc_html__( 'Tu presupuesto vence el %s.', 'imagina-woo-quotes' ) . "\n\n",
-		esc_html( date_i18n( get_option( 'date_format' ), $quote->get_expiry_date() ) )
+		esc_html( $quote->get_formatted_expiry_date() )
 	);
 }
 
 if ( $quote && $quote->is_actionable() ) {
+	echo esc_html__( 'Verlo o responder:', 'imagina-woo-quotes' ) . " " . esc_url( $quote->get_public_url() ) . "\n";
 	echo esc_html__( 'Aceptarlo:', 'imagina-woo-quotes' ) . " " . esc_url( $quote->get_accept_url() ) . "\n";
 }
 

@@ -159,6 +159,21 @@ function iwq_is_quote( $order ) {
 }
 
 /**
+ * Saludo de los correos al cliente, con su nombre si se conoce.
+ *
+ * @param WC_Order $order Pedido.
+ * @return string
+ */
+function iwq_get_greeting( $order ) {
+	$name = trim( $order->get_billing_first_name() );
+
+	return '' === $name
+		? __( 'Hola:', 'imagina-woo-quotes' )
+		/* translators: %s: nombre del cliente. */
+		: sprintf( __( 'Hola %s:', 'imagina-woo-quotes' ), $name );
+}
+
+/**
  * Comprueba si un pedido es o fue un presupuesto.
  *
  * Tras el pago el pedido sigue el flujo normal de WooCommerce, pero la tienda
@@ -195,18 +210,19 @@ function iwq_get_quote( $order ) {
 }
 
 /**
- * Genera la URL firmada para que el cliente acepte o rechace un presupuesto.
+ * Genera la URL firmada para que el cliente vea, acepte o rechace un
+ * presupuesto sin necesidad de tener cuenta.
  *
  * La firma es un HMAC del par (id, acción) con la sal de autenticación de
  * WordPress, así el enlace del email no se puede forjar ni reutilizar para
  * otro pedido.
  *
  * @param WC_Order $order  Pedido.
- * @param string   $action `accept` o `reject`.
+ * @param string   $action `view`, `accept` o `reject`.
  * @return string
  */
 function iwq_get_quote_action_url( $order, $action ) {
-	if ( ! $order instanceof WC_Order || ! in_array( $action, array( 'accept', 'reject' ), true ) ) {
+	if ( ! $order instanceof WC_Order || ! in_array( $action, array( 'view', 'accept', 'reject' ), true ) ) {
 		return '';
 	}
 

@@ -24,6 +24,8 @@ endif;
 		if ( ! $iwq_product ) {
 			continue;
 		}
+
+		$iwq_limits = IWQ_Session::get_quantity_limits( $iwq_product );
 		?>
 		<li class="iwq-list__row" data-item-key="<?php echo esc_attr( $iwq_key ); ?>">
 			<a class="iwq-list__thumb" href="<?php echo esc_url( $iwq_product->get_permalink() ); ?>">
@@ -56,7 +58,8 @@ endif;
 					class="iwq-quantity"
 					id="iwq-qty-<?php echo esc_attr( $iwq_key ); ?>"
 					value="<?php echo esc_attr( $iwq_item['quantity'] ); ?>"
-					min="1"
+					min="<?php echo esc_attr( $iwq_limits['min'] ); ?>"
+					<?php echo $iwq_limits['max'] ? 'max="' . esc_attr( $iwq_limits['max'] ) . '"' : ''; ?>
 					step="1"
 					inputmode="numeric"
 				>

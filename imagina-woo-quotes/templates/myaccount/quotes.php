@@ -73,7 +73,7 @@ endif;
 						<?php esc_html_e( 'Ver', 'imagina-woo-quotes' ); ?>
 					</a>
 
-					<?php if ( iwq_option_enabled( 'pdf_enabled', true ) && IWQ_PDF::is_available() ) : ?>
+					<?php if ( IWQ_PDF::is_enabled() ) : ?>
 						<a class="iwq-add-button iwq-add-button--outline" href="<?php echo esc_url( IWQ_PDF::get_download_url( $iwq_order ) ); ?>" target="_blank" rel="noopener">
 							<?php esc_html_e( 'PDF', 'imagina-woo-quotes' ); ?>
 						</a>

@@ -20,7 +20,6 @@ class IWQ_Assets {
 	 */
 	public function __construct() {
 		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue' ) );
-		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_recaptcha' ), 20 );
 	}
 
 	/**
@@ -35,7 +34,7 @@ class IWQ_Assets {
 
 		wp_enqueue_style(
 			'iwq-frontend',
-			IWQ_URL . 'assets/css/frontend.css',
+			self::get_url( 'assets/css/frontend.css' ),
 			array(),
 			IWQ_VERSION
 		);
@@ -50,7 +49,7 @@ class IWQ_Assets {
 
 		wp_enqueue_script(
 			'iwq-frontend',
-			IWQ_URL . 'assets/js/frontend.js',
+			self::get_url( 'assets/js/frontend.js' ),
 			array(),
 			IWQ_VERSION,
 			array(
@@ -60,6 +59,21 @@ class IWQ_Assets {
 		);
 
 		wp_localize_script( 'iwq-frontend', 'iwqData', $this->get_script_data() );
+	}
+
+	/**
+	 * URL de una hoja de estilos o un script, minificado si lo hay.
+	 *
+	 * El zip instalable trae la versión reducida de cada archivo; en el
+	 * repositorio solo está el original.
+	 *
+	 * @param string $file Ruta dentro del plugin.
+	 * @return string
+	 */
+	public static function get_url( $file ) {
+		$min = preg_replace( '/\.(css|js)$/', '.min.$1', $file );
+
+		return IWQ_URL . ( ( ! defined( 'SCRIPT_DEBUG' ) || ! SCRIPT_DEBUG ) && is_readable( IWQ_DIR . $min ) ? $min : $file );
 	}
 
 	/**
@@ -77,13 +91,13 @@ class IWQ_Assets {
 			'i18n'      => array(
 				'added'     => iwq_get_option( 'button_label_added', __( 'Ya está en tu presupuesto', 'imagina-woo-quotes' ) ),
 				'add'       => iwq_get_option( 'button_label', __( 'Solicitar presupuesto', 'imagina-woo-quotes' ) ),
-				'adding'    => __( 'Añadiendo…', 'imagina-woo-quotes' ),
 				'error'     => __( 'Algo ha fallado. Inténtalo de nuevo.', 'imagina-woo-quotes' ),
-				'emptyList' => __( 'Tu lista de presupuesto está vacía.', 'imagina-woo-quotes' ),
 				'confirmClear' => __( '¿Seguro que quieres vaciar la lista?', 'imagina-woo-quotes' ),
 				'itemAdded' => __( 'Producto añadido a tu lista de presupuesto.', 'imagina-woo-quotes' ),
 				'itemRemoved' => __( 'Producto quitado de tu lista.', 'imagina-woo-quotes' ),
-				'closeDrawer' => __( 'Cerrar el panel', 'imagina-woo-quotes' ),
+				/* translators: %d: cantidad que ha quedado tras aplicar los límites del producto. */
+				'quantityLimited' => __( 'La cantidad ha quedado en %d por los límites de este producto.', 'imagina-woo-quotes' ),
+				'viewRequest' => __( 'Ver mi solicitud', 'imagina-woo-quotes' ),
 				'countOne'    => __( '(1 producto)', 'imagina-woo-quotes' ),
 				/* translators: %d: número de productos. */
 				'countMany'   => __( '(%d productos)', 'imagina-woo-quotes' ),
@@ -140,7 +154,7 @@ class IWQ_Assets {
 			return true;
 		}
 
-		$shortcodes = array( 'products', 'product', 'product_page', 'product_category', 'product_categories', 'recent_products', 'featured_products', 'sale_products', 'best_selling_products', 'top_rated_products', 'iwq_button', 'iwq_quote_list' );
+		$shortcodes = array( 'products', 'product', 'product_page', 'product_category', 'product_categories', 'recent_products', 'featured_products', 'sale_products', 'best_selling_products', 'top_rated_products', 'iwq_quote_button', 'iwq_quote_count', 'iwq_quote_list' );
 
 		foreach ( $shortcodes as $shortcode ) {
 			if ( has_shortcode( $content, $shortcode ) ) {
@@ -169,7 +183,9 @@ class IWQ_Assets {
 			return true;
 		}
 
-		$is_woo_page = is_woocommerce() || is_cart() || is_checkout() || is_account_page() || $this->content_has_products();
+		// El pago queda fuera: ahí no hay nada que presupuestar, y cada archivo
+		// de menos cuenta. Si el menú lleva el contador, se carga al pintarlo.
+		$is_woo_page = is_woocommerce() || is_cart() || is_account_page() || $this->content_has_products();
 
 		/**
 		 * Filtra si la página actual carga los assets del plugin.
@@ -179,24 +195,5 @@ class IWQ_Assets {
 		 * @param bool $is_woo_page Decisión calculada.
 		 */
 		return (bool) apply_filters( 'iwq_enqueue_assets', $is_woo_page );
-	}
-
-	/**
-	 * Encola el script de reCAPTCHA solo en la página del formulario.
-	 *
-	 * @return void
-	 */
-	public function enqueue_recaptcha() {
-		if ( ! IWQ_Recaptcha::is_enabled() || ! IWQ_Frontend::is_quote_page() ) {
-			return;
-		}
-
-		wp_enqueue_script(
-			'iwq-recaptcha',
-			IWQ_Recaptcha::get_script_url(),
-			array(),
-			null, // La URL de Google ya lleva su propio versionado.
-			true
-		);
 	}
 }
