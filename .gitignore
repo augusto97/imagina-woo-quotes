@@ -4,8 +4,6 @@ imagina-woo-quotes/vendor/
 # Artefactos de empaquetado
 build/
 *.zip
-!wpc-request-a-quote-premium.zip
-!yith-woocommerce-request-a-quote-premium-github.zip
 
 # Sistema
 .DS_Store
