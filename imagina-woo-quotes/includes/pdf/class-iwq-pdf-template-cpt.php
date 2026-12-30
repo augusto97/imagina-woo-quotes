@@ -24,6 +24,12 @@ class IWQ_PDF_Template_CPT {
 	public function __construct() {
 		add_action( 'init', array( __CLASS__, 'register' ), 5 );
 		add_action( 'init', array( __CLASS__, 'register_blocks' ), 20 );
+
+		// En modo seguro las plantillas solo se leen, para seguir dando el PDF.
+		if ( IWQ_Safe_Mode::is_on() ) {
+			return;
+		}
+
 		add_action( 'admin_init', array( __CLASS__, 'maybe_create_default' ) );
 		add_filter( 'allowed_block_types_all', array( __CLASS__, 'filter_allowed_blocks' ), 10, 2 );
 		add_action( 'enqueue_block_editor_assets', array( __CLASS__, 'enqueue_editor_assets' ) );
@@ -48,7 +54,7 @@ class IWQ_PDF_Template_CPT {
 					'not_found'     => __( 'No hay plantillas todavía.', 'imagina-woo-quotes' ),
 				),
 				'public'          => false,
-				'show_ui'         => true,
+				'show_ui'         => ! IWQ_Safe_Mode::is_on(),
 				'show_in_menu'    => 'woocommerce',
 				'show_in_rest'    => true,
 				'supports'        => array( 'title', 'editor', 'revisions' ),

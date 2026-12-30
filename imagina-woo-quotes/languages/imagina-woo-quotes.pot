@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-3.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Imagina Quotes 1.13.1\n"
-"Report-Msgid-Bugs-To: https://imaginawp.com/\n"
+"Project-Id-Version: Imagina Quotes 1.14.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/imagina-woo-quotes\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-30T21:09:29+00:00\n"
+"POT-Creation-Date: 2026-12-30T22:31:56+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: imagina-woo-quotes\n"
@@ -129,7 +129,7 @@ msgstr ""
 #: includes/admin/class-iwq-admin.php:242
 #: includes/admin/class-iwq-order-metabox.php:47
 #: includes/class-iwq-blocks.php:85
-#: includes/class-iwq-shortcodes.php:64
+#: includes/class-iwq-shortcodes.php:72
 #: templates/admin/dashboard.php:151
 #: templates/admin/preview.php:47
 #: templates/emails/parts/summary.php:14
@@ -381,39 +381,39 @@ msgstr ""
 msgid "Cliente de ejemplo"
 msgstr ""
 
-#: includes/admin/class-iwq-settings-fields.php:145
+#: includes/admin/class-iwq-settings-fields.php:146
 msgid "— Ninguna —"
 msgstr ""
 
-#: includes/admin/class-iwq-settings-fields.php:154
+#: includes/admin/class-iwq-settings-fields.php:155
 msgid "— Diseño por defecto —"
 msgstr ""
 
-#: includes/admin/class-iwq-settings-fields.php:161
+#: includes/admin/class-iwq-settings-fields.php:162
 msgid "Gestionar plantillas"
 msgstr ""
 
-#: includes/admin/class-iwq-settings-fields.php:236
+#: includes/admin/class-iwq-settings-fields.php:237
 msgid "Visitantes sin cuenta"
 msgstr ""
 
-#: includes/admin/class-iwq-settings-fields.php:245
+#: includes/admin/class-iwq-settings-fields.php:246
 msgid "Todos los usuarios"
 msgstr ""
 
-#: includes/admin/class-iwq-settings-fields.php:286
+#: includes/admin/class-iwq-settings-fields.php:287
 msgid "Ninguna"
 msgstr ""
 
-#: includes/admin/class-iwq-settings-fields.php:314
+#: includes/admin/class-iwq-settings-fields.php:315
 msgid "Busca productos…"
 msgstr ""
 
-#: includes/admin/class-iwq-settings-fields.php:348
+#: includes/admin/class-iwq-settings-fields.php:349
 msgid "Elegir imagen"
 msgstr ""
 
-#: includes/admin/class-iwq-settings-fields.php:350
+#: includes/admin/class-iwq-settings-fields.php:351
 #: templates/quote/quote-table.php:43
 msgid "Quitar"
 msgstr ""
@@ -1614,12 +1614,12 @@ msgstr ""
 msgid "(%d productos)"
 msgstr ""
 
-#: includes/class-iwq-frontend.php:133
+#: includes/class-iwq-frontend.php:138
 msgid "Ese enlace ya no es válido. Inténtalo de nuevo."
 msgstr ""
 
 #. translators: %s: número de productos.
-#: includes/class-iwq-frontend.php:168
+#: includes/class-iwq-frontend.php:173
 #, php-format
 msgid "Hemos añadido %s producto a tu solicitud de presupuesto."
 msgid_plural "Hemos añadido %s productos a tu solicitud de presupuesto."
@@ -1627,14 +1627,14 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: número de productos.
-#: includes/class-iwq-frontend.php:184
+#: includes/class-iwq-frontend.php:189
 #, php-format
 msgid "%s producto no admite presupuesto y se ha quedado en el carrito."
 msgid_plural "%s productos no admiten presupuesto y se han quedado en el carrito."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-iwq-frontend.php:468
+#: includes/class-iwq-frontend.php:473
 #: includes/class-iwq-install.php:101
 msgid "Precio bajo consulta"
 msgstr ""
@@ -1676,7 +1676,7 @@ msgid "Enviar solicitud"
 msgstr ""
 
 #: includes/class-iwq-install.php:125
-#: includes/class-iwq-request-handler.php:92
+#: includes/class-iwq-request-handler.php:95
 msgid "¡Gracias! Hemos recibido tu solicitud y te responderemos en breve."
 msgstr ""
 
@@ -1813,74 +1813,97 @@ msgstr ""
 msgid "El cliente envió una contraoferta de %s."
 msgstr ""
 
-#: includes/class-iwq-request-handler.php:51
+#: includes/class-iwq-request-handler.php:54
 #: templates/quote/drawer-content.php:14
 #: templates/quote/drawer.php:47
 msgid "Tu lista de presupuesto está vacía."
 msgstr ""
 
-#: includes/class-iwq-request-handler.php:55
+#: includes/class-iwq-request-handler.php:58
 msgid "Has enviado varias solicitudes seguidas. Espera unos minutos antes de volver a intentarlo."
 msgstr ""
 
-#: includes/class-iwq-request-handler.php:71
+#: includes/class-iwq-request-handler.php:74
 msgid "Revisa los campos marcados."
 msgstr ""
 
-#: includes/class-iwq-request-handler.php:273
+#: includes/class-iwq-request-handler.php:276
 msgid "Solicitud de presupuesto recibida."
 msgstr ""
 
-#: includes/class-iwq-request-handler.php:295
+#: includes/class-iwq-request-handler.php:298
 msgid "No pudimos registrar tu solicitud. Inténtalo de nuevo en unos minutos."
 msgstr ""
 
-#: includes/class-iwq-request-handler.php:470
+#: includes/class-iwq-request-handler.php:473
 msgid "Ese enlace no es válido o ha caducado."
 msgstr ""
 
-#: includes/class-iwq-request-handler.php:484
+#: includes/class-iwq-request-handler.php:487
 msgid "Este presupuesto ha vencido. Escríbenos si quieres que lo actualicemos."
 msgstr ""
 
-#: includes/class-iwq-request-handler.php:485
-#: includes/class-iwq-request-handler.php:667
+#: includes/class-iwq-request-handler.php:488
+#: includes/class-iwq-request-handler.php:670
 msgid "Este presupuesto ya no admite cambios."
 msgstr ""
 
-#: includes/class-iwq-request-handler.php:506
+#: includes/class-iwq-request-handler.php:509
 msgid "Hemos registrado tu respuesta. Gracias por avisarnos."
 msgstr ""
 
-#: includes/class-iwq-request-handler.php:612
+#: includes/class-iwq-request-handler.php:615
 msgid "Has aceptado el presupuesto. ¡Gracias!"
 msgstr ""
 
-#: includes/class-iwq-request-handler.php:653
+#: includes/class-iwq-request-handler.php:656
 msgid "No tienes permiso sobre este presupuesto."
 msgstr ""
 
-#: includes/class-iwq-request-handler.php:659
+#: includes/class-iwq-request-handler.php:662
 msgid "Escribe un mensaje o propón un importe."
 msgstr ""
 
-#: includes/class-iwq-request-handler.php:672
+#: includes/class-iwq-request-handler.php:675
 msgid "Mensaje enviado. Te responderemos en breve."
 msgstr ""
 
-#: includes/class-iwq-session.php:203
+#: includes/class-iwq-safe-mode.php:79
+msgid "En este momento no recibimos solicitudes de presupuesto por esta página. Escríbenos y te ayudamos."
+msgstr ""
+
+#: includes/class-iwq-safe-mode.php:86
+#: templates/myaccount/quotes.php:20
+#: templates/quote/drawer.php:49
+#: templates/quote/quote-page.php:36
+msgid "Ver el catálogo"
+msgstr ""
+
+#: includes/class-iwq-safe-mode.php:105
+msgid "Imagina Quotes está en modo seguro porque su licencia no está activa."
+msgstr ""
+
+#: includes/class-iwq-safe-mode.php:106
+msgid "No aparecen los botones para pedir presupuesto ni llegan solicitudes nuevas. Al activar la licencia vuelve todo, con tus ajustes como los dejaste."
+msgstr ""
+
+#: includes/class-iwq-safe-mode.php:107
+msgid "Mientras tanto, los precios que ocultaste siguen ocultos y tus clientes pueden abrir, aceptar y pagar los presupuestos que ya les enviaste."
+msgstr ""
+
+#: includes/class-iwq-session.php:208
 msgid "Ese producto no existe."
 msgstr ""
 
-#: includes/class-iwq-session.php:209
+#: includes/class-iwq-session.php:214
 msgid "Elige las opciones del producto antes de pedir presupuesto."
 msgstr ""
 
-#: includes/class-iwq-session.php:213
+#: includes/class-iwq-session.php:218
 msgid "Ese producto no admite solicitud de presupuesto."
 msgstr ""
 
-#: includes/class-iwq-session.php:457
+#: includes/class-iwq-session.php:462
 msgid "La sesión caducó. Recarga la página e inténtalo de nuevo."
 msgstr ""
 
@@ -1925,11 +1948,11 @@ msgstr ""
 msgid "El archivo solicitado no existe."
 msgstr ""
 
-#: includes/class-iwq.php:142
+#: includes/class-iwq.php:168
 msgid "IWQ es un singleton y no debe clonarse."
 msgstr ""
 
-#: includes/class-iwq.php:151
+#: includes/class-iwq.php:177
 msgid "IWQ es un singleton y no debe deserializarse."
 msgstr ""
 
@@ -2512,45 +2535,45 @@ msgstr ""
 msgid "Dirección de la tienda"
 msgstr ""
 
-#: includes/pdf/class-iwq-pdf-template-cpt.php:42
+#: includes/pdf/class-iwq-pdf-template-cpt.php:48
 #: templates/admin/dashboard.php:103
 msgid "Plantillas de PDF"
 msgstr ""
 
-#: includes/pdf/class-iwq-pdf-template-cpt.php:43
+#: includes/pdf/class-iwq-pdf-template-cpt.php:49
 #: templates/admin/order-metabox.php:193
 msgid "Plantilla de PDF"
 msgstr ""
 
-#: includes/pdf/class-iwq-pdf-template-cpt.php:44
+#: includes/pdf/class-iwq-pdf-template-cpt.php:50
 msgid "Añadir plantilla"
 msgstr ""
 
-#: includes/pdf/class-iwq-pdf-template-cpt.php:45
+#: includes/pdf/class-iwq-pdf-template-cpt.php:51
 msgid "Editar plantilla"
 msgstr ""
 
-#: includes/pdf/class-iwq-pdf-template-cpt.php:46
+#: includes/pdf/class-iwq-pdf-template-cpt.php:52
 msgid "Nueva plantilla"
 msgstr ""
 
-#: includes/pdf/class-iwq-pdf-template-cpt.php:47
+#: includes/pdf/class-iwq-pdf-template-cpt.php:53
 msgid "Buscar plantillas"
 msgstr ""
 
-#: includes/pdf/class-iwq-pdf-template-cpt.php:48
+#: includes/pdf/class-iwq-pdf-template-cpt.php:54
 msgid "No hay plantillas todavía."
 msgstr ""
 
-#: includes/pdf/class-iwq-pdf-template-cpt.php:245
+#: includes/pdf/class-iwq-pdf-template-cpt.php:251
 msgid "Plantilla de presupuesto"
 msgstr ""
 
-#: includes/pdf/class-iwq-pdf-template-cpt.php:266
+#: includes/pdf/class-iwq-pdf-template-cpt.php:272
 msgid "Presupuesto {order_number}"
 msgstr ""
 
-#: includes/pdf/class-iwq-pdf-template-cpt.php:276
+#: includes/pdf/class-iwq-pdf-template-cpt.php:282
 msgid "Gracias por confiar en {site_title}."
 msgstr ""
 
@@ -3357,12 +3380,6 @@ msgstr ""
 
 #: templates/myaccount/quotes.php:17
 msgid "Todavía no has solicitado ningún presupuesto."
-msgstr ""
-
-#: templates/myaccount/quotes.php:20
-#: templates/quote/drawer.php:49
-#: templates/quote/quote-page.php:36
-msgid "Ver el catálogo"
 msgstr ""
 
 #: templates/myaccount/quotes.php:34

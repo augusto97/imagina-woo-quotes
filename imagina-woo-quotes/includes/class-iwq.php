@@ -29,6 +29,20 @@ final class IWQ {
 	private $modules = array();
 
 	/**
+	 * Arranca el plugin completo si WooCommerce está presente.
+	 *
+	 * @return void
+	 */
+	public static function start() {
+		if ( ! class_exists( 'WooCommerce' ) ) {
+			add_action( 'admin_notices', 'iwq_missing_woocommerce_notice' );
+			return;
+		}
+
+		self::instance();
+	}
+
+	/**
 	 * Devuelve la instancia única.
 	 *
 	 * @return IWQ
@@ -50,7 +64,10 @@ final class IWQ {
 		$this->init_modules();
 
 		add_action( 'init', array( $this, 'load_textdomain' ) );
-		add_action( 'init', array( 'IWQ_Install', 'maybe_update' ), 20 );
+
+		if ( ! IWQ_Safe_Mode::is_on() ) {
+			add_action( 'init', array( 'IWQ_Install', 'maybe_update' ), 20 );
+		}
 
 		/**
 		 * Se dispara cuando el plugin terminó de cargar sus módulos.
@@ -77,6 +94,9 @@ final class IWQ {
 	/**
 	 * Instancia los módulos según el contexto.
 	 *
+	 * En modo seguro solo arrancan los que cuidan de lo que ya existe: precios
+	 * ocultos, presupuestos enviados, su página, su PDF y su pago.
+	 *
 	 * @return void
 	 */
 	private function init_modules() {
@@ -89,10 +109,8 @@ final class IWQ {
 		$this->modules['emails']     = new IWQ_Emails();
 		$this->modules['pdf_cpt']    = new IWQ_PDF_Template_CPT();
 		$this->modules['pdf']        = new IWQ_PDF();
-		$this->modules['cron']       = new IWQ_Cron();
 		$this->modules['shortcodes'] = new IWQ_Shortcodes();
 		$this->modules['my_account'] = new IWQ_My_Account();
-		$this->modules['gateway']    = new IWQ_Gateway_Loader();
 		$this->modules['blocks']     = new IWQ_Blocks();
 		$this->modules['privacy']    = new IWQ_Privacy();
 
@@ -102,6 +120,14 @@ final class IWQ {
 			$this->modules['assets']   = new IWQ_Assets();
 			$this->modules['prices']   = new IWQ_Hidden_Prices();
 		}
+
+		if ( IWQ_Safe_Mode::is_on() ) {
+			$this->modules['safe_mode'] = new IWQ_Safe_Mode();
+			return;
+		}
+
+		$this->modules['cron']    = new IWQ_Cron();
+		$this->modules['gateway'] = new IWQ_Gateway_Loader();
 
 		// Solo admin.
 		if ( is_admin() ) {

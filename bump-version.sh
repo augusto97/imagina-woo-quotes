@@ -17,7 +17,7 @@ MAIN="$ROOT/imagina-woo-quotes/imagina-woo-quotes.php"
 CURRENT="$(grep -m1 "^ \* Version:" "$MAIN" | awk '{print $3}')"
 
 sed -i "s/^ \* Version: .*/ * Version:     $VERSION/" "$MAIN"
-sed -i "s/define( 'IWQ_VERSION', '[^']*' );/define( 'IWQ_VERSION', '$VERSION' );/" "$MAIN"
+sed -i "s/define( 'IWQ_VERSION', '[^']*' );/define( 'IWQ_VERSION', '$VERSION' );/" "$ROOT/imagina-woo-quotes/includes/iwq-bootstrap.php"
 
 TODAY="$(date +%Y-%m-%d)"
 python3 - "$ROOT/CHANGELOG.md" "$VERSION" "$TODAY" "$CURRENT" <<'PY'

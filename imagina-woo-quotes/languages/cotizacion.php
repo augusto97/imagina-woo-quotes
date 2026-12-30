@@ -223,4 +223,7 @@ return array(
 	// Nombre del archivo PDF.
 	'presupuesto-{order_number}' => 'cotizacion-{order_number}',
 	'Solicitado el %1$s. Estado: %2$s.' => 'Solicitada el %1$s. Estado: %2$s.',
+	'En este momento no recibimos solicitudes de presupuesto por esta página. Escríbenos y te ayudamos.' => 'En este momento no recibimos solicitudes de cotización por esta página. Escríbenos y te ayudamos.',
+	'No aparecen los botones para pedir presupuesto ni llegan solicitudes nuevas. Al activar la licencia vuelve todo, con tus ajustes como los dejaste.' => 'No aparecen los botones para pedir cotización ni llegan solicitudes nuevas. Al activar la licencia vuelve todo, con tus ajustes como los dejaste.',
+	'Mientras tanto, los precios que ocultaste siguen ocultos y tus clientes pueden abrir, aceptar y pagar los presupuestos que ya les enviaste.' => 'Mientras tanto, los precios que ocultaste siguen ocultos y tus clientes pueden abrir, aceptar y pagar las cotizaciones que ya les enviaste.',
 );

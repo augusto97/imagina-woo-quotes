@@ -35,6 +35,16 @@ class IWQ_Session {
 	 * Constructor.
 	 */
 	public function __construct() {
+		// Con caché de página el HTML puede llevar un nonce ya caducado: el
+		// front pide uno nuevo por aquí (petición que nunca se cachea) y
+		// repite la acción, en vez de decirle al cliente que recargue.
+		add_action( 'wc_ajax_iwq_nonce', array( $this, 'ajax_nonce' ) );
+
+		// En modo seguro la lista no se usa.
+		if ( IWQ_Safe_Mode::is_on() ) {
+			return;
+		}
+
 		// Endpoints AJAX ligeros de WooCommerce (`?wc-ajax=...`): no cargan
 		// admin-ajax.php ni el admin, así que responden mucho más rápido. Un
 		// solo hook por acción atiende a usuarios registrados y anónimos.
@@ -43,11 +53,6 @@ class IWQ_Session {
 		add_action( 'wc_ajax_iwq_update_item', array( $this, 'ajax_update_item' ) );
 		add_action( 'wc_ajax_iwq_get_list', array( $this, 'ajax_get_list' ) );
 		add_action( 'wc_ajax_iwq_clear_list', array( $this, 'ajax_clear_list' ) );
-
-		// Con caché de página el HTML puede llevar un nonce ya caducado: el
-		// front pide uno nuevo por aquí (petición que nunca se cachea) y
-		// repite la acción, en vez de decirle al cliente que recargue.
-		add_action( 'wc_ajax_iwq_nonce', array( $this, 'ajax_nonce' ) );
 
 		// Al iniciar sesión, fusionamos la lista de invitado con la guardada.
 		add_action( 'wp_login', array( $this, 'merge_on_login' ), 10, 2 );

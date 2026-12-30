@@ -25,7 +25,10 @@ class IWQ_Request_Handler {
 	 * Constructor.
 	 */
 	public function __construct() {
-		add_action( 'wc_ajax_iwq_submit_request', array( $this, 'ajax_submit' ) );
+		if ( ! IWQ_Safe_Mode::is_on() ) {
+			add_action( 'wc_ajax_iwq_submit_request', array( $this, 'ajax_submit' ) );
+		}
+
 		add_action( 'wc_ajax_iwq_counter_offer', array( $this, 'ajax_counter_offer' ) );
 
 		// Repesca del aviso de una solicitud, por si el envío se cortó.

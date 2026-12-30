@@ -145,8 +145,8 @@ correos no se envían: quedan en `wp-content/mail.jsonl`.
 
 ## Instalación
 
-Probado en WordPress 6.9.7 con WooCommerce 10.9.0 sobre PHP 8.4, en un tema de
-bloques (Twenty Twenty-Five).
+Probado en WordPress 6.9.7 con WooCommerce 10.9.0 y en WordPress 7.2 con
+WooCommerce 11.4.2, sobre PHP 8.3 y 8.4.
 
 ```bash
 git clone https://github.com/augusto97/imagina-woo-quotes.git
@@ -218,6 +218,7 @@ extensión. Los más útiles:
 | `iwq_customer_message_received` / `iwq_admin_reply_added` | Reaccionar a los mensajes de la conversación |
 | `iwq_pdf_html` | Modificar el HTML del PDF antes de renderizarlo |
 | `iwq_enqueue_assets` | Forzar la carga de assets en una página concreta |
+| `iwq_safe_mode_message` | Cambiar el texto de la página de solicitud en modo seguro |
 
 ## Estructura
 
@@ -225,7 +226,9 @@ extensión. Los más útiles:
 imagina-woo-quotes/
 ├── imagina-woo-quotes.php     Archivo principal
 ├── includes/
+│   ├── iwq-bootstrap.php      Lo que se carga siempre, también en modo seguro
 │   ├── class-iwq.php          Contenedor y arranque de módulos
+│   ├── class-iwq-safe-mode.php  Qué sigue en pie sin licencia activa
 │   ├── class-iwq-quote.php    Máquina de estados del presupuesto
 │   ├── class-iwq-session.php  Lista del visitante
 │   ├── admin/                 Ajustes, estadísticas, paneles

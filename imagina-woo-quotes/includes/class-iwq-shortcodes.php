@@ -42,6 +42,10 @@ class IWQ_Shortcodes {
 			return $public_view;
 		}
 
+		if ( IWQ_Safe_Mode::is_on() ) {
+			return IWQ_Safe_Mode::get_page_html();
+		}
+
 		return iwq_get_template(
 			'quote/quote-page.php',
 			array(
@@ -59,6 +63,10 @@ class IWQ_Shortcodes {
 	 * @return string
 	 */
 	public function quote_count( $atts ) {
+		if ( IWQ_Safe_Mode::is_on() ) {
+			return '';
+		}
+
 		$atts = shortcode_atts(
 			array(
 				'label' => __( 'Presupuesto', 'imagina-woo-quotes' ),
@@ -92,6 +100,10 @@ class IWQ_Shortcodes {
 	 * @return string
 	 */
 	public function quote_button( $atts ) {
+		if ( IWQ_Safe_Mode::is_on() ) {
+			return '';
+		}
+
 		$atts = shortcode_atts( array( 'id' => 0 ), $atts, 'iwq_quote_button' );
 
 		$product_id = absint( $atts['id'] );

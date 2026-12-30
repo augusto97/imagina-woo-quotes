@@ -31,3 +31,15 @@ add_filter(
 	10,
 	3
 );
+
+// Modo seguro para una sola visita: con esta cookie no se engancha el arranque
+// completo, igual que en una copia cuya licencia no está activa.
+add_action(
+	'plugins_loaded',
+	static function () {
+		if ( isset( $_COOKIE['iwq_sin_licencia'] ) ) {
+			remove_action( 'plugins_loaded', array( 'IWQ', 'start' ), 20 );
+		}
+	},
+	1
+);

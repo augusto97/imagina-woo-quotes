@@ -183,6 +183,11 @@ class IWQ_Assets {
 			return true;
 		}
 
+		// Sin botones, la tienda no los necesita.
+		if ( IWQ_Safe_Mode::is_on() ) {
+			return false;
+		}
+
 		// El pago queda fuera: ahí no hay nada que presupuestar, y cada archivo
 		// de menos cuenta. Si el menú lleva el contador, se carga al pintarlo.
 		$is_woo_page = is_woocommerce() || is_cart() || is_account_page() || $this->content_has_products();

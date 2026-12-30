@@ -13,13 +13,20 @@ SRC="$ROOT/$SLUG"
 OUT="$ROOT/build"
 
 VERSION="$(grep -m1 "^ \* Version:" "$SRC/$SLUG.php" | awk '{print $3}')"
-CONSTANT="$(grep -oP "define\( 'IWQ_VERSION', '\K[^']+" "$SRC/$SLUG.php")"
+CONSTANT="$(grep -oP "define\( 'IWQ_VERSION', '\K[^']+" "$SRC/includes/iwq-bootstrap.php")"
 
 # La cabecera y la constante deben coincidir: la primera la lee WordPress,
 # la segunda versiona los assets. Si divergen, la caché del navegador sirve
 # CSS y JS viejos con PHP nuevo.
 if [[ "$VERSION" != "$CONSTANT" ]]; then
 	echo "ERROR: la cabecera dice $VERSION pero IWQ_VERSION es $CONSTANT. Usa ./bump-version.sh" >&2
+	exit 1
+fi
+
+# El arranque básico va en la misma instrucción que ABSPATH: si alguien la
+# parte en dos, una copia con licencia se queda sin modo seguro.
+if ! grep -q "^defined( 'ABSPATH' ) || exit and require_once __DIR__ . '/includes/iwq-bootstrap.php';$" "$SRC/$SLUG.php"; then
+	echo "ERROR: falta el arranque básico en la línea de ABSPATH de $SLUG.php" >&2
 	exit 1
 fi
 

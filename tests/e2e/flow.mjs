@@ -23,11 +23,13 @@ const only = process.env.ONLY ? process.env.ONLY.split( ',' ) : null;
 // PHP directo: arranca antes que WP-CLI y no bloquea a las pruebas que van en
 // paralelo.
 const run = promisify( execFile );
-const wp = async ( code ) => {
-	const script = `$_SERVER["HTTP_HOST"]="${ new URL( BASE ).host }"; require "${ SHOP }/wp-load.php"; $ids=get_option("iwq_test_ids"); $r=(function() use($ids){ ${ code } })(); echo "\n@@".wp_json_encode($r);`;
+const wp = async ( code, before = '' ) => {
+	const script = `${ before } $_SERVER["HTTP_HOST"]="${ new URL( BASE ).host }"; require "${ SHOP }/wp-load.php"; $ids=get_option("iwq_test_ids"); $r=(function() use($ids){ ${ code } })(); echo "\n@@".wp_json_encode($r);`;
 	const { stdout } = await run( 'php', [ '-d', 'memory_limit=512M', '-d', 'display_errors=0', '-r', script ], { cwd: SHOP, maxBuffer: 1e8 } );
 	return JSON.parse( stdout.slice( stdout.lastIndexOf( '@@' ) + 2 ) );
 };
+// Lo mismo, con el plugin en modo seguro.
+const safeWp = ( code ) => wp( code, '$_COOKIE["iwq_sin_licencia"]="1";' );
 const mails = () => fs.existsSync( MAIL ) ? fs.readFileSync( MAIL, 'utf8' ).trim().split( '\n' ).filter( Boolean ).map( ( l ) => JSON.parse( l ) ) : [];
 
 // Cada grupo mira solo los correos que salen desde que abre su buzón y que
@@ -153,6 +155,9 @@ const groups = {
 		const one = await ( await fetch( `${ BASE }/?rest_route=/wc/store/v1/products/${ ids.lamp }` ) ).json();
 		const all = await ( await fetch( `${ BASE }/?rest_route=/wc/store/v1/products&per_page=50` ) ).json();
 		check( 'precio oculto: la API de la tienda no lo da', one.prices?.price === '' && ! /9876|8765/.test( JSON.stringify( all ) ), JSON.stringify( one.prices ) );
+		const tags = await wp( `$go = function( $id ) { query_posts( array( "post_type" => "product", "p" => $id ) ); $GLOBALS["wp_the_query"] = $GLOBALS["wp_query"]; $offer = array( "p" => array( "@type" => "Product", "offers" => array( "price" => 1 ), "hasVariant" => array( array( "offers" => array( "price" => 1 ) ) ) ) ); return array( array_merge( ...apply_filters( "woocommerce_open_graph_tags", array( array( "og:title" => "x" ), array( "product:price:amount" => "1" ), array( "og:price:standard_amount" => "1" ), array( "product:sale_price_dates:start" => "1" ) ), wc_get_product( $id ) ) ), apply_filters( "rank_math/json_ld", $offer ), apply_filters( "rank_math/opengraph/facebook/product_price_amount", "1" ), apply_filters( "rank_math/opengraph/slack_enhanced_data", array( "Price" => "1", "Availability" => "2" ) ) ); }; return array( $go( $ids["lamp"] ), $go( $ids["chair"] ) );` );
+		check( 'precio oculto: ni en las etiquetas para redes ni en las de Rank Math', JSON.stringify( tags[ 0 ] ) === '[{"og:title":"x"},{"p":{"@type":"Product","hasVariant":[[]]}},"",{"Availability":"2"}]', JSON.stringify( tags[ 0 ] ) );
+		check( 'los demás precios siguen en esas etiquetas', JSON.stringify( tags[ 1 ] ).split( '"1"' ).length === 6 && !! tags[ 1 ][ 1 ].p.offers, JSON.stringify( tags[ 1 ] ) );
 		check( 'los demás precios siguen en la API', all.find( ( x ) => x.id === ids.chair )?.prices?.price === '12000', JSON.stringify( all.find( ( x ) => x.id === ids.chair )?.prices ) );
 	},
 
@@ -393,6 +398,92 @@ const groups = {
 		check( 'tras el pago la caja no ofrece editar ni reenviar', await a.evaluate( () => !! document.querySelector( '#iwq-quote' ) && ! document.querySelector( '#iwq_expiry_date' ) && ! document.querySelector( '[data-iwq-action]' ) && ! document.querySelector( 'option[value="iwq_send_quote"]' ) ) );
 	},
 
+	// Sin licencia activa. Con SIN_LICENCIA=1 se prueba una copia protegida de
+	// verdad; si no, la cookie de la tienda de pruebas quita el arranque.
+	async seguro() {
+		const real = !! process.env.SIN_LICENCIA;
+		const cookie = { name: 'iwq_sin_licencia', value: '1', url: BASE };
+		const visit = async ( login ) => { const p = await session( login ); await p.context().addCookies( [ cookie ] ); return p; };
+		const text = ( p, css = 'body' ) => p.evaluate( ( q ) => document.querySelector( q )?.innerText || '', css );
+		const q = await safeWp( `${ QUOTE } $r = array( "on" => IWQ_Safe_Mode::is_on() ); foreach ( array( "a", "b", "c" ) as $k ) { $o = $make( true, "seguro-$k@example.com" ); $x = new IWQ_Quote( $o ); $r[ $k ] = array( "id" => $o->get_id(), "view" => $x->get_public_url(), "accept" => $x->get_accept_url(), "reject" => $x->get_reject_url() ); } $o = $make( true ); $r["own"] = $o->get_id(); return $r;` );
+		check( 'modo seguro: arranca cuando el plugin completo no lo hace', q.on === true );
+
+		let p = await visit();
+		await p.goto( `${ BASE }/product/lampara-a-medida/` );
+		let html = await p.content();
+		check( 'modo seguro: el precio oculto sigue oculto', /Precio bajo consulta/.test( await text( p ) ) && ! /9[.,]?876/.test( html ), ( html.match( /.{60}9[.,]?876.{60}/s ) || [ '' ] )[ 0 ] );
+		check( 'modo seguro: no vuelve el botón de compra ni sale el de presupuesto', ! await p.$( '.single_add_to_cart_button' ) && ! await p.$( '.iwq-add-button' ) );
+		const table = await ( await p.request.get( `${ BASE }/product/armario-a-medida/` ) ).text();
+		const api = await ( await p.request.get( `${ BASE }/?rest_route=/wc/store/v1/products&per_page=50` ) ).text();
+		check( 'modo seguro: tampoco sale en las variaciones ni en la API', ! /8765/.test( table ) && ! /9876|8765/.test( api ) );
+		await p.goto( `${ BASE }/product/silla-de-roble/` );
+		check( 'modo seguro: lo que se vende con precio se sigue vendiendo', !! await p.$( '.single_add_to_cart_button' ) && /120/.test( await text( p ) ) && ! await p.$( '.iwq-add-button' ) && ! /iwq-frontend/.test( await p.content() ) );
+		await p.goto( `${ BASE }/shop/` );
+		check( 'modo seguro: el catálogo no ofrece presupuestos', ! await p.$( '.iwq-add-button' ) );
+
+		await p.goto( `${ BASE }/solicitar-presupuesto/` );
+		html = await text( p );
+		check( 'modo seguro: la página de solicitud lo explica', /no recibimos solicitudes de presupuesto/.test( html ) && ! /\[iwq_/.test( html ) && ! await p.$( '.iwq-request-form' ), html.slice( 0, 200 ) );
+		const count = () => safeWp( 'return count( wc_get_orders( array( "limit" => -1, "return" => "ids", "billing_email" => "colado@example.com" ) ) );' );
+		const nonce = ( await ( await p.request.get( `${ BASE }/?wc-ajax=iwq_nonce` ) ).json() ).data?.nonce;
+		const post = ( action, form ) => p.request.post( `${ BASE }/?wc-ajax=${ action }`, { form: { nonce, ...form } } ).then( ( r ) => r.text() );
+		const sent = [ await post( 'iwq_add_item', { product_id: ( await wp( 'return $ids["chair"];' ) ) } ), await post( 'iwq_submit_request', { 'iwq_field[first_name]': 'X', 'iwq_field[email]': 'colado@example.com' } ) ];
+		check( 'modo seguro: no entran solicitudes nuevas ni a mano', !! nonce && ! sent.some( ( r ) => /success/.test( r ) ) && await count() === 0, sent.join( ' | ' ).slice( 0, 300 ) );
+
+		// Lo ya enviado: verlo, su PDF, preguntar, aceptar y pagar sin cuenta.
+		let box = mailbox( new RegExp( `[^0-9]${ q.a.id }[^0-9]` ) );
+		await p.goto( q.a.view );
+		check( 'modo seguro: el enlace privado abre el presupuesto', /240/.test( await text( p, '.iwq-respond' ) ) && !! await p.$( '.iwq-quote-actions' ) );
+		const pdf = await p.request.get( await p.getAttribute( 'a[href*="iwq_pdf"]', 'href' ) );
+		check( 'modo seguro: el PDF se descarga', pdf.status() === 200 && ( await pdf.body() ).subarray( 0, 4 ).toString() === '%PDF', String( pdf.status() ) );
+		await p.click( '.iwq-counter-offer summary' );
+		await p.fill( '#iwq-offer-message', '¿Sigue en pie?' );
+		await p.click( '.iwq-counter-offer-form [type="submit"]' );
+		await p.waitForSelector( '.iwq-success' );
+		check( 'modo seguro: el cliente puede preguntar y la tienda se entera', box().some( ( m ) => m.admin && m.message.includes( '¿Sigue en pie?' ) ), brief( box() ) );
+		await p.goto( q.a.accept );
+		await Promise.all( [ p.waitForNavigation(), p.click( '.iwq-respond button[type="submit"]' ) ] );
+		check( 'modo seguro: acepta y pasa a pagar', await status( q.a.id ) === 'iwq-accepted' && p.url().includes( 'order-pay' ) && !! await p.$( '#place_order' ), `${ await status( q.a.id ) } ${ p.url() }` );
+		check( 'modo seguro: la tienda se entera de que aceptó', box().filter( ( m ) => m.admin && ! m.message.includes( '¿Sigue en pie?' ) ).length === 1, brief( box() ) );
+		box = mailbox( new RegExp( `[^0-9]${ q.a.id }[^0-9]` ) );
+		await p.click( 'label[for="payment_method_cod"]' );
+		await Promise.all( [ p.waitForURL( '**/order-received/**' ), p.click( '#place_order' ) ] );
+		check( 'modo seguro: el pago lo convierte en pedido y salen sus correos', await status( q.a.id ) === 'processing' && box().filter( ( m ) => m.admin ).length === 1 && box().filter( ( m ) => ! m.admin ).length === 1, `${ await status( q.a.id ) } ${ brief( box() ) }` );
+		await p.goto( q.b.reject );
+		await p.fill( '.iwq-respond textarea', 'Ya lo compré' );
+		await Promise.all( [ p.waitForNavigation(), p.click( '.iwq-respond button[type="submit"]' ) ] );
+		check( 'modo seguro: también puede rechazarlo', await status( q.b.id ) === 'iwq-rejected', await status( q.b.id ) );
+		await p.goto( q.c.view.replace( /iwq_token=./, 'iwq_token=x' ) );
+		html = await text( p );
+		check( 'modo seguro: un enlace manipulado avisa y no enseña nada', ! await p.$( '.iwq-respond' ) && /no es válido/.test( html ) && /no recibimos solicitudes/.test( html ), html.slice( 0, 200 ) );
+
+		p = await visit( 'cliente' );
+		await p.goto( `${ BASE }/my-account/presupuestos/` );
+		check( 'modo seguro: el cliente ve los suyos en su cuenta', ( await text( p ) ).includes( String( q.own ) ), p.url() );
+
+		const inside = await safeWp( `do_action( "before_woocommerce_init" ); $c = Automattic\\WooCommerce\\Utilities\\FeaturesUtil::get_compatible_features_for_plugin( "imagina-woo-quotes/imagina-woo-quotes.php" ); return array( in_array( "custom_order_tables", $c["compatible"], true ), in_array( "iwq-accepted", apply_filters( "woocommerce_analytics_excluded_order_statuses", array() ), true ), has_action( "iwq_send_reminders" ), isset( WC()->payment_gateways()->payment_gateways()["iwq_quote"] ) );` );
+		check( 'modo seguro: compatible con HPOS y fuera de los informes de ventas', inside[ 0 ] && inside[ 1 ], JSON.stringify( inside ) );
+		check( 'modo seguro: sin recordatorios ni método de pago para pedir otro', ! inside[ 2 ] && ! inside[ 3 ], JSON.stringify( inside ) );
+
+		p = await visit( 'admin' );
+		await p.goto( await wp( `return admin_url( "${ SHOP.includes( 'cpt' ) || SHOP.includes( 'nueva2' ) ? 'edit.php?post_type=shop_order' : 'admin.php?page=wc-orders' }" );` ) );
+		html = await text( p );
+		check( 'modo seguro: la tienda ve sus presupuestos en Pedidos', html.includes( `#${ q.c.id } ` ) && /Presupuesto enviado/.test( html ) );
+		check( 'modo seguro: un aviso explica qué sigue y qué no', /modo seguro porque su licencia no está activa/.test( html ) && /siguen ocultos/.test( html ) );
+		check( 'modo seguro: no quedan menús que no llevan a nada', ! await p.$( '#adminmenu a[href*="iwq"]' ) );
+		await editOrder( p, q.c.id );
+		check( 'modo seguro: el presupuesto se abre en Pedidos', /Ana/.test( await text( p, '#woocommerce-order-data' ) ) && ! await p.$( '#iwq-quote' ) );
+		const mode = 'return get_post_meta( $ids["lamp"], "_iwq_mode", true );';
+		await p.goto( `${ BASE }/wp-admin/post.php?post=${ await wp( 'return $ids["lamp"];' ) }&action=edit` );
+		await Promise.all( [ p.waitForNavigation(), p.click( '#publish' ) ] );
+		check( 'modo seguro: guardar un producto no borra su ajuste', await wp( mode ) === 'only', await wp( mode ) );
+
+		if ( real ) { return; }
+		p = await session();
+		await p.goto( `${ BASE }/product/lampara-a-medida/` );
+		check( 'con la licencia activa vuelve todo', !! await p.$( '.iwq-add-button--single' ) );
+	},
+
 	// Lo que se comprueba sin navegador.
 	async datos() {
 		const day = await wp( `add_filter( "pre_option_timezone_string", fn() => "America/Bogota" ); $t = IWQ_Quote::end_of_day( "2031-05-20" ); $o = new WC_Order(); $q = new IWQ_Quote( $o ); $q->set_expiry_date( IWQ_Quote::end_of_day( "today" ) ); $today = $q->get_days_to_expiry(); $q->set_expiry_date( IWQ_Quote::end_of_day( "tomorrow" ) ); return array( gmdate( "c", $t ), wp_date( "Y-m-d", $t ), $today, $q->get_days_to_expiry(), $q->is_expired() );` );
@@ -544,7 +635,7 @@ const groups = {
 };
 
 // Los que cambian ajustes o borran pedidos van solos, al final.
-const together = [ [ 'valoracion' ], [ 'pago', 'envio' ], [ 'ficha', 'ocultos', 'datos' ], [ 'lista', 'solicitud' ], [ 'panel', 'publica', 'respuesta' ] ];
+const together = [ [ 'valoracion' ], [ 'pago', 'envio' ], [ 'ficha', 'ocultos', 'datos' ], [ 'lista', 'solicitud' ], [ 'seguro' ], [ 'panel', 'publica', 'respuesta' ] ];
 const alone = [ [ 'ajustes', 'palabra', 'tareas' ] ];
 const start = Date.now();
 fs.rmSync( MAIL, { force: true } );

@@ -6,6 +6,29 @@ Versionado [semántico](https://semver.org/lang/es/): MAYOR.MENOR.PARCHE.
 El zip instalable de la última versión está en la rama `release`, siempre
 con el nombre `imagina-woo-quotes.zip`.
 
+## [1.14.0] - 2026-12-30
+
+### Añadido
+- Modo seguro: si la licencia de la copia instalada no está activa, el plugin ya
+  no se apaga del todo. Los precios y botones de compra que la tienda ocultó
+  siguen ocultos, y lo que ya se envió sigue funcionando: su página privada, el
+  PDF, preguntar, aceptar, rechazar y pagar. Los presupuestos siguen en Pedidos,
+  en Mi cuenta y fuera de los informes de ventas. Se apagan los botones, la
+  lista, las solicitudes, los ajustes y los recordatorios, y un aviso en el
+  administrador lo explica. Al activar la licencia vuelve todo como estaba
+- Filtro `iwq_safe_mode_message`: cambia el texto que ve el visitante en la
+  página de solicitud en ese modo
+
+### Corregido
+- WooCommerce 11.4 empezó a escribir el precio en unas etiquetas de la ficha para
+  redes sociales, y ahí quedaba el de los productos con el precio oculto. Ya no
+  sale
+- Con el plugin Rank Math pasaba lo mismo en sus etiquetas, en la vista previa
+  del enlace y en los datos para Google. Tampoco sale ya
+
+### Cambiado
+- Probado con WordPress 7.2 y WooCommerce 11.4
+
 ## [1.13.1] - 2026-12-30
 
 ### Corregido
@@ -560,6 +583,7 @@ Primera versión.
 - WordPress 6.9.7, WooCommerce 10.9.0, PHP 8.4, tema Twenty Twenty-Five
 - 27 comprobaciones de navegador con Playwright sobre Chromium
 
+[1.14.0]: https://github.com/augusto97/imagina-woo-quotes/releases/tag/v1.14.0
 [1.13.1]: https://github.com/augusto97/imagina-woo-quotes/releases/tag/v1.13.1
 [1.13.0]: https://github.com/augusto97/imagina-woo-quotes/releases/tag/v1.13.0
 [1.12.0]: https://github.com/augusto97/imagina-woo-quotes/releases/tag/v1.12.0

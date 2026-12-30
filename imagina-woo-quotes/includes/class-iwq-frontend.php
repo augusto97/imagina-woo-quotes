@@ -45,6 +45,20 @@ class IWQ_Frontend {
 	 * Constructor.
 	 */
 	public function __construct() {
+		// Ocultación de precio y botón de compra.
+		add_filter( 'woocommerce_get_price_html', array( $this, 'filter_price_html' ), 100, 2 );
+		add_filter( 'woocommerce_is_purchasable', array( $this, 'filter_is_purchasable' ), 100, 2 );
+		add_filter( 'woocommerce_variable_price_html', array( $this, 'filter_price_html' ), 100, 2 );
+
+		// La página de solicitud pinta la lista de cada visitante y el
+		// formulario: nunca debe servirse desde caché, como el carrito.
+		add_filter( 'wp_headers', array( $this, 'prevent_caching' ) );
+
+		// En modo seguro no se ofrece pedir nada nuevo.
+		if ( IWQ_Safe_Mode::is_on() ) {
+			return;
+		}
+
 		// Ficha de producto.
 		$position = iwq_get_option( 'button_position_single', 'after_add_to_cart' );
 		$hook     = 'before_add_to_cart' === $position
@@ -69,11 +83,6 @@ class IWQ_Frontend {
 		// añade a la salida del bloque de compra de cada producto.
 		add_filter( 'render_block_woocommerce/product-button', array( $this, 'append_to_product_button_block' ), 10, 2 );
 
-		// Ocultación de precio y botón de compra.
-		add_filter( 'woocommerce_get_price_html', array( $this, 'filter_price_html' ), 100, 2 );
-		add_filter( 'woocommerce_is_purchasable', array( $this, 'filter_is_purchasable' ), 100, 2 );
-		add_filter( 'woocommerce_variable_price_html', array( $this, 'filter_price_html' ), 100, 2 );
-
 		// Carrito: permite pasar el carrito entero a presupuesto. El hook cubre
 		// el carrito clásico; el filtro, el bloque Carrito de los temas de
 		// bloques, que no dispara ningún hook clásico.
@@ -85,10 +94,6 @@ class IWQ_Frontend {
 
 		// Paso del carrito completo a la lista de presupuesto.
 		add_action( 'template_redirect', array( $this, 'handle_cart_to_quote' ) );
-
-		// La página de solicitud pinta la lista de cada visitante y el
-		// formulario: nunca debe servirse desde caché, como el carrito.
-		add_filter( 'wp_headers', array( $this, 'prevent_caching' ) );
 	}
 
 	/**
