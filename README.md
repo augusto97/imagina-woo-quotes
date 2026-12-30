@@ -1,6 +1,6 @@
 # Manual de uso de Imagina Quotes
 
-**Corresponde a la versión 1.13.1 del plugin** · 2026-12-30
+**Corresponde a la versión 1.14.0 del plugin** · 2026-12-30
 
 Esta rama contiene únicamente el manual de uso, siempre en su última versión:
 

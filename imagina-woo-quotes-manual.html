@@ -443,7 +443,7 @@
 			<p class="lead">Solicitud de presupuestos para WooCommerce. Esta guía explica cómo funciona de principio a fin, qué ve el cliente y qué hace cada ajuste.</p>
 		</div>
 		<div class="masthead__meta">
-			<div>Versión del manual <b>1.13.1</b></div>
+			<div>Versión del manual <b>1.14.0</b></div>
 			<div>Requiere <b>WordPress 6.4</b> · <b>WooCommerce 8.0</b> · <b>PHP 8.1</b></div>
 			<div class="theme-switch" role="group" aria-label="Tema de la página">
 				<button type="button" data-mode="light" aria-pressed="false">Claro</button>
@@ -702,7 +702,7 @@
 		<h3>Dónde aparece el botón</h3>
 		<p>Ficha de producto (encima o debajo del botón de compra), catálogo y carrito. Al añadir puede abrirse el panel lateral o llevar directamente a la página de solicitud. Los textos del botón se cambian aquí.</p>
 		<h3>Ocultar precios y compra</h3>
-		<p>Puedes ocultar los precios a todos o solo a ciertos roles, sustituyéndolos por un texto como «Precio bajo consulta». También puedes quitar la compra: el producto deja de ser comprable de verdad, no solo se esconde el botón. El precio oculto tampoco sale en los datos para Google, en las variaciones ni en la API de la tienda. Un presupuesto de un producto con precio oculto no muestra importes al cliente hasta que tú se los envías.</p>
+		<p>Puedes ocultar los precios a todos o solo a ciertos roles, sustituyéndolos por un texto como «Precio bajo consulta». También puedes quitar la compra: el producto deja de ser comprable de verdad, no solo se esconde el botón. El precio oculto tampoco sale en el código de la página: ni en los datos para Google, ni en las etiquetas para redes sociales, ni en las variaciones, ni en la API de la tienda. Si usas Rank Math, tampoco en las suyas. Un presupuesto de un producto con precio oculto no muestra importes al cliente hasta que tú se los envías.</p>
 		<h3>Reglas</h3>
 		<p>En <span class="path">Presupuestos<span>›</span>Reglas</span> decides el alcance: todo el catálogo o solo lo que incluyas por categorías, etiquetas y productos, con exclusiones por los mismos criterios, condición de stock (solo agotados o solo con stock) y si entran los productos externos y agrupados. En <span class="path">General</span> limitas quién puede pedir presupuesto: visitantes sin cuenta y roles concretos.</p>
 		<h3>Por producto</h3>
@@ -861,7 +861,9 @@
 			<dt>Los presupuestos salen en Analytics como ventas</dt>
 			<dd>Desde la versión 1.11 quedan excluidos automáticamente, incluido el histórico. Solo cuentan al pagarse.</dd>
 			<dt>Aparece un aviso de incompatibilidad con características de WooCommerce</dt>
-			<dd>El plugin declara compatibilidad con HPOS, los bloques de carrito y finalizar compra y el editor de productos nuevo. Si otro plugin retrasa la carga de este hasta validar una licencia, WooCommerce no ve la declaración y muestra el aviso; desaparece cuando el plugin carga con normalidad.</dd>
+			<dd>El plugin declara compatibilidad con HPOS, los bloques de carrito y finalizar compra y el editor de productos nuevo. En versiones anteriores a la 1.14, el aviso salía si la licencia no estaba activa. Actualiza y desaparece.</dd>
+			<dt id="modo-seguro">¿Qué pasa si se vence la licencia?</dt>
+			<dd>El plugin entra en modo seguro y un aviso en el administrador lo explica. Los precios y botones de compra que ocultaste siguen ocultos. Tus clientes pueden abrir los presupuestos que ya les enviaste, descargar el PDF, escribirte, aceptarlos y pagarlos, y tú los sigues viendo en Pedidos. Lo que se apaga es lo nuevo: los botones para pedir presupuesto, las solicitudes, los ajustes, los recordatorios y las actualizaciones. Al activar la licencia vuelve todo, con tus ajustes como los dejaste.</dd>
 			<dt>La vista previa del PDF no se ve en Chrome</dt>
 			<dd>Actualiza a la versión 1.9.6 o superior: Chrome no muestra PDF dentro de marcos aislados y el visor se ajustó.</dd>
 			<dt>¿Puedo cambiar los textos que ve el cliente?</dt>
@@ -883,6 +885,9 @@ add_action( 'iwq_admin_reply_added',         function ( $order_id, $quote ) { /*
 // Cargar los assets del plugin también en la portada.
 add_filter( 'iwq_enqueue_assets', fn( $load ) => $load || is_front_page() );
 
+// Texto de la página de solicitud cuando la licencia no está activa.
+add_filter( 'iwq_safe_mode_message', fn() => 'Escríbenos a ventas@tutienda.com y te cotizamos.' );
+
 // Ajustar el CSS generado desde la pestaña Diseño.
 add_filter( 'iwq_design_css', fn( $css ) => $css . '.iwq-add-button{letter-spacing:.02em}' );</code></pre>
 		<p>Los presupuestos son objetos <code>IWQ_Quote</code> sobre un <code>WC_Order</code>: <code>send()</code>, <code>accept()</code>, <code>reject()</code>, <code>get_expiry_date()</code>, <code>get_public_url()</code>, <code>get_accept_url()</code>, <code>set_discount()</code> y <code>get_form_data()</code> cubren lo habitual. Las peticiones AJAX del front usan los endpoints <code>wc-ajax</code> de WooCommerce con nonce; los enlaces de ver, aceptar y rechazar van firmados y atados a la clave del pedido.</p>
@@ -890,7 +895,7 @@ add_filter( 'iwq_design_css', fn( $css ) => $css . '.iwq-add-button{letter-spaci
 	</main>
 </div>
 
-<footer class="colophon">Imagina Quotes · Manual actualizado para la versión 1.13.1. Las capturas proceden de una tienda de pruebas con WordPress en inglés; el plugin se muestra en español.</footer>
+<footer class="colophon">Imagina Quotes · Manual actualizado para la versión 1.14.0. Las capturas proceden de una tienda de pruebas con WordPress en inglés; el plugin se muestra en español.</footer>
 
 <script>
 (function () {
