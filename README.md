@@ -1,12 +1,12 @@
 # Imagina Quotes
 
-**Versión actual: 1.13.1** · 2026-12-30 · 4.7M
+**Versión actual: 1.14.0** · 2026-12-30 · 4.7M
 
 Esta rama contiene únicamente el zip instalable de la última versión, con
 nombre fijo, para que siempre sepas cuál descargar:
 
 - [`imagina-woo-quotes.zip`](imagina-woo-quotes.zip)
-- SHA-256: `2da163724b03d885dbad22f92428e0e9db4faa59b85df094fc86dd4c0b0f86bf`
+- SHA-256: `859af7f21b34d048a911418dd0eccf9038eb18141767cad6e2a5d26a0a1a062b`
 
 ## Instalación
 
