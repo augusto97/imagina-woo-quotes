@@ -34,7 +34,7 @@ foreach ( $tabs as $iwq_slug => $iwq_tab ) {
 	<div class="iwq-app__header">
 		<div class="iwq-app__brand">
 			<span class="iwq-app__mark" aria-hidden="true">IQ</span>
-			<span><?php esc_html_e( 'Presupuestos', 'imagina-woo-quotes' ); ?></span>
+			<span>Imagina Quotes</span>
 			<span class="iwq-app__version">v<?php echo esc_html( IWQ_VERSION ); ?></span>
 		</div>
 

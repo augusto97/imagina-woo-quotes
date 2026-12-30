@@ -12,7 +12,8 @@ defined( 'ABSPATH' ) || exit;
  */
 class IWQ_My_Account {
 
-	const ENDPOINT = 'presupuestos';
+	const ENDPOINT     = 'presupuestos';
+	const ENDPOINT_ALT = 'cotizaciones';
 
 	/**
 	 * Constructor.
@@ -39,6 +40,7 @@ class IWQ_My_Account {
 	 */
 	public function add_endpoint() {
 		add_rewrite_endpoint( self::ENDPOINT, EP_ROOT | EP_PAGES );
+		add_rewrite_endpoint( self::ENDPOINT_ALT, EP_ROOT | EP_PAGES, self::ENDPOINT );
 	}
 
 	/**

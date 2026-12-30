@@ -1,5 +1,5 @@
 /**
- * Imagina Woo Quotes — administración.
+ * Imagina Quotes — administración.
  *
  * Solo se carga en la página de ajustes del plugin.
  */

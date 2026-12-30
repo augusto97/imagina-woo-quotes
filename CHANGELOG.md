@@ -6,6 +6,25 @@ Versionado [semántico](https://semver.org/lang/es/): MAYOR.MENOR.PARCHE.
 El zip instalable de la última versión está en la rama `release`, siempre
 con el nombre `imagina-woo-quotes.zip`.
 
+## [1.13.0] - 2026-12-30
+
+### Añadido
+- Ajuste «Cómo se dice en tu tienda» (Presupuestos → General): elige entre
+  «presupuesto» y «cotización». Cambia el botón, la lista, la página del
+  cliente, Mi cuenta, los correos, el PDF, los estados del pedido y el panel,
+  con su género («Cotización aceptada»). Los textos que la tienda haya escrito
+  a su manera no se tocan
+- En una instalación nueva la palabra se elige por el país de la tienda:
+  «cotización» en Colombia, México, Perú, Chile, Ecuador, Bolivia, Centroamérica,
+  Puerto Rico y República Dominicana. Quien ya usaba el plugin sigue viendo
+  «presupuesto» hasta que lo cambie
+- Con «cotización», Mi cuenta usa la dirección `/cotizaciones/`. La anterior
+  sigue funcionando
+
+### Cambiado
+- El plugin se llama ahora «Imagina Quotes». La carpeta, los ajustes guardados,
+  las plantillas del tema y el dominio de traducción son los mismos
+
 ## [1.12.0] - 2026-12-23
 
 ### Añadido
@@ -530,6 +549,7 @@ Primera versión.
 - WordPress 6.9.7, WooCommerce 10.9.0, PHP 8.4, tema Twenty Twenty-Five
 - 27 comprobaciones de navegador con Playwright sobre Chromium
 
+[1.13.0]: https://github.com/augusto97/imagina-woo-quotes/releases/tag/v1.13.0
 [1.12.0]: https://github.com/augusto97/imagina-woo-quotes/releases/tag/v1.12.0
 [1.11.10]: https://github.com/augusto97/imagina-woo-quotes/releases/tag/v1.11.10
 [1.11.9]: https://github.com/augusto97/imagina-woo-quotes/releases/tag/v1.11.9

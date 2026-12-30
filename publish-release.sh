@@ -27,7 +27,7 @@ SHA="$(cut -d' ' -f1 "$TMP/imagina-woo-quotes.zip.sha256")"
 SIZE="$(du -h "$ZIP" | cut -f1)"
 
 cat > "$TMP/README.md" <<README
-# Imagina Woo Quotes
+# Imagina Quotes
 
 **Versión actual: $VERSION** · $(date +%Y-%m-%d) · $SIZE
 

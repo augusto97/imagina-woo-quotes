@@ -2,21 +2,21 @@
 # This file is distributed under the GPL-3.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Imagina Woo Quotes 1.12.0\n"
+"Project-Id-Version: Imagina Quotes 1.13.0\n"
 "Report-Msgid-Bugs-To: https://imaginawp.com/\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-23T20:47:36+00:00\n"
+"POT-Creation-Date: 2026-12-30T21:09:29+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: imagina-woo-quotes\n"
 
 #. Plugin Name of the plugin
 #: imagina-woo-quotes.php
-msgid "Imagina Woo Quotes"
+msgid "Imagina Quotes"
 msgstr ""
 
 #. Plugin URI of the plugin
@@ -41,7 +41,6 @@ msgstr ""
 #: includes/admin/class-iwq-exclusions-admin.php:51
 #: includes/admin/class-iwq-settings.php:90
 #: templates/admin/settings-page.php:32
-#: templates/admin/settings-page.php:37
 msgid "Presupuestos"
 msgstr ""
 
@@ -442,7 +441,7 @@ msgid "Cuántas solicitudes entran, cuántas se aceptan y qué productos generan
 msgstr ""
 
 #: includes/admin/class-iwq-settings.php:66
-#: includes/admin/class-iwq-settings.php:245
+#: includes/admin/class-iwq-settings.php:254
 #: templates/admin/dashboard.php:97
 #: templates/admin/preview.php:81
 msgid "Vista previa"
@@ -469,7 +468,7 @@ msgid "Dónde aparece el botón y cómo se comportan los precios y la compra."
 msgstr ""
 
 #: includes/admin/class-iwq-settings.php:84
-#: includes/admin/class-iwq-settings.php:885
+#: includes/admin/class-iwq-settings.php:894
 msgid "Diseño"
 msgstr ""
 
@@ -529,1020 +528,1038 @@ msgid "Desactívalo para ocultar el sistema sin desinstalar el plugin."
 msgstr ""
 
 #: includes/admin/class-iwq-settings.php:140
+msgid "Cómo se dice en tu tienda"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:143
+msgctxt "palabra del plugin"
+msgid "Presupuesto"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:144
+msgctxt "palabra del plugin"
+msgid "Cotización"
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:146
+msgid "Cambia la palabra en la tienda, los correos, el PDF, los estados del pedido y este panel. Los textos que hayas escrito tú no se tocan."
+msgstr ""
+
+#: includes/admin/class-iwq-settings.php:149
 msgid "Página de la solicitud"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:142
+#: includes/admin/class-iwq-settings.php:151
 msgid "Debe contener el bloque «Lista de presupuesto» o el shortcode [iwq_quote_list]."
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:145
+#: includes/admin/class-iwq-settings.php:154
 msgid "Página de agradecimiento"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:147
+#: includes/admin/class-iwq-settings.php:156
 msgid "Opcional. Si la dejas vacía, el cliente ve el mensaje sin salir de la página."
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:150
+#: includes/admin/class-iwq-settings.php:159
 msgid "Permitir a visitantes sin cuenta"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:154
+#: includes/admin/class-iwq-settings.php:163
 msgid "Limitar a estos roles"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:156
+#: includes/admin/class-iwq-settings.php:165
 msgid "Déjalo vacío para permitirlo a todo el mundo."
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:159
+#: includes/admin/class-iwq-settings.php:168
 msgid "Máximo de solicitudes por hora e IP"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:161
+#: includes/admin/class-iwq-settings.php:170
 msgid "Protege el formulario del envío masivo. Cero lo desactiva."
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:164
+#: includes/admin/class-iwq-settings.php:173
 msgid "Borrar los datos al desinstalar"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:166
+#: includes/admin/class-iwq-settings.php:175
 msgid "Al eliminar el plugin se borran también sus ajustes, las plantillas de PDF y los archivos de los clientes. Los pedidos se conservan siempre."
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:174
+#: includes/admin/class-iwq-settings.php:183
 msgid "Botón"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:177
+#: includes/admin/class-iwq-settings.php:186
 #: blocks/frontend-blocks.js:31
 msgid "Texto del botón"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:181
+#: includes/admin/class-iwq-settings.php:190
 msgid "Texto cuando ya está añadido"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:185
+#: includes/admin/class-iwq-settings.php:194
 msgid "Mostrar en la ficha de producto"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:189
+#: includes/admin/class-iwq-settings.php:198
 msgid "Posición en la ficha"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:192
+#: includes/admin/class-iwq-settings.php:201
 msgid "Debajo del botón de compra"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:193
+#: includes/admin/class-iwq-settings.php:202
 msgid "Encima del botón de compra"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:197
+#: includes/admin/class-iwq-settings.php:206
 msgid "Mostrar en el catálogo"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:201
+#: includes/admin/class-iwq-settings.php:210
 msgid "Mostrar en el carrito"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:203
+#: includes/admin/class-iwq-settings.php:212
 msgid "Añade un botón para pasar el carrito entero a presupuesto."
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:206
+#: includes/admin/class-iwq-settings.php:215
 msgid "Abrir el panel al añadir"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:210
+#: includes/admin/class-iwq-settings.php:219
 msgid "Ir a la página de solicitud al añadir"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:216
+#: includes/admin/class-iwq-settings.php:225
 msgid "Precios y compra"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:219
+#: includes/admin/class-iwq-settings.php:228
 msgid "Ocultar precios"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:223
+#: includes/admin/class-iwq-settings.php:232
 msgid "Texto en lugar del precio"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:227
+#: includes/admin/class-iwq-settings.php:236
 msgid "Ocultar el precio solo a estos roles"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:231
+#: includes/admin/class-iwq-settings.php:240
 msgid "Ocultar el botón de compra"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:233
+#: includes/admin/class-iwq-settings.php:242
 msgid "El producto deja de ser comprable de verdad, no solo se esconde el botón."
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:236
+#: includes/admin/class-iwq-settings.php:245
 msgid "Ocultar la compra solo a estos roles"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:246
+#: includes/admin/class-iwq-settings.php:255
 msgid "Una muestra del botón, el panel lateral y el formulario con los ajustes de esta pestaña. Se actualiza al cambiar cualquier valor, antes de guardar."
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:255
+#: includes/admin/class-iwq-settings.php:264
 msgid "Colores y forma"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:256
+#: includes/admin/class-iwq-settings.php:265
 msgid "Se aplican a todo lo que pinta el plugin en la tienda. Déjalos vacíos para usar los valores por defecto."
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:259
+#: includes/admin/class-iwq-settings.php:268
 msgid "Color principal"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:261
+#: includes/admin/class-iwq-settings.php:270
 msgid "Botones, contador y bordes activos."
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:264
+#: includes/admin/class-iwq-settings.php:273
 msgid "Color principal al pasar el ratón"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:268
+#: includes/admin/class-iwq-settings.php:277
 msgid "Texto sobre el color principal"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:272
+#: includes/admin/class-iwq-settings.php:281
 #: includes/iwq-form-functions.php:18
 #: templates/admin/form-builder-field.php:21
 msgid "Texto"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:276
+#: includes/admin/class-iwq-settings.php:285
 msgid "Texto secundario"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:280
+#: includes/admin/class-iwq-settings.php:289
 msgid "Fondo"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:282
+#: includes/admin/class-iwq-settings.php:291
 msgid "Panel lateral, campos y tarjetas."
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:285
+#: includes/admin/class-iwq-settings.php:294
 msgid "Fondo secundario"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:287
+#: includes/admin/class-iwq-settings.php:296
 msgid "Pie del panel, campos rellenos y avisos."
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:290
+#: includes/admin/class-iwq-settings.php:299
 msgid "Bordes"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:294
+#: includes/admin/class-iwq-settings.php:303
 msgid "Redondeo general"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:298
+#: includes/admin/class-iwq-settings.php:307
 msgid "Esquinas de campos, tarjetas y miniaturas. El botón puede tener el suyo."
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:301
+#: includes/admin/class-iwq-settings.php:310
 msgid "Adaptarse al modo oscuro del sistema"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:303
+#: includes/admin/class-iwq-settings.php:312
 msgid "Invierte fondos y textos cuando el visitante tiene el modo oscuro activado. Actívalo solo si tu tema también lo hace."
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:308
+#: includes/admin/class-iwq-settings.php:317
 msgid "Botón «Solicitar presupuesto»"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:309
+#: includes/admin/class-iwq-settings.php:318
 msgid "También se aplica al botón de enviar del formulario y a los de aceptar y rechazar."
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:312
+#: includes/admin/class-iwq-settings.php:321
 msgid "Estilo"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:315
+#: includes/admin/class-iwq-settings.php:324
 msgid "Relleno"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:316
+#: includes/admin/class-iwq-settings.php:325
 msgid "Contorno"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:320
+#: includes/admin/class-iwq-settings.php:329
 msgid "Tipografía"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:323
+#: includes/admin/class-iwq-settings.php:332
 msgid "La del tema"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:324
+#: includes/admin/class-iwq-settings.php:333
 msgid "Del sistema (San Francisco, Segoe UI, Roboto…)"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:328
+#: includes/admin/class-iwq-settings.php:337
 msgid "Tamaño de letra"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:332
-#: includes/admin/class-iwq-settings.php:358
-#: includes/admin/class-iwq-settings.php:365
+#: includes/admin/class-iwq-settings.php:341
+#: includes/admin/class-iwq-settings.php:367
+#: includes/admin/class-iwq-settings.php:374
 msgid "Heredar"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:335
+#: includes/admin/class-iwq-settings.php:344
 msgid "Grosor"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:338
+#: includes/admin/class-iwq-settings.php:347
 msgid "Seminegrita (por defecto)"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:339
+#: includes/admin/class-iwq-settings.php:348
 msgid "Normal"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:340
+#: includes/admin/class-iwq-settings.php:349
 msgid "Medio"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:341
+#: includes/admin/class-iwq-settings.php:350
 msgid "Seminegrita"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:342
+#: includes/admin/class-iwq-settings.php:351
 msgid "Negrita"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:346
+#: includes/admin/class-iwq-settings.php:355
 msgid "Mayúsculas"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:349
+#: includes/admin/class-iwq-settings.php:358
 msgid "Tal como se escribe"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:350
+#: includes/admin/class-iwq-settings.php:359
 msgid "Todo en mayúsculas"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:354
+#: includes/admin/class-iwq-settings.php:363
 msgid "Relleno vertical"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:361
+#: includes/admin/class-iwq-settings.php:370
 msgid "Relleno horizontal"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:368
+#: includes/admin/class-iwq-settings.php:377
 msgid "Redondeo del botón"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:372
-#: includes/admin/class-iwq-settings.php:644
+#: includes/admin/class-iwq-settings.php:381
+#: includes/admin/class-iwq-settings.php:653
 msgid "Como el general"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:373
+#: includes/admin/class-iwq-settings.php:382
 msgid "Un valor alto, como 999, da un botón en forma de píldora."
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:376
+#: includes/admin/class-iwq-settings.php:385
 msgid "Sombra"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:380
+#: includes/admin/class-iwq-settings.php:389
 msgid "Ancho completo en la ficha de producto"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:384
+#: includes/admin/class-iwq-settings.php:393
 msgid "Color de los enlaces"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:386
+#: includes/admin/class-iwq-settings.php:395
 msgid "Nombres de producto en la lista y enlaces de texto como «Vaciar la lista»."
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:389
+#: includes/admin/class-iwq-settings.php:398
 msgid "Color de los enlaces al pasar el ratón"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:395
+#: includes/admin/class-iwq-settings.php:404
 msgid "Panel lateral"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:396
+#: includes/admin/class-iwq-settings.php:405
 msgid "El panel que se abre al añadir un producto. Los tamaños vacíos heredan del tema."
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:399
+#: includes/admin/class-iwq-settings.php:408
 #: includes/class-iwq-gateway.php:52
 msgid "Título"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:401
+#: includes/admin/class-iwq-settings.php:410
 #: includes/emails/class-iwq-email-quote-sent.php:62
 #: templates/admin/design-preview.php:75
 #: templates/quote/drawer.php:31
 msgid "Tu presupuesto"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:404
+#: includes/admin/class-iwq-settings.php:413
 msgid "Mostrar el número de productos junto al título"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:408
+#: includes/admin/class-iwq-settings.php:417
 msgid "Tamaño del título"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:415
+#: includes/admin/class-iwq-settings.php:424
 msgid "Densidad de las filas"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:418
+#: includes/admin/class-iwq-settings.php:427
 msgid "Compacta: precio y cantidad en la misma línea"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:419
+#: includes/admin/class-iwq-settings.php:428
 msgid "Holgada, como el mini carrito de WooCommerce"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:423
+#: includes/admin/class-iwq-settings.php:432
 msgid "Tamaño de letra de las filas"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:430
-#: includes/admin/class-iwq-settings.php:613
+#: includes/admin/class-iwq-settings.php:439
+#: includes/admin/class-iwq-settings.php:622
 msgid "Mostrar miniaturas"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:434
-#: includes/admin/class-iwq-settings.php:617
+#: includes/admin/class-iwq-settings.php:443
+#: includes/admin/class-iwq-settings.php:626
 msgid "Tamaño de la miniatura"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:441
+#: includes/admin/class-iwq-settings.php:450
 msgid "Lado"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:444
+#: includes/admin/class-iwq-settings.php:453
 msgid "Derecha"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:445
+#: includes/admin/class-iwq-settings.php:454
 msgid "Izquierda"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:449
+#: includes/admin/class-iwq-settings.php:458
 #: templates/admin/form-builder-field.php:86
 #: templates/admin/form-builder.php:129
 msgid "Ancho"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:454
+#: includes/admin/class-iwq-settings.php:463
 msgid "El mini carrito de WooCommerce mide 480 px."
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:457
+#: includes/admin/class-iwq-settings.php:466
 msgid "Cabecera"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:460
+#: includes/admin/class-iwq-settings.php:469
 msgid "Sobre el fondo"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:461
+#: includes/admin/class-iwq-settings.php:470
 msgid "Con el color principal"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:465
+#: includes/admin/class-iwq-settings.php:474
 msgid "Oscurecer el fondo"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:469
+#: includes/admin/class-iwq-settings.php:478
 msgid "Opacidad del velo sobre la página mientras el panel está abierto."
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:472
+#: includes/admin/class-iwq-settings.php:481
 msgid "Mostrar el subtotal"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:476
+#: includes/admin/class-iwq-settings.php:485
 msgid "Nota bajo el subtotal"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:478
+#: includes/admin/class-iwq-settings.php:487
 #: templates/admin/design-preview.php:93
 #: templates/quote/drawer.php:59
 msgid "Precios de catálogo, orientativos. Te confirmaremos el presupuesto."
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:479
+#: includes/admin/class-iwq-settings.php:488
 msgid "Escribe un guion (-) para no mostrar ninguna nota."
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:482
+#: includes/admin/class-iwq-settings.php:491
 msgid "Texto del botón principal"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:484
+#: includes/admin/class-iwq-settings.php:493
 #: templates/admin/design-preview.php:94
 #: templates/quote/drawer.php:71
 msgid "Ver y enviar la solicitud"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:487
+#: includes/admin/class-iwq-settings.php:496
 msgid "Mostrar el botón de seguir comprando"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:491
+#: includes/admin/class-iwq-settings.php:500
 msgid "Texto del botón de seguir comprando"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:493
+#: includes/admin/class-iwq-settings.php:502
 #: templates/admin/design-preview.php:94
 #: templates/quote/drawer.php:67
 #: templates/quote/quote-table.php:127
 msgid "Seguir viendo productos"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:496
+#: includes/admin/class-iwq-settings.php:505
 msgid "Disposición de los botones"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:499
+#: includes/admin/class-iwq-settings.php:508
 msgid "Uno debajo del otro, a ancho completo"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:500
+#: includes/admin/class-iwq-settings.php:509
 msgid "Los dos en una fila"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:504
+#: includes/admin/class-iwq-settings.php:513
 msgid "Tamaño de letra de los botones"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:511
+#: includes/admin/class-iwq-settings.php:520
 msgid "Altura de los botones (relleno vertical)"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:518
+#: includes/admin/class-iwq-settings.php:527
 msgid "Botón principal: fondo"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:520
+#: includes/admin/class-iwq-settings.php:529
 msgid "Vacío: el color de botón del tema."
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:523
+#: includes/admin/class-iwq-settings.php:532
 msgid "Botón principal: texto"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:527
+#: includes/admin/class-iwq-settings.php:536
 msgid "Botón secundario: fondo"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:529
+#: includes/admin/class-iwq-settings.php:538
 msgid "Vacío: transparente, solo con borde."
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:532
+#: includes/admin/class-iwq-settings.php:541
 msgid "Botón secundario: texto"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:536
+#: includes/admin/class-iwq-settings.php:545
 msgid "Botón secundario: borde"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:542
+#: includes/admin/class-iwq-settings.php:551
 msgid "Página de solicitud"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:543
+#: includes/admin/class-iwq-settings.php:552
 msgid "La página con la lista de productos y el formulario. Los textos del formulario se cambian en la pestaña Formulario."
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:546
+#: includes/admin/class-iwq-settings.php:555
 msgid "Lista de productos"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:549
+#: includes/admin/class-iwq-settings.php:558
 msgid "Como el carrito de WooCommerce"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:550
+#: includes/admin/class-iwq-settings.php:559
 msgid "Lista compacta del plugin"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:552
+#: includes/admin/class-iwq-settings.php:561
 msgid "Con la tabla del carrito, la lista, la caja de cantidad, el aspa de quitar y los botones usan las mismas clases que el carrito, así que el tema los pinta idénticos. La lista compacta es la del panel lateral, con los colores de esta pestaña."
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:555
+#: includes/admin/class-iwq-settings.php:564
 msgid "Disposición"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:558
+#: includes/admin/class-iwq-settings.php:567
 msgid "Lista arriba, formulario debajo"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:559
+#: includes/admin/class-iwq-settings.php:568
 msgid "Dos columnas: lista y formulario"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:560
+#: includes/admin/class-iwq-settings.php:569
 msgid "Dos columnas: formulario y lista"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:562
+#: includes/admin/class-iwq-settings.php:571
 msgid "En pantallas estrechas siempre se apilan."
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:565
+#: includes/admin/class-iwq-settings.php:574
 msgid "Ancho en escritorio"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:568
+#: includes/admin/class-iwq-settings.php:577
 msgid "Automático: amplio con dos columnas, normal con una"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:569
+#: includes/admin/class-iwq-settings.php:578
 msgid "El del contenido del tema"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:570
+#: includes/admin/class-iwq-settings.php:579
 msgid "Amplio (alignwide)"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:571
+#: includes/admin/class-iwq-settings.php:580
 msgid "Completo (alignfull)"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:573
+#: includes/admin/class-iwq-settings.php:582
 msgid "Los anchos amplio y completo los definen los temas de bloques y los clásicos con soporte de alineaciones anchas. Si usas el bloque «Lista de presupuesto», su alineación en el editor manda sobre este ajuste."
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:576
+#: includes/admin/class-iwq-settings.php:585
 msgid "Reparto de las columnas"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:579
+#: includes/admin/class-iwq-settings.php:588
 msgid "Lista 30 % · Formulario 70 %"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:580
+#: includes/admin/class-iwq-settings.php:589
 msgid "Lista 40 % · Formulario 60 %"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:581
+#: includes/admin/class-iwq-settings.php:590
 msgid "Mitad y mitad"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:582
+#: includes/admin/class-iwq-settings.php:591
 msgid "Lista 60 % · Formulario 40 %"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:583
+#: includes/admin/class-iwq-settings.php:592
 msgid "Lista 70 % · Formulario 30 %"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:585
+#: includes/admin/class-iwq-settings.php:594
 msgid "Solo con dos columnas. El orden lo decide la disposición."
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:588
+#: includes/admin/class-iwq-settings.php:597
 msgid "Separación entre columnas"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:594
+#: includes/admin/class-iwq-settings.php:603
 msgid "Fijar la lista al hacer scroll"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:596
+#: includes/admin/class-iwq-settings.php:605
 msgid "Con dos columnas, la lista de productos acompaña al formulario mientras se rellena."
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:599
+#: includes/admin/class-iwq-settings.php:608
 msgid "Bloques"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:602
+#: includes/admin/class-iwq-settings.php:611
 msgid "Sin fondo"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:603
+#: includes/admin/class-iwq-settings.php:612
 msgid "Tarjetas con borde"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:604
+#: includes/admin/class-iwq-settings.php:613
 msgid "Tarjetas con sombra"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:608
+#: includes/admin/class-iwq-settings.php:617
 msgid "Título de la lista"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:610
+#: includes/admin/class-iwq-settings.php:619
 #: templates/quote/quote-page.php:45
 msgid "Productos en tu solicitud"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:622
+#: includes/admin/class-iwq-settings.php:631
 msgid "Ancho de la imagen en la lista. WooCommerce genera la miniatura a 300 px y el tema no siempre la limita fuera del carrito."
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:625
+#: includes/admin/class-iwq-settings.php:634
 msgid "Redondeo de la miniatura"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:631
+#: includes/admin/class-iwq-settings.php:640
 msgid "Estilo de los campos"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:634
+#: includes/admin/class-iwq-settings.php:643
 msgid "Con borde"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:635
+#: includes/admin/class-iwq-settings.php:644
 msgid "Rellenos"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:636
+#: includes/admin/class-iwq-settings.php:645
 msgid "Solo línea inferior"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:640
+#: includes/admin/class-iwq-settings.php:649
 msgid "Redondeo de los campos"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:649
-#: includes/admin/class-iwq-settings.php:872
+#: includes/admin/class-iwq-settings.php:658
+#: includes/admin/class-iwq-settings.php:881
 msgid "CSS adicional"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:650
+#: includes/admin/class-iwq-settings.php:659
 msgid "Para lo que no cubran los ajustes. Se imprime solo en las páginas donde carga el plugin, después de sus estilos."
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:653
+#: includes/admin/class-iwq-settings.php:662
 msgid "CSS del front"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:663
+#: includes/admin/class-iwq-settings.php:672
 msgid "Ciclo de vida"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:666
+#: includes/admin/class-iwq-settings.php:675
 msgid "Los presupuestos vencen"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:670
+#: includes/admin/class-iwq-settings.php:679
 msgid "Días de validez"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:674
+#: includes/admin/class-iwq-settings.php:683
 msgid "Enviar recordatorio antes de vencer"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:678
+#: includes/admin/class-iwq-settings.php:687
 msgid "Días de antelación del recordatorio"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:682
+#: includes/admin/class-iwq-settings.php:691
 msgid "Permitir contraofertas del cliente"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:684
+#: includes/admin/class-iwq-settings.php:693
 msgid "El cliente puede proponer otro precio o hacer una pregunta, en lugar de solo aceptar o rechazar."
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:687
+#: includes/admin/class-iwq-settings.php:696
 msgid "Llevar al pago tras aceptar"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:693
+#: includes/admin/class-iwq-settings.php:702
 msgid "Cantidades"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:696
+#: includes/admin/class-iwq-settings.php:705
 msgid "Cantidad mínima por línea"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:698
+#: includes/admin/class-iwq-settings.php:707
 msgid "Cero para no imponer mínimo."
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:701
+#: includes/admin/class-iwq-settings.php:710
 msgid "Cantidad máxima por línea"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:703
+#: includes/admin/class-iwq-settings.php:712
 msgid "Cero para no imponer máximo."
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:708
+#: includes/admin/class-iwq-settings.php:717
 msgid "Informes y listado de pedidos"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:709
+#: includes/admin/class-iwq-settings.php:718
 msgid "Los presupuestos son pedidos de WooCommerce con estados propios. Mientras no se pagan quedan fuera de los informes y de WooCommerce Analytics; aquí decides cómo entran cuando se convierten en venta y cómo se muestran en el listado."
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:712
+#: includes/admin/class-iwq-settings.php:721
 msgid "Fecha de la venta"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:715
+#: includes/admin/class-iwq-settings.php:724
 msgid "La del pago: el pedido se fecha cuando el cliente paga (recomendado)"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:716
+#: includes/admin/class-iwq-settings.php:725
 msgid "La de la solicitud: el pedido conserva la fecha en que se pidió el presupuesto"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:718
+#: includes/admin/class-iwq-settings.php:727
 msgid "Afecta a la fecha con la que Analytics cuenta la venta cuando un presupuesto aceptado se paga. La fecha de la solicitud queda anotada en el pedido."
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:721
+#: includes/admin/class-iwq-settings.php:730
 msgid "Ocultar los presupuestos de la vista «Todos» de Pedidos"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:723
+#: includes/admin/class-iwq-settings.php:732
 msgid "Siguen visibles en sus filtros por estado (solicitados, enviados, aceptados, rechazados, vencidos) y en Presupuestos → Inicio."
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:731
+#: includes/admin/class-iwq-settings.php:740
 msgid "Campos del formulario"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:740
+#: includes/admin/class-iwq-settings.php:749
 msgid "Textos"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:743
+#: includes/admin/class-iwq-settings.php:752
 msgid "Título sobre el formulario"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:747
+#: includes/admin/class-iwq-settings.php:756
 msgid "Texto del botón de envío"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:751
+#: includes/admin/class-iwq-settings.php:760
 msgid "Mensaje tras enviar"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:755
+#: includes/admin/class-iwq-settings.php:764
 msgid "Texto de privacidad"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:757
+#: includes/admin/class-iwq-settings.php:766
 msgid "Usa [privacy_policy] para enlazar la política de privacidad."
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:760
+#: includes/admin/class-iwq-settings.php:769
 msgid "Mostrar el formulario con la lista vacía"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:764
+#: includes/admin/class-iwq-settings.php:773
 msgid "Precargar los datos del cliente registrado"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:770
+#: includes/admin/class-iwq-settings.php:779
 msgid "reCAPTCHA"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:773
+#: includes/admin/class-iwq-settings.php:782
 msgid "Activar reCAPTCHA"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:775
+#: includes/admin/class-iwq-settings.php:784
 msgid "El script de Google solo se carga en la página del formulario."
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:778
+#: includes/admin/class-iwq-settings.php:787
 msgid "Versión"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:781
+#: includes/admin/class-iwq-settings.php:790
 msgid "v3 (invisible)"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:782
+#: includes/admin/class-iwq-settings.php:791
 msgid "v2 (casilla)"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:786
+#: includes/admin/class-iwq-settings.php:795
 msgid "Clave del sitio"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:790
+#: includes/admin/class-iwq-settings.php:799
 msgid "Clave secreta"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:794
+#: includes/admin/class-iwq-settings.php:803
 msgid "Puntuación mínima (v3)"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:796
+#: includes/admin/class-iwq-settings.php:805
 msgid "Entre 0 y 1. Por defecto 0,5."
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:801
+#: includes/admin/class-iwq-settings.php:810
 #: templates/admin/preview.php:75
 msgid "Adjuntos"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:804
+#: includes/admin/class-iwq-settings.php:813
 msgid "Tamaño máximo por archivo (MB)"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:813
+#: includes/admin/class-iwq-settings.php:822
 msgid "Documento"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:816
+#: includes/admin/class-iwq-settings.php:825
 msgid "Generar PDF de los presupuestos"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:820
+#: includes/admin/class-iwq-settings.php:829
 msgid "Adjuntarlo al email del presupuesto"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:824
+#: includes/admin/class-iwq-settings.php:833
 msgid "Plantilla"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:828
-#: includes/admin/class-iwq-settings.php:895
+#: includes/admin/class-iwq-settings.php:837
+#: includes/admin/class-iwq-settings.php:904
 msgid "Logotipo"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:830
+#: includes/admin/class-iwq-settings.php:839
 msgid "Si lo dejas vacío se usa el logo del tema."
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:833
+#: includes/admin/class-iwq-settings.php:842
 msgid "Nombre del archivo"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:835
+#: includes/admin/class-iwq-settings.php:844
 msgid "Admite {order_number}, {order_id}, {date} y {site_title}."
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:838
+#: includes/admin/class-iwq-settings.php:847
 msgid "Tamaño"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:842
+#: includes/admin/class-iwq-settings.php:851
 msgid "Carta"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:843
+#: includes/admin/class-iwq-settings.php:852
 msgid "Oficio"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:847
+#: includes/admin/class-iwq-settings.php:856
 msgid "Orientación"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:850
+#: includes/admin/class-iwq-settings.php:859
 msgid "Vertical"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:851
+#: includes/admin/class-iwq-settings.php:860
 msgid "Horizontal"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:855
+#: includes/admin/class-iwq-settings.php:864
 msgid "Botones de aceptar y rechazar en el PDF"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:857
+#: includes/admin/class-iwq-settings.php:866
 msgid "Solo aparecen en presupuestos enviados y vigentes: el PDF de la solicitud inicial aún no tiene precio que aceptar, y al aceptarse, rechazarse o vencer desaparecen al regenerarlo. La plantilla debe llevar el bloque «Botones de respuesta»; las que crea el plugin ya lo incluyen."
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:860
+#: includes/admin/class-iwq-settings.php:869
 msgid "Tachar el precio de catálogo si el presupuesto mejora"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:864
+#: includes/admin/class-iwq-settings.php:873
 msgid "Mostrar pie de página"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:868
+#: includes/admin/class-iwq-settings.php:877
 msgid "Texto del pie"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:874
+#: includes/admin/class-iwq-settings.php:883
 msgid "dompdf admite un subconjunto de CSS 2.1: nada de flexbox ni grid."
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:882
+#: includes/admin/class-iwq-settings.php:891
 msgid "Diseño de los emails"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:887
+#: includes/admin/class-iwq-settings.php:896
 msgid "Se aplica a los seis emails del plugin. Compruébalo en la pestaña «Vista previa»."
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:890
+#: includes/admin/class-iwq-settings.php:899
 msgid "Color de acento"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:892
+#: includes/admin/class-iwq-settings.php:901
 msgid "Botones y barra superior. Vacío: azul por defecto, o el color de WooCommerce en el diseño «Como WooCommerce»."
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:897
+#: includes/admin/class-iwq-settings.php:906
 msgid "Si lo dejas vacío se usa el del PDF o el del tema."
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:900
+#: includes/admin/class-iwq-settings.php:909
 msgid "Pie de los emails"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:902
+#: includes/admin/class-iwq-settings.php:911
 msgid "Vacío: nombre y dirección de la tienda. No se usa en el diseño «Como WooCommerce», que lleva el pie de la tienda."
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:910
+#: includes/admin/class-iwq-settings.php:919
 msgid "Alcance"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:913
+#: includes/admin/class-iwq-settings.php:922
 msgid "Ofrecer presupuesto en"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:916
+#: includes/admin/class-iwq-settings.php:925
 msgid "Todo el catálogo"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:917
+#: includes/admin/class-iwq-settings.php:926
 msgid "Solo lo que indiquen las inclusiones"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:921
+#: includes/admin/class-iwq-settings.php:930
 msgid "Según el stock"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:924
+#: includes/admin/class-iwq-settings.php:933
 msgid "Sin condición"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:925
+#: includes/admin/class-iwq-settings.php:934
 msgid "Solo productos agotados"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:926
+#: includes/admin/class-iwq-settings.php:935
 msgid "Solo productos con stock"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:930
+#: includes/admin/class-iwq-settings.php:939
 msgid "Incluir productos externos y agrupados"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:936
+#: includes/admin/class-iwq-settings.php:945
 msgid "Inclusiones"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:939
-#: includes/admin/class-iwq-settings.php:958
+#: includes/admin/class-iwq-settings.php:948
+#: includes/admin/class-iwq-settings.php:967
 msgid "Categorías"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:944
-#: includes/admin/class-iwq-settings.php:963
+#: includes/admin/class-iwq-settings.php:953
+#: includes/admin/class-iwq-settings.php:972
 msgid "Etiquetas"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:949
-#: includes/admin/class-iwq-settings.php:968
+#: includes/admin/class-iwq-settings.php:958
+#: includes/admin/class-iwq-settings.php:977
 #: templates/emails/parts/items.php:16
 msgid "Productos"
 msgstr ""
 
-#: includes/admin/class-iwq-settings.php:955
+#: includes/admin/class-iwq-settings.php:964
 msgid "Exclusiones"
 msgstr ""
 
 #: includes/class-iwq-assets.php:92
-#: includes/class-iwq-install.php:100
+#: includes/class-iwq-install.php:104
 #: templates/quote/add-to-quote-button.php:19
 msgid "Ya está en tu presupuesto"
 msgstr ""
@@ -1551,8 +1568,8 @@ msgstr ""
 #: includes/class-iwq-gateway-blocks.php:68
 #: includes/class-iwq-gateway.php:24
 #: includes/class-iwq-gateway.php:55
-#: includes/class-iwq-install.php:48
-#: includes/class-iwq-install.php:99
+#: includes/class-iwq-install.php:51
+#: includes/class-iwq-install.php:103
 #: templates/admin/design-preview.php:16
 #: templates/quote/add-to-quote-button.php:20
 #: templates/quote/add-to-quote-button.php:34
@@ -1618,7 +1635,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: includes/class-iwq-frontend.php:468
-#: includes/class-iwq-install.php:97
+#: includes/class-iwq-install.php:101
 msgid "Precio bajo consulta"
 msgstr ""
 
@@ -1646,29 +1663,29 @@ msgstr ""
 msgid "Solicitud de presupuesto creada desde el checkout."
 msgstr ""
 
-#: includes/class-iwq-install.php:119
+#: includes/class-iwq-install.php:123
 #: templates/admin/design-preview.php:59
 #: templates/quote/quote-page.php:75
 msgid "Cuéntanos qué necesitas"
 msgstr ""
 
-#: includes/class-iwq-install.php:120
+#: includes/class-iwq-install.php:124
 #: templates/admin/design-preview.php:17
 #: templates/quote/quote-page.php:98
 msgid "Enviar solicitud"
 msgstr ""
 
-#: includes/class-iwq-install.php:121
+#: includes/class-iwq-install.php:125
 #: includes/class-iwq-request-handler.php:92
 msgid "¡Gracias! Hemos recibido tu solicitud y te responderemos en breve."
 msgstr ""
 
-#: includes/class-iwq-install.php:129
+#: includes/class-iwq-install.php:133
 msgid "Tus datos se usarán para procesar tu solicitud y responderte. Consulta nuestra [privacy_policy]."
 msgstr ""
 
-#: includes/class-iwq-my-account.php:84
-#: includes/class-iwq-my-account.php:89
+#: includes/class-iwq-my-account.php:86
+#: includes/class-iwq-my-account.php:91
 msgid "Mis presupuestos"
 msgstr ""
 
@@ -1908,11 +1925,11 @@ msgstr ""
 msgid "El archivo solicitado no existe."
 msgstr ""
 
-#: includes/class-iwq.php:141
+#: includes/class-iwq.php:142
 msgid "IWQ es un singleton y no debe clonarse."
 msgstr ""
 
-#: includes/class-iwq.php:150
+#: includes/class-iwq.php:151
 msgid "IWQ es un singleton y no debe deserializarse."
 msgstr ""
 
@@ -2131,7 +2148,7 @@ msgid "Tu envío se ha marcado como sospechoso. Si es un error, escríbenos."
 msgstr ""
 
 #: includes/iwq-core-functions.php:17
-msgid "Imagina Woo Quotes necesita que WooCommerce esté instalado y activo."
+msgid "Imagina Quotes necesita que WooCommerce esté instalado y activo."
 msgstr ""
 
 #: includes/iwq-core-functions.php:171

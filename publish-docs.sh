@@ -37,7 +37,7 @@ SIZE_ZIP="$(du -h "$TMP/imagina-woo-quotes-manual.zip" | cut -f1)"
 SIZE_ONE="$(du -h "$TMP/imagina-woo-quotes-manual.html" | cut -f1)"
 
 cat > "$TMP/README.md" <<README
-# Manual de uso de Imagina Woo Quotes
+# Manual de uso de Imagina Quotes
 
 **Corresponde a la versión $VERSION del plugin** · $(date +%Y-%m-%d)
 

@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
  */
 function iwq_missing_woocommerce_notice() {
 	echo '<div class="notice notice-error"><p>';
-	esc_html_e( 'Imagina Woo Quotes necesita que WooCommerce esté instalado y activo.', 'imagina-woo-quotes' );
+	esc_html_e( 'Imagina Quotes necesita que WooCommerce esté instalado y activo.', 'imagina-woo-quotes' );
 	echo '</p></div>';
 }
 
@@ -32,7 +32,7 @@ function iwq_get_option( $key, $default = '' ) {
 	$value = get_option( 'iwq_' . $key, null );
 
 	if ( null !== $value ) {
-		return $value;
+		return IWQ_Wording::adapt( $value );
 	}
 
 	// Opción nunca guardada: vale el mismo valor por defecto que siembra la
@@ -42,7 +42,7 @@ function iwq_get_option( $key, $default = '' ) {
 		$defaults = IWQ_Install::get_default_options();
 
 		if ( array_key_exists( $key, $defaults ) ) {
-			return $defaults[ $key ];
+			return IWQ_Wording::adapt( $defaults[ $key ] );
 		}
 	}
 

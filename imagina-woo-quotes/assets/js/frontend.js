@@ -1,5 +1,5 @@
 /**
- * Imagina Woo Quotes — front.
+ * Imagina Quotes — front.
  *
  * Sin dependencias: ni jQuery ni ninguna librería. Todo el estado del
  * servidor llega en `iwqData`; el contador se refleja en localStorage para

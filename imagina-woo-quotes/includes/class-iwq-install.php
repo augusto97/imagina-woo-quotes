@@ -18,6 +18,9 @@ class IWQ_Install {
 	 * @return void
 	 */
 	public static function activate() {
+		// Antes que nada: de la palabra dependen los textos que se guardan.
+		IWQ_Wording::register();
+		self::choose_word();
 		self::create_pages();
 		self::add_default_options();
 		self::add_capabilities();
@@ -46,7 +49,7 @@ class IWQ_Install {
 		$pages = array(
 			'quote_page_id' => array(
 				'title'   => __( 'Solicitar presupuesto', 'imagina-woo-quotes' ),
-				'slug'    => 'solicitar-presupuesto',
+				'slug'    => 'cotizacion' === IWQ_Wording::get() ? 'solicitar-cotizacion' : 'solicitar-presupuesto',
 				'content' => '<!-- wp:shortcode -->[iwq_quote_list]<!-- /wp:shortcode -->',
 			),
 		);
@@ -90,6 +93,7 @@ class IWQ_Install {
 		return array(
 			// Comportamiento general.
 			'enabled'                  => 'yes',
+			'quote_word'               => 'presupuesto',
 			'delete_data'              => 'no',
 			'allow_guests'             => 'yes',
 			'rate_limit'               => 5,
@@ -163,6 +167,8 @@ class IWQ_Install {
 			return;
 		}
 
+		self::choose_word();
+
 		// Solo la primera vez: en una actualización, si la página no está es
 		// porque la tienda la quitó.
 		if ( ! $installed ) {
@@ -178,6 +184,18 @@ class IWQ_Install {
 
 		update_option( 'iwq_flush_rewrite_rules', 'yes' );
 		update_option( 'iwq_version', IWQ_VERSION );
+	}
+
+	/**
+	 * Elige entre «presupuesto» y «cotización» la primera vez.
+	 *
+	 * Una tienda que ya usaba el plugin conserva «presupuesto»: lo cambia ella
+	 * cuando quiera. En una nueva se decide por el país.
+	 *
+	 * @return void
+	 */
+	private static function choose_word() {
+		add_option( 'iwq_' . IWQ_Wording::OPTION, get_option( 'iwq_version' ) ? 'presupuesto' : IWQ_Wording::guess() );
 	}
 
 	/**

@@ -105,7 +105,7 @@ class IWQ_Design {
 			return isset( $defaults[ $key ] ) ? $defaults[ $key ] : '';
 		}
 
-		return is_scalar( $value ) ? (string) $value : '';
+		return is_scalar( $value ) ? IWQ_Wording::adapt( (string) $value ) : '';
 	}
 
 	/**

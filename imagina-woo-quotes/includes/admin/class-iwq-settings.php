@@ -136,6 +136,15 @@ class IWQ_Settings {
 							'type'  => 'checkbox',
 							'desc'  => __( 'Desactívalo para ocultar el sistema sin desinstalar el plugin.', 'imagina-woo-quotes' ),
 						),
+						'quote_word'   => array(
+							'label'   => __( 'Cómo se dice en tu tienda', 'imagina-woo-quotes' ),
+							'type'    => 'select',
+							'options' => array(
+								'presupuesto' => _x( 'Presupuesto', 'palabra del plugin', 'imagina-woo-quotes' ),
+								'cotizacion'  => _x( 'Cotización', 'palabra del plugin', 'imagina-woo-quotes' ),
+							),
+							'desc'    => __( 'Cambia la palabra en la tienda, los correos, el PDF, los estados del pedido y este panel. Los textos que hayas escrito tú no se tocan.', 'imagina-woo-quotes' ),
+						),
 						'quote_page_id' => array(
 							'label' => __( 'Página de la solicitud', 'imagina-woo-quotes' ),
 							'type'  => 'page',

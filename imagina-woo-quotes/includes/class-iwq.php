@@ -46,6 +46,7 @@ final class IWQ {
 	 */
 	private function __construct() {
 		$this->load_dependencies();
+		IWQ_Wording::register();
 		$this->init_modules();
 
 		add_action( 'init', array( $this, 'load_textdomain' ) );

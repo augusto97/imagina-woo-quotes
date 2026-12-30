@@ -1,4 +1,4 @@
-# Imagina Woo Quotes
+# Imagina Quotes
 
 Sistema de solicitud de presupuestos para WooCommerce. El cliente arma una lista
 de productos, envía una solicitud, la tienda la valora y el cliente acepta,
@@ -36,6 +36,8 @@ en las páginas que los necesitan.
 - Ocultar precio y botón de compra, globalmente o por rol de usuario
 - Reglas por producto, categoría, etiqueta, estado de stock y tipo de producto
 - Ajuste por producto: heredar, permitir, solo presupuesto, o nunca
+- «Presupuesto» o «cotización»: un ajuste cambia la palabra en la tienda, los
+  correos, el PDF, los estados del pedido y el panel
 
 **Solicitud**
 - Panel lateral accesible con trampa de foco, `Escape` y avisos por `aria-live`

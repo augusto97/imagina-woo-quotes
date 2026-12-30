@@ -1,6 +1,7 @@
 /**
  * Recorrido completo de un presupuesto en una tienda real: ficha, lista,
- * solicitud, valoración, respuesta del cliente, pago y tareas programadas.
+ * solicitud, valoración, respuesta del cliente, pago, tareas programadas y la
+ * palabra elegida («presupuesto» o «cotización»).
  *
  * Uso: node tests/e2e/flow.mjs URL DIRECTORIO_DE_LA_TIENDA
  * La tienda se monta con tests/shop/setup.sh.
@@ -479,6 +480,46 @@ const groups = {
 		check( 'instalado sin activar también crea su página', installed.every( Boolean ), JSON.stringify( installed ) );
 	},
 
+	// Con «cotización» no puede quedar un solo «presupuesto» a la vista.
+	async palabra() {
+		await wp( 'update_option( "iwq_quote_word", "cotizacion" ); update_option( "iwq_button_label", "Solicitar presupuesto" ); return 1;' );
+		try {
+			const box = mailbox( /palabra@example\.com|#\d+/ );
+			const q = await wp( `${ QUOTE } $o = $make( false, "palabra@example.com" ); $q = new IWQ_Quote( $o ); foreach ( array( "IWQ_Email_New_Request", "IWQ_Email_Request_Received" ) as $c ) { WC()->mailer()->emails[ $c ]->trigger( $o->get_id() ); } $q->send(); $q->add_counter_offer( 200, "¿Mejor precio?" ); $q->add_admin_reply( "Claro" ); $url = $q->get_public_url(); $pdf = IWQ_PDF::get_or_generate( $o->get_id() ); foreach ( array( "IWQ_Email_Reminder", "IWQ_Email_Quote_Status" ) as $c ) { WC()->mailer()->emails[ $c ]->trigger( $o->get_id() ); } $mine = $make(); return array( "id" => $o->get_id(), "url" => $url, "pdf" => $pdf, "mine" => $mine->get_view_order_url() );` );
+			const texts = {};
+			const read = async ( p, name, url ) => { await p.goto( url ); await p.waitForTimeout( 300 ); texts[ name ] = await p.evaluate( () => document.title + ' ' + document.body.innerText + ' ' + [ ...document.querySelectorAll( '[placeholder],[title],[aria-label],[alt]' ) ].map( ( e ) => [ 'placeholder', 'title', 'aria-label', 'alt' ].map( ( a ) => e.getAttribute( a ) || '' ).join( ' ' ) ).join( ' ' ) ); };
+			const guest = await session();
+			await guest.goto( `${ BASE }/product/silla-de-roble/` );
+			await Promise.all( [ added( guest ), guest.click( '.iwq-add-button--single' ) ] );
+			await guest.waitForTimeout( 500 );
+			texts.panel = await guest.evaluate( () => document.body.innerText );
+			await read( guest, 'solicitud', `${ BASE }/solicitar-presupuesto/` );
+			await read( guest, 'página del cliente', q.url );
+			await read( guest, 'confirmar', q.url.replace( 'iwq_action=view', 'iwq_action=accept' ) );
+			const customer = await session( 'cliente' );
+			await read( customer, 'mi cuenta', `${ BASE }/my-account/cotizaciones/` );
+			check( 'Mi cuenta abre también en /cotizaciones/', /Cotización enviada/.test( texts[ 'mi cuenta' ] ), texts[ 'mi cuenta' ].slice( 0, 200 ) );
+			await read( customer, 'detalle', q.mine );
+			const admin = await session( 'admin' );
+			for ( const tab of [ 'inicio', 'stats', 'preview', 'general', 'display', 'design', 'quote', 'form', 'pdf', 'emails', 'rules' ] ) { await read( admin, `ajustes ${ tab }`, `${ BASE }/wp-admin/admin.php?page=iwq-settings&tab=${ tab }` ); }
+			await editOrder( admin, q.id );
+			texts.pedido = await admin.evaluate( () => document.body.innerText );
+			await read( admin, 'pedidos', ( await wp( 'return admin_url( "yes" === get_option( "woocommerce_custom_orders_table_enabled" ) ? "admin.php?page=wc-orders" : "edit.php?post_type=shop_order" );' ) ) );
+			box().forEach( ( m, i ) => { texts[ `correo ${ i } ${ m.subject }` ] = `${ m.subject } ${ m.message.replace( /<(style|head)[\s\S]*?<\/\1>/g, '' ).replace( /https?:[^\s"<]+/g, '' ) } ${ m.attachments }`; } );
+			// La palabra que se elige en el propio ajuste no cuenta.
+			texts[ 'ajustes general' ] = texts[ 'ajustes general' ].replace( /Cómo se dice en tu tienda[\s\S]{0,60}/, '' );
+			const left = Object.entries( texts ).flatMap( ( [ name, t ] ) => ( t.match( /.{0,40}presupuest.{0,20}/gi ) || [] ).slice( 0, 2 ).map( ( m ) => `${ name }: ${ m.trim() }` ) );
+			check( 'con «cotización» no queda ningún «presupuesto»', left.length === 0 && box().length >= 6 && Object.values( texts ).every( ( t ) => t.length > 40 ), `${ box().length } correos; ${ left.join( ' | ' ) }` );
+			check( 'el PDF se llama cotizacion-', /cotizacion-\d+/.test( JSON.stringify( box().map( ( m ) => m.attachments ) ) ), JSON.stringify( q.pdf ) );
+			const page = await wp( 'return get_the_title( get_option( "iwq_quote_page_id" ) );' );
+			check( 'la página de solicitud cambia de título', page === 'Solicitar cotización', page );
+		} finally {
+			await wp( 'update_option( "iwq_quote_word", "presupuesto" ); return 1;' );
+		}
+		const back = await wp( 'return array( iwq_get_option( "button_label" ), get_the_title( get_option( "iwq_quote_page_id" ) ), iwq_get_status_label( "iwq-accepted" ) );' );
+		check( 'volver a «presupuesto» lo deja como estaba', back.join() === 'Solicitar presupuesto,Solicitar presupuesto,Presupuesto aceptado', back.join() );
+	},
+
 	async tareas() {
 		const box = mailbox();
 		const r = await wp( `${ QUOTE }
@@ -502,7 +543,7 @@ const groups = {
 
 // Los que cambian ajustes o borran pedidos van solos, al final.
 const together = [ [ 'valoracion' ], [ 'pago', 'envio' ], [ 'ficha', 'ocultos', 'datos' ], [ 'lista', 'solicitud' ], [ 'panel', 'publica', 'respuesta' ] ];
-const alone = [ [ 'ajustes', 'tareas' ] ];
+const alone = [ [ 'ajustes', 'palabra', 'tareas' ] ];
 const start = Date.now();
 fs.rmSync( MAIL, { force: true } );
 for ( const stage of [ together, alone ] ) {
