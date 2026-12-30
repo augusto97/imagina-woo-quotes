@@ -1,6 +1,6 @@
-# Manual de uso de Imagina Woo Quotes
+# Manual de uso de Imagina Quotes
 
-**Corresponde a la versión 1.12.0 del plugin** · 2026-12-23
+**Corresponde a la versión 1.13.0 del plugin** · 2026-12-30
 
 Esta rama contiene únicamente el manual de uso, siempre en su última versión:
 
