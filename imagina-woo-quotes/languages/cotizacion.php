@@ -222,4 +222,5 @@ return array(
 
 	// Nombre del archivo PDF.
 	'presupuesto-{order_number}' => 'cotizacion-{order_number}',
+	'Solicitado el %1$s. Estado: %2$s.' => 'Solicitada el %1$s. Estado: %2$s.',
 );

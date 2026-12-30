@@ -31,6 +31,7 @@ class IWQ_Settings_Fields {
 			$value    = array_key_exists( $key, $defaults ) ? $defaults[ $key ] : '';
 		}
 
+		$value           = IWQ_Wording::adapt( $value );
 		$design_defaults = IWQ_Design::get_defaults();
 
 		if ( '' === $value && isset( $design_defaults[ $key ] ) ) {

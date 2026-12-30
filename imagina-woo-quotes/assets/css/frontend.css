@@ -1237,6 +1237,12 @@ body.iwq-drawer-open {
 	color: #ffffff;
 }
 
+/* Con el panel abierto ya se ve lo añadido: el aviso taparía sus botones.
+   Los errores se siguen viendo. */
+.iwq-drawer-open .iwq-toast:not( .iwq-toast--error ) {
+	opacity: 0;
+}
+
 /* ---------------------------------------------------------------------
  * Tabla del presupuesto y negociación
  * ------------------------------------------------------------------ */

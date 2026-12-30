@@ -191,6 +191,7 @@ const groups = {
 		await p.click( '.iwq-add-button--single' );
 		await p.waitForSelector( '.iwq-drawer.is-open .iwq-mini-item' );
 		check( 'añadir y abrir el panel es una sola petición', calls.length === 1 && calls[ 0 ] === 'iwq_add_item', calls.join() );
+		check( 'con el panel abierto el aviso no tapa sus botones', await p.evaluate( () => [ ...document.querySelectorAll( '.iwq-toast' ) ].every( ( t ) => getComputedStyle( t ).pointerEvents === 'none' && ( getComputedStyle( t ).opacity < 0.05 || ! t.classList.contains( 'is-visible' ) ) ) ) );
 		await p.goto( `${ BASE }/product/lampara-a-medida/` );
 		await Promise.all( [ added( p ), p.click( '.iwq-add-button--single' ) ] );
 		await p.goto( `${ BASE }/product/taburete-agotado/` );
@@ -482,12 +483,12 @@ const groups = {
 
 	// Con «cotización» no puede quedar un solo «presupuesto» a la vista.
 	async palabra() {
-		await wp( 'update_option( "iwq_quote_word", "cotizacion" ); update_option( "iwq_button_label", "Solicitar presupuesto" ); return 1;' );
+		await wp( 'update_option( "iwq_quote_word", "cotizacion" ); update_option( "iwq_button_label", "Solicitar presupuesto" ); update_option( "iwq_pdf_filename", "presupuesto-{order_number}" ); return 1;' );
 		try {
 			const box = mailbox( /palabra@example\.com|#\d+/ );
 			const q = await wp( `${ QUOTE } $o = $make( false, "palabra@example.com" ); $q = new IWQ_Quote( $o ); foreach ( array( "IWQ_Email_New_Request", "IWQ_Email_Request_Received" ) as $c ) { WC()->mailer()->emails[ $c ]->trigger( $o->get_id() ); } $q->send(); $q->add_counter_offer( 200, "¿Mejor precio?" ); $q->add_admin_reply( "Claro" ); $url = $q->get_public_url(); $pdf = IWQ_PDF::get_or_generate( $o->get_id() ); foreach ( array( "IWQ_Email_Reminder", "IWQ_Email_Quote_Status" ) as $c ) { WC()->mailer()->emails[ $c ]->trigger( $o->get_id() ); } $mine = $make(); return array( "id" => $o->get_id(), "url" => $url, "pdf" => $pdf, "mine" => $mine->get_view_order_url() );` );
 			const texts = {};
-			const read = async ( p, name, url ) => { await p.goto( url ); await p.waitForTimeout( 300 ); texts[ name ] = await p.evaluate( () => document.title + ' ' + document.body.innerText + ' ' + [ ...document.querySelectorAll( '[placeholder],[title],[aria-label],[alt]' ) ].map( ( e ) => [ 'placeholder', 'title', 'aria-label', 'alt' ].map( ( a ) => e.getAttribute( a ) || '' ).join( ' ' ) ).join( ' ' ) ); };
+			const read = async ( p, name, url ) => { await p.goto( url ); await p.waitForTimeout( 300 ); texts[ name ] = await p.evaluate( () => document.title + ' ' + document.body.innerText + ' ' + [ ...document.querySelectorAll( '[placeholder],[title],[aria-label],[alt]' ) ].map( ( e ) => [ 'placeholder', 'title', 'aria-label', 'alt' ].map( ( a ) => e.getAttribute( a ) || '' ).join( ' ' ) ).join( ' ' ) + ' ' + [ ...document.querySelectorAll( 'input[type=text], textarea' ) ].map( ( e ) => e.value ).join( ' · ' ) ); };
 			const guest = await session();
 			await guest.goto( `${ BASE }/product/silla-de-roble/` );
 			await Promise.all( [ added( guest ), guest.click( '.iwq-add-button--single' ) ] );
@@ -510,6 +511,7 @@ const groups = {
 			texts[ 'ajustes general' ] = texts[ 'ajustes general' ].replace( /Cómo se dice en tu tienda[\s\S]{0,60}/, '' );
 			const left = Object.entries( texts ).flatMap( ( [ name, t ] ) => ( t.match( /.{0,40}presupuest.{0,20}/gi ) || [] ).slice( 0, 2 ).map( ( m ) => `${ name }: ${ m.trim() }` ) );
 			check( 'con «cotización» no queda ningún «presupuesto»', left.length === 0 && box().length >= 6 && Object.values( texts ).every( ( t ) => t.length > 40 ), `${ box().length } correos; ${ left.join( ' | ' ) }` );
+			check( 'la página del cliente concuerda en femenino', /Solicitada el/.test( texts[ 'página del cliente' ] ), texts[ 'página del cliente' ].slice( 0, 200 ) );
 			check( 'el PDF se llama cotizacion-', /cotizacion-\d+/.test( JSON.stringify( box().map( ( m ) => m.attachments ) ) ), JSON.stringify( q.pdf ) );
 			const page = await wp( 'return get_the_title( get_option( "iwq_quote_page_id" ) );' );
 			check( 'la página de solicitud cambia de título', page === 'Solicitar cotización', page );

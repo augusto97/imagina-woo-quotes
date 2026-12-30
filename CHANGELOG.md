@@ -6,6 +6,17 @@ Versionado [semántico](https://semver.org/lang/es/): MAYOR.MENOR.PARCHE.
 El zip instalable de la última versión está en la rama `release`, siempre
 con el nombre `imagina-woo-quotes.zip`.
 
+## [1.13.1] - 2026-12-30
+
+### Corregido
+- Con «cotización», la página del cliente decía «Solicitado el…». Ahora dice
+  «Solicitada el…»
+- Con «cotización», los ajustes seguían mostrando los textos por defecto con
+  «presupuesto», como el nombre del archivo PDF, aunque la tienda ya usaba los
+  nuevos
+- En el celular, el aviso «Producto añadido» tapaba durante unos segundos los
+  botones del panel lateral. Con el panel abierto ya no aparece; los errores sí
+
 ## [1.13.0] - 2026-12-30
 
 ### Añadido
@@ -549,6 +560,7 @@ Primera versión.
 - WordPress 6.9.7, WooCommerce 10.9.0, PHP 8.4, tema Twenty Twenty-Five
 - 27 comprobaciones de navegador con Playwright sobre Chromium
 
+[1.13.1]: https://github.com/augusto97/imagina-woo-quotes/releases/tag/v1.13.1
 [1.13.0]: https://github.com/augusto97/imagina-woo-quotes/releases/tag/v1.13.0
 [1.12.0]: https://github.com/augusto97/imagina-woo-quotes/releases/tag/v1.12.0
 [1.11.10]: https://github.com/augusto97/imagina-woo-quotes/releases/tag/v1.11.10
